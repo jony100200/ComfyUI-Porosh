@@ -32,6 +32,9 @@ venv/
 *.mkv
 *.wav
 *.png
+# Approved public branding only
+!/Assets/PoroshBanner.png
+!/Assets/PoroshIcon.png
 *.jpg
 *.jpeg
 *.webp

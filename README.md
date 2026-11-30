@@ -1,6 +1,8 @@
 <div align="center">
 
-# Porosh · পরশ
+<img src="Assets/PoroshBanner.png" alt="Porosh — Supercharge your ComfyUI workflow" width="100%" />
+
+<h1><img src="Assets/PoroshIcon.png" alt="" width="56" height="56" align="absmiddle" /> Porosh · পরশ</h1>
 
 **A touch of refinement. Refine more. Compute less.**
 
