@@ -1,0 +1,195 @@
+[
+  {
+    "id": "KSRegionCrop",
+    "purpose": "Image region selection",
+    "acknowledgment": "KS original crop geometry; optional Intel Open Model Zoo face-detection-retail-0004 and PyTorch interpolation.",
+    "sources": [
+      "https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html",
+      "https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html"
+    ],
+    "limitation": "Manual mode needs no weights; automatic mode needs compatible OpenVINO detector. Single image."
+  },
+  {
+    "id": "KSRegionStitch",
+    "purpose": "Legacy image stitch",
+    "acknowledgment": "KS original ellipse/rectangle feathering and compositing; conventional smoothstep and PyTorch tensor operations.",
+    "sources": [
+      "https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html"
+    ],
+    "limitation": "Compatibility only; prefer selective stitch for new workflows."
+  },
+  {
+    "id": "KSPoseCrop",
+    "purpose": "Pose-based image region proposal",
+    "acknowledgment": "KS original geometry and confidence screening using Google MoveNet SinglePose, executed through OpenVINO.",
+    "sources": [
+      "https://www.tensorflow.org/hub/tutorials/movenet",
+      "https://docs.openvino.ai/2025/openvino-workflow/model-preparation/convert-model-tensorflow-lite.html"
+    ],
+    "limitation": "Single person, not a hand/finger or motion correction model."
+  },
+  {
+    "id": "KSSelectiveStitch",
+    "purpose": "Selective image repair",
+    "acknowledgment": "KS original ROI size/sharpness rule and inherited KSRegionStitch; ComfyUI native lazy execution.",
+    "sources": [
+      "https://docs.comfy.org/custom-nodes/backend/lazy_evaluation",
+      "https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html"
+    ],
+    "limitation": "Threshold is heuristic; review-only default."
+  },
+  {
+    "id": "KSCandidateGate",
+    "purpose": "Image repair candidate review",
+    "acknowledgment": "KS original boundary and native Laplacian variance checks; standard Laplacian operator.",
+    "sources": [
+      "https://docs.opencv.org/4.x/d5/db5/tutorial_laplace_operator.html"
+    ],
+    "limitation": "Not semantic quality or anatomy detection; candidate already computed."
+  },
+  {
+    "id": "KSCharacterReferenceCompare",
+    "purpose": "Fictional character reference comparison",
+    "acknowledgment": "KS original alignment/comparison orchestration; Intel Open Model Zoo landmarks and face-reidentification models; OpenCV affine alignment.",
+    "sources": [
+      "https://docs.openvino.ai/2023.3/omz_models_model_landmarks_regression_retail_0009.html",
+      "https://docs.openvino.ai/2023.3/omz_models_model_face_reidentification_retail_0095.html",
+      "https://docs.opencv.org/4.x/"
+    ],
+    "limitation": "Optional local models; scores are not an identity verdict."
+  },
+  {
+    "id": "KSHandLandmarks",
+    "purpose": "Hand landmark inspection",
+    "acknowledgment": "KS original preprocessing/overlay and SimCC decoding integration; OpenMMLab RTMPose Hand5 and RTMLib raw export references.",
+    "sources": [
+      "https://github.com/open-mmlab/mmpose",
+      "https://github.com/Tau-J/rtmlib",
+      "https://arxiv.org/abs/2208.10040"
+    ],
+    "limitation": "Optional compatible ONNX; not anatomy or finger count verification."
+  },
+  {
+    "id": "KSVideoManualRegion",
+    "purpose": "Manual video mask",
+    "acknowledgment": "KS original normalized rectangular mask using PyTorch.",
+    "sources": [
+      "https://pytorch.org/docs/stable/torch.html"
+    ],
+    "limitation": "Static rectangle; not tracking."
+  },
+  {
+    "id": "KSVideoCharacterCrop",
+    "purpose": "Video crop",
+    "acknowledgment": "KS original fixed union crop, context padding and aspect-preserving resizing using supplied masks and PyTorch.",
+    "sources": [
+      "https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html"
+    ],
+    "limitation": "Not a tracker; separate subject masks supplied by caller."
+  },
+  {
+    "id": "KSVideoCharacterStitch",
+    "purpose": "Video region compositing",
+    "acknowledgment": "KS original inward feather, per-frame resizing and mask-preserving compositing using PyTorch.",
+    "sources": [
+      "https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html"
+    ],
+    "limitation": "Identical frame counts required; no motion reconstruction."
+  },
+  {
+    "id": "KSMotionInspector",
+    "purpose": "Motion screening",
+    "acknowledgment": "KS original motion report built on Gunnar Farneback optical flow via OpenCV.",
+    "sources": [
+      "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html"
+    ],
+    "limitation": "Flags motion and appearance anomalies; no anatomy verdict."
+  },
+  {
+    "id": "KSDeterministicEnhance",
+    "purpose": "Model-free resize and sharpen",
+    "acknowledgment": "KS original bounded luminance detail residual, conventional unsharp masking and OpenCV Lanczos4.",
+    "sources": [
+      "https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html",
+      "https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html"
+    ],
+    "limitation": "Cannot restore missing semantic details; output RAM budget."
+  },
+  {
+    "id": "KSAdaptiveRegion",
+    "purpose": "Distance-aware mask weighting",
+    "acknowledgment": "KS original short-side mask size weighting with smoothstep and temporal smoothing; uses externally provided masks.",
+    "sources": [
+      "https://numpy.org/doc/stable/"
+    ],
+    "limitation": "Does not track people or skip computation by itself."
+  },
+  {
+    "id": "KSReviewedRepairGate",
+    "purpose": "Lazy reviewed video switch",
+    "acknowledgment": "KS original reviewed selection using ComfyUI native lazy input API.",
+    "sources": [
+      "https://docs.comfy.org/custom-nodes/backend/lazy_evaluation"
+    ],
+    "limitation": "Manual decision; only saves work if no other output demands candidate."
+  },
+  {
+    "id": "KSTemporalRepairBlend",
+    "purpose": "Temporal repair residual blending",
+    "acknowledgment": "KS original residual blending with forward/backward Farneback consistency and photometric screening; OpenCV flow and remapping.",
+    "sources": [
+      "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html",
+      "https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html"
+    ],
+    "limitation": "Experimental; occlusion/fast motion can still fail. Supply unweighted candidate or account for repeated mask weighting."
+  },
+  {
+    "id": "KSPromptPrepare",
+    "purpose": "Literal, image and H3 base-video prompt preparation",
+    "acknowledgment": "KS deterministic formatter; H3 base-video section names follow MiniMax's official prompt guide. No language model, prompt rewriting or reference-to-video authoring is implemented.",
+    "sources": [
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md"
+    ],
+    "limitation": "User supplies content, dialogue and shot descriptions. Use literal mode for prestructured prompts and reference-to-video."
+  },
+  {
+    "id": "KSReferenceFolder",
+    "purpose": "Load one ordered reference and optional text sidecar from the ComfyUI input directory",
+    "acknowledgment": "KS implementation using Pillow, NumPy, Python pathlib and ComfyUI IMAGE conventions. Existing RefPacks is a separate integration candidate, not the source of this implementation.",
+    "sources": [
+      "https://pillow.readthedocs.io/",
+      "https://docs.comfy.org/custom-nodes/backend/datatypes",
+      "https://github.com/BExplains/ComfyUI-RefPacks"
+    ],
+    "limitation": "Still images only; zero-based lexicographic index; no multi-reference identity binding, latent pack or automatic queue."
+  },
+  {
+    "id": "KSResolutionPlan",
+    "purpose": "Choose pixel-bounded dimensions and H3 frame counts; estimate dense RGB and mask storage",
+    "acknowledgment": "KS dimension and duration planner; H3 frame lattice and 24 fps convention are model constraints from MiniMax H3 ecosystem. KS exact byte arithmetic and bounded working-set planning, inspired by Goose.",
+    "sources": [
+      "https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "https://github.com/aardappel/goose"
+    ],
+    "limitation": "Geometry advisor only, not a VRAM estimator; H3 preset caps at 345 frames (14.375 seconds), short requests snap to supported counts. Float32 dense media storage only; not total inference memory or an admission guarantee."
+  },
+  {
+    "id": "KSPromptUnderstanding",
+    "purpose": "Deterministic media evidence, hybrid prompt preparation, or AI endpoint assistance",
+    "acknowledgment": "New lightweight KS implementation informed by KS-RupayanFlow shared endpoint and evidence architecture, ReaVideoBreakdown shot analysis, Pixaroma prompt UX, H3 model prompt conventions, and OpenCV histogram and image operations. No community implementation code copied. Data-oriented bounded sampling inspired by Goose. Extended with OpenCV sparse Lucas-Kanade tracking and robust affine RANSAC; KS shot-aware sampling and named reference labels.",
+    "sources": [
+      "https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown",
+      "https://gitlab.com/pixaroma/ComfyUI-Pixaroma",
+      "https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI",
+      "https://github.com/1038lab/ComfyUI-QwenVL",
+      "https://github.com/alisson-anjos/ComfyUI-Molmo2-H3",
+      "https://docs.opencv.org/4.x/",
+      "https://github.com/aardappel/goose",
+      "https://github.com/jony100200/Kathamo",
+      "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html",
+      "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
+    ],
+    "limitation": "Measured image-plane motion is not proof of physical camera motion; sampled frames cannot establish continuous motion, audio or semantic facts. Named reference labels are user-supplied. Actual model quality, resource savings and UI qualification remain pending."
+  }
+]

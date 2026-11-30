@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-porosh"
+version = "0.1.0"
+description = "Porosh image and video production toolkit for ComfyUI."
+dependencies = ["numpy", "Pillow"]
+
+[project.urls]
+Repository = "https://github.com/jony100200/ComfyUI-Porosh"
+
+[tool.comfy]
+PublisherId = "REPLACE_WITH_CONFIRMED_PUBLISHER_ID"
+DisplayName = "Porosh"

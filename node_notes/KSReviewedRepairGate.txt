@@ -1,0 +1,6 @@
+KSReviewedRepairGate
+Purpose: Lazy reviewed video switch
+Acknowledgment: KS original reviewed selection using ComfyUI native lazy input API.
+Sources:
+https://docs.comfy.org/custom-nodes/backend/lazy_evaluation
+Limitations: Manual decision; only saves work if no other output demands candidate.

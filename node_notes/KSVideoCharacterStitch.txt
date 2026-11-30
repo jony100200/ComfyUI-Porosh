@@ -1,0 +1,6 @@
+KSVideoCharacterStitch
+Purpose: Video region compositing
+Acknowledgment: KS original inward feather, per-frame resizing and mask-preserving compositing using PyTorch.
+Sources:
+https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html
+Limitations: Identical frame counts required; no motion reconstruction.

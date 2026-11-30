@@ -1,0 +1,8 @@
+KSCharacterReferenceCompare
+Purpose: Fictional character reference comparison
+Acknowledgment: KS original alignment/comparison orchestration; Intel Open Model Zoo landmarks and face-reidentification models; OpenCV affine alignment.
+Sources:
+https://docs.openvino.ai/2023.3/omz_models_model_landmarks_regression_retail_0009.html
+https://docs.openvino.ai/2023.3/omz_models_model_face_reidentification_retail_0095.html
+https://docs.opencv.org/4.x/
+Limitations: Optional local models; scores are not an identity verdict.

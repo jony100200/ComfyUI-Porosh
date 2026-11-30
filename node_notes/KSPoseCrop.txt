@@ -1,0 +1,7 @@
+KSPoseCrop
+Purpose: Pose-based image region proposal
+Acknowledgment: KS original geometry and confidence screening using Google MoveNet SinglePose, executed through OpenVINO.
+Sources:
+https://www.tensorflow.org/hub/tutorials/movenet
+https://docs.openvino.ai/2025/openvino-workflow/model-preparation/convert-model-tensorflow-lite.html
+Limitations: Single person, not a hand/finger or motion correction model.

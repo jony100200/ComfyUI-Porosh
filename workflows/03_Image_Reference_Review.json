@@ -1,0 +1,352 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "title": "01 | Choose a reference",
+      "pos": [
+        60,
+        120
+      ],
+      "size": [
+        320,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 2,
+      "type": "KSPromptUnderstanding",
+      "title": "02 | Describe or improve prompt",
+      "pos": [
+        460,
+        120
+      ],
+      "size": [
+        440,
+        560
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "evidence_json",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSPromptUnderstanding"
+      },
+      "widgets_values": [
+        "Deterministic",
+        "Image prompt",
+        "Describe the reference and prepare a prompt that preserves its subject and style.",
+        "http://127.0.0.1:1234/v1",
+        "",
+        24,
+        4,
+        512,
+        90,
+        "Reference images",
+        ""
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 3,
+      "type": "KSDeterministicEnhance",
+      "title": "03 | Optional model-free detail",
+      "pos": [
+        460,
+        760
+      ],
+      "size": [
+        440,
+        290
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSDeterministicEnhance"
+      },
+      "widgets_values": [
+        1,
+        0,
+        1,
+        0.012,
+        0.045
+      ],
+      "color": "#28594f",
+      "bgcolor": "#203c36"
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "title": "04 | Proposed prompt",
+      "pos": [
+        980,
+        120
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "title": "05 | Measured evidence",
+      "pos": [
+        980,
+        425
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "title": "06 | Save image separately",
+      "pos": [
+        980,
+        760
+      ],
+      "size": [
+        420,
+        350
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Porosh/reference_review"
+      ],
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      2,
+      1,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "INPUT / reference",
+      "bounding": [
+        40,
+        60,
+        360,
+        450
+      ],
+      "color": "#426c85",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "UNDERSTAND / optional AI",
+      "bounding": [
+        440,
+        60,
+        480,
+        650
+      ],
+      "color": "#426c85",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "ENHANCE / off by default",
+      "bounding": [
+        440,
+        710,
+        480,
+        390
+      ],
+      "color": "#478d79",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "REVIEW & OUTPUT",
+      "bounding": [
+        960,
+        60,
+        460,
+        1090
+      ],
+      "color": "#776290",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,15 @@
+KSPromptUnderstanding
+Purpose: Deterministic media evidence, hybrid prompt preparation, or AI endpoint assistance
+Acknowledgment: New lightweight KS implementation informed by KS-RupayanFlow shared endpoint and evidence architecture, ReaVideoBreakdown shot analysis, Pixaroma prompt UX, H3 model prompt conventions, and OpenCV histogram and image operations. No community implementation code copied. Data-oriented bounded sampling inspired by Goose.
+Sources:
+https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown
+https://gitlab.com/pixaroma/ComfyUI-Pixaroma
+https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI
+https://github.com/1038lab/ComfyUI-QwenVL
+https://github.com/alisson-anjos/ComfyUI-Molmo2-H3
+https://docs.opencv.org/4.x/
+https://github.com/aardappel/goose
+https://github.com/jony100200/Kathamo
+Limitations: Deterministic statistics and possible hard cuts only, not semantic recognition; sampled RGB frames do not provide audio or continuous motion understanding. Endpoint responses are proposals, not verified observations. Local or private literal IP endpoints only. Live service, UI appearance, camera motion, per-shot semantic reconstruction and measured resource savings remain unverified.
+
+Extension: sparse Lucas-Kanade tracking and robust affine RANSAC via OpenCV; KS shot-aware sampling and role labels. Sources: https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html and https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html. Global image motion is not proof of physical camera movement. Named references are user labels, not identity verification.

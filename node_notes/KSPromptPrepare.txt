@@ -1,0 +1,6 @@
+KSPromptPrepare
+Purpose: Literal, image and H3 base-video prompt preparation
+Acknowledgment: KS deterministic formatter; H3 base-video section names follow MiniMax's official prompt guide. No language model, prompt rewriting or reference-to-video authoring is implemented.
+Sources:
+https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md
+Limitations: User supplies content, dialogue and shot descriptions. Use literal mode for prestructured prompts and reference-to-video.

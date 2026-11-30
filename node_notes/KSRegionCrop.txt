@@ -1,0 +1,7 @@
+KSRegionCrop
+Purpose: Image region selection
+Acknowledgment: KS original crop geometry; optional Intel Open Model Zoo face-detection-retail-0004 and PyTorch interpolation.
+Sources:
+https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html
+https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html
+Limitations: Manual mode needs no weights; automatic mode needs compatible OpenVINO detector. Single image.

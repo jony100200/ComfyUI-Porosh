@@ -1,0 +1,7 @@
+KSTemporalRepairBlend
+Purpose: Temporal repair residual blending
+Acknowledgment: KS original residual blending with forward/backward Farneback consistency and photometric screening; OpenCV flow and remapping.
+Sources:
+https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html
+https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html
+Limitations: Experimental; occlusion/fast motion can still fail. Supply unweighted candidate or account for repeated mask weighting.

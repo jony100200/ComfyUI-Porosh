@@ -1,0 +1,267 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VHS_LoadVideo",
+      "title": "01 | Reference clip · first 8 seconds",
+      "pos": [
+        60,
+        120
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": {
+        "video": "",
+        "force_rate": 6,
+        "custom_width": 512,
+        "custom_height": 0,
+        "frame_load_cap": 48,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "None",
+        "videopreview": {
+          "hidden": false,
+          "paused": true,
+          "params": {}
+        }
+      },
+      "color": "#24475c",
+      "bgcolor": "#172b37"
+    },
+    {
+      "id": 2,
+      "type": "KSPromptUnderstanding",
+      "title": "02 | Understand & propose",
+      "pos": [
+        500,
+        120
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "color": "#30485d",
+      "bgcolor": "#202d39",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "evidence_json",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSPromptUnderstanding"
+      },
+      "widgets_values": [
+        "Deterministic",
+        "Shot prompts",
+        "Describe the visible action and framing. Keep the original subject and style.",
+        "http://127.0.0.1:1234/v1",
+        "",
+        6,
+        4,
+        512,
+        90,
+        "Video frames",
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PreviewAny",
+      "title": "03 | Shot prompt proposals",
+      "pos": [
+        1020,
+        120
+      ],
+      "size": [
+        440,
+        265
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "color": "#514365",
+      "bgcolor": "#30283d",
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "title": "04 | Evidence & status",
+      "pos": [
+        1020,
+        425
+      ],
+      "size": [
+        440,
+        265
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "color": "#514365",
+      "bgcolor": "#30283d",
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "INPUT / bounded preview",
+      "bounding": [
+        40,
+        60,
+        400,
+        435
+      ],
+      "color": "#426c85",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "ANALYZE / three modes",
+      "bounding": [
+        480,
+        60,
+        480,
+        640
+      ],
+      "color": "#426c85",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "REVIEW / proposals only",
+      "bounding": [
+        1000,
+        60,
+        480,
+        660
+      ],
+      "color": "#776290",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}
