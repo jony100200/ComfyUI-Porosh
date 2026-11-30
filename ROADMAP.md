@@ -9,7 +9,10 @@
 - Sharpen without another model and export finished video.
 - Explore eight downloadable workflows, including a model-specific H3 reference-to-video recipe.
 
-## Next — easier everyday use
+## Next — faster, lighter everyday use
+
+- Faster model-free image and video refinement with less repeated mask processing.
+- More memory-conscious motion and regional processing on consumer hardware.
 
 - One-step discovery and installation through ComfyUI Manager.
 - Real before/after walkthroughs so creators can choose the useful enhancement for their shot.

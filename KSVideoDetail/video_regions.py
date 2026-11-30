@@ -51,7 +51,10 @@ class KSVideoCharacterCrop:
         n,h,w,_=images.shape
         # A fixed union box avoids crop wobble. Split shots if the actor traverses the frame.
         static=m.stride(0)==0
-        support=(m[0]>.1) if static else (m>.1).any(dim=0)
+        support=m[0]>.1
+        if not static:
+            for i in range(1,n):
+                support.logical_or_(m[i]>.1)
         yy=torch.where(support.any(dim=1))[0]
         xx=torch.where(support.any(dim=0))[0]
         if not yy.numel(): raise ValueError("No foreground mask; select or track character first")

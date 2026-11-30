@@ -13,8 +13,8 @@ def preview_flow_maps(c,p,shape):
     h,w=c.shape
     fn=lambda a,b:cv2.calcOpticalFlowFarneback(a,b,None,.5,3,15,3,5,1.2,0)
     f,b=fn(c,p),fn(p,c)
-    y,x=np.mgrid[:h,:w].astype(np.float32)
-    mx,my=x+f[...,0],y+f[...,1]
+    mx=f[...,0]+np.arange(w,dtype=np.float32)
+    my=f[...,1]+np.arange(h,dtype=np.float32)[:,None]
     back=cv2.remap(b,mx,my,cv2.INTER_LINEAR)
     sample=cv2.remap(p,mx,my,cv2.INTER_LINEAR)
     mag=np.linalg.norm(f,axis=-1)
@@ -29,9 +29,9 @@ def preview_flow_maps(c,p,shape):
     H,W=shape
     f=cv2.resize(f,(W,H),interpolation=cv2.INTER_LINEAR)
     f[...,0]*=W/w;f[...,1]*=H/h
-    Y,X=np.mgrid[:H,:W].astype(np.float32)
+    X=f[...,0]+np.arange(W,dtype=np.float32)
+    Y=f[...,1]+np.arange(H,dtype=np.float32)[:,None]
     weight=cv2.resize(confidence,(W,H),interpolation=cv2.INTER_LINEAR)
-    X+=f[...,0];Y+=f[...,1]
     weight*=((X>=0)&(X<=W-1)&(Y>=0)&(Y<=H-1))
     return X,Y,weight
 
@@ -49,8 +49,11 @@ class KSTemporalRepairBlend:
         out=torch.empty_like(original,device="cpu")
         previous=prev_delta=prev_mask=None
         prev_gray=None
+        static=mask.ndim==2 or (mask.ndim==3 and mask.shape[0]==1)
+        m=None
         for i in range(n):
-            a=frame(original[i]);c=frame(candidate[i]);m=mask_frame(mask,i,n,h,w)
+            a=frame(original[i]);c=frame(candidate[i])
+            if not static or i==0:m=mask_frame(mask,i,n,h,w)
             d=c-a
             gray=None
             if previous is not None and history_strength>0 and m.any() and prev_mask.any():
@@ -63,7 +66,10 @@ class KSTemporalRepairBlend:
                 agreement=np.max(np.abs(prior-d),axis=-1)<residual_agreement
                 alpha=(history_strength*conf*pm*m*agreement)[...,None]
                 d=d*(1-alpha)+prior*alpha
-            b=np.where(m[...,None]>0,np.clip(a+d*m[...,None],0,1),a)
+            b=d*m[...,None]
+            b+=a
+            np.clip(b,0,1,out=b)
+            np.copyto(b,a,where=m[...,None]<=0)
             out[i]=torch.from_numpy(b)
             previous=a;prev_delta=d;prev_mask=m;prev_gray=gray
         return (out,)

@@ -2,7 +2,7 @@
 
 # Porosh · পরশ
 
-**A touch of refinement.**
+**A touch of refinement. Refine more. Compute less.**
 
 Image & video production tools for ComfyUI, by Kalponic Studio.
 
@@ -72,7 +72,7 @@ Use the [guide](docs/USAGE.md) to configure your endpoint and review proposals. 
 
 ## What is coming next?
 
-Easier installation, practical before/after demonstrations and hardware-specific recommendations. See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
+Faster refinement, less repeated processing, easier installation and practical hardware-specific recommendations. Read the [latest update](docs/NEWS.md). See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
 
 ## Support Porosh
 

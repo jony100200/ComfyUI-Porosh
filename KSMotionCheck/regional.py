@@ -31,7 +31,8 @@ def sharpen(rgb,amount=.35,radius=1.,threshold=.012,limit=.045):
     d=y-cv2.GaussianBlur(y,(0,0),radius)
     d=np.sign(d)*np.maximum(np.abs(d)-threshold,0)
     d=np.clip(d*amount,-limit,limit)
-    return np.clip(rgb+d[...,None],0,1)
+    result=rgb+d[...,None]
+    return np.clip(result,0,1,out=result)
 
 class KSDeterministicEnhance:
     CATEGORY="KS/Video Detail"
@@ -45,14 +46,22 @@ class KSDeterministicEnhance:
         if scale==1 and (amount==0 or max_delta==0):return (images,)
         bounded(n,h*scale,w*scale)
         out=torch.empty((n,h*scale,w*scale,3),dtype=images.dtype,device="cpu")
+        static=mask is not None and (mask.ndim==2 or (mask.ndim==3 and mask.shape[0]==1))
+        m=None
         for i in range(n):
             a=frame(images[i])
-            m=mask_frame(mask,i,n,h,w) if mask is not None else None
+            if mask is not None and (not static or i==0):
+                m=mask_frame(mask,i,n,h,w)
+                if scale!=1:m=cv2.resize(m,(w*scale,h*scale),interpolation=cv2.INTER_LINEAR)
             if scale!=1:
-                a=np.clip(cv2.resize(a,(w*scale,h*scale),interpolation=cv2.INTER_LANCZOS4),0,1)
-                if m is not None:m=cv2.resize(m,(w*scale,h*scale),interpolation=cv2.INTER_LINEAR)
+                a=cv2.resize(a,(w*scale,h*scale),interpolation=cv2.INTER_LANCZOS4)
+                np.clip(a,0,1,out=a)
             b=sharpen(a,amount,radius,threshold,max_delta)
-            if m is not None:b=np.where(m[...,None]>0,a+(b-a)*m[...,None],a)
+            if m is not None:
+                b-=a
+                b*=m[...,None]
+                b+=a
+                np.copyto(b,a,where=m[...,None]<=0)
             out[i]=torch.from_numpy(b)
         return (out,)
 
