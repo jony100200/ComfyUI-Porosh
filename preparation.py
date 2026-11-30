@@ -49,13 +49,14 @@ def inside(root,relative):
     return p
 
 def folder_files(root,folder):
+    root=Path(root).resolve(strict=True)
     base=inside(root,folder)
     if not base.is_dir():raise ValueError("Select a folder inside ComfyUI input")
     # Only enumerate direct children; never load the folder into a tensor batch.
     candidates=[]
     for p in base.iterdir():
         if p.suffix.lower() in IMAGE_EXT and p.is_file():
-            if not p.resolve().is_relative_to(Path(root).resolve()):raise ValueError("Reference escapes input root")
+            if not p.resolve().is_relative_to(root):raise ValueError("Reference escapes input root")
             candidates.append(p)
             if len(candidates)>5000:raise ValueError("Too many references; split folder")
     return sorted(candidates,key=lambda p:(p.name.casefold(),p.name))

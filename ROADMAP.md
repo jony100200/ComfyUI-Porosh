@@ -12,6 +12,7 @@
 ## Next — faster, lighter everyday use
 
 - Faster model-free image and video refinement with less repeated mask processing.
+- Lightweight sequential reference-job preparation for existing API workflows.
 - More memory-conscious motion and regional processing on consumer hardware.
 
 - One-step discovery and installation through ComfyUI Manager.
@@ -21,7 +22,7 @@
 
 ## Later — guided by real creator needs
 
-- Reusable reference collections and sequential batch production when they save time in actual workflows.
+- Reusable multi-reference collections when they save time in actual workflows.
 - Additional model-specific recipes when they offer a useful difference.
 - Improvements requested by creators, rather than more nodes for their own sake.
 
