@@ -50,11 +50,13 @@ class KSVideoCharacterCrop:
         m=validate(images,mask)
         n,h,w,_=images.shape
         # A fixed union box avoids crop wobble. Split shots if the actor traverses the frame.
-        support=(m>.1).any(dim=0)
-        yy,xx=torch.where(support)
+        static=m.stride(0)==0
+        support=(m[0]>.1) if static else (m>.1).any(dim=0)
+        yy=torch.where(support.any(dim=1))[0]
+        xx=torch.where(support.any(dim=0))[0]
         if not yy.numel(): raise ValueError("No foreground mask; select or track character first")
-        y0,y1=int(yy.min()),int(yy.max())+1
-        x0,x1=int(xx.min()),int(xx.max())+1
+        y0,y1=int(yy[0]),int(yy[-1])+1
+        x0,x1=int(xx[0]),int(xx[-1])+1
         pad=math.ceil(max(y1-y0,x1-x0)*context)
         x0,x1=max(0,x0-pad),min(w,x1+pad)
         y0,y1=max(0,y0-pad),min(h,y1+pad)
@@ -69,9 +71,12 @@ class KSVideoCharacterCrop:
         masks=torch.empty((n,oh,ow),device=images.device,dtype=torch.float32)
         for i in range(n):
             rgb=images[i:i+1,y0:y1,x0:x1].permute(0,3,1,2).float()
-            a=m[i:i+1,None,y0:y1,x0:x1]
             crops[i]=F.pad(resize(rgb,rh,rw),padding,mode="replicate")[0].permute(1,2,0)
-            masks[i]=F.pad(resize(a,rh,rw),padding)[0,0]
+            if not static or i==0:
+                a=m[i:i+1,None,y0:y1,x0:x1]
+                masks[i]=F.pad(resize(a,rh,rw),padding)[0,0]
+            else:
+                masks[i].copy_(masks[0])
         region={"shape":(n,h,w,3),"box":(x0,y0,x1,y1),"content":(px,py,rw,rh),"canvas":(oh,ow),"mask":m}
         report=f"{n} frames; source {w}x{h}; region {cw}x{ch}; crop {ow}x{oh}; area {cw*ch/(w*h):.1%}"
         return crops,masks,region,report,ow,oh,n
@@ -94,16 +99,18 @@ class KSVideoCharacterStitch:
         px,py,rw,rh=region["content"]
         out=original.clone()
         m=region["mask"]
+        static=m.stride(0)==0
+        a=None
         for i in range(n):
             raw=candidate[i:i+1,py:py+rh,px:px+rw].to(original.device,torch.float32)
             if not torch.isfinite(raw).all(): raise ValueError("Non-finite candidate frame")
             repaired=resize(raw.permute(0,3,1,2),y1-y0,x1-x0)[0].permute(1,2,0).clamp(0,1)
-            a=m[i:i+1,None,y0:y1,x0:x1]
-            if feather:
-                k=2*feather+1
-                # Inward feather only: never modify pixels outside supplied mask.
-                a=a*F.avg_pool2d(a,k,stride=1,padding=feather,count_include_pad=True)
-            a=a[0,0,:,:,None]*strength
+            if not static or a is None:
+                a=m[i:i+1,None,y0:y1,x0:x1]
+                if feather:
+                    k=2*feather+1
+                    a=a*F.avg_pool2d(a,k,stride=1,padding=feather,count_include_pad=True)
+                a=a[0,0,:,:,None]*strength
             src=original[i,y0:y1,x0:x1]
             out[i,y0:y1,x0:x1]=torch.where(a>0,src*(1-a)+repaired*a,src)
         return (out,)

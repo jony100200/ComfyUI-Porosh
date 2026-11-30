@@ -1,5 +1,4 @@
 """Deterministic regional processing. No trained weights. CPU only."""
-import math
 import cv2
 import numpy as np
 import torch
@@ -72,13 +71,17 @@ class KSAdaptiveRegion:
         bounded(n,h,w,1)
         out=torch.empty((n,h,w),dtype=torch.float32)
         weights=[]; prev=None
+        static=mask.ndim==2 or (mask.ndim==3 and mask.shape[0]==1)
+        size=0
         for i in range(n):
-            m=mask_frame(mask,i,n,h,w)
-            yy,xx=np.where(m>.1)
-            if not yy.size:
+            if not static or i==0:
+                m=mask_frame(mask,i,n,h,w)
+                support=m>.1
+                yy=np.flatnonzero(support.any(axis=1))
+                xx=np.flatnonzero(support.any(axis=0))
+                size=min(yy[-1]-yy[0]+1,xx[-1]-xx[0]+1) if yy.size else 0
+            if not size:
                 out[i].zero_();weights.append(0.);prev=None;continue
-            # Short bounding-box axis, not face identity or anatomy.
-            size=min(yy.max()-yy.min()+1,xx.max()-xx.min()+1)
             a=float(np.clip((zero_above_px-size)/(zero_above_px-full_below_px),0,1))
             a=a*a*(3-2*a)
             a=a if prev is None else smoothing*prev+(1-smoothing)*a

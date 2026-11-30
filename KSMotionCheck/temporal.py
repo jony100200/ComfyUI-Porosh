@@ -7,7 +7,9 @@ from .motion import gray_preview
 
 def flow_maps(current,previous,max_side=320):
     # Map current pixels into previous frame using original footage, not generated repair.
-    c,p=gray_preview(current,max_side),gray_preview(previous,max_side)
+    return preview_flow_maps(gray_preview(current,max_side),gray_preview(previous,max_side),current.shape[:2])
+
+def preview_flow_maps(c,p,shape):
     h,w=c.shape
     fn=lambda a,b:cv2.calcOpticalFlowFarneback(a,b,None,.5,3,15,3,5,1.2,0)
     f,b=fn(c,p),fn(p,c)
@@ -24,7 +26,7 @@ def flow_maps(current,previous,max_side=320):
     # Suppress all history at hard cuts or wholesale appearance changes.
     if np.mean(np.abs(c.astype(np.float32)-p.astype(np.float32)))/255>.35:
         confidence.fill(0)
-    H,W=current.shape[:2]
+    H,W=shape
     f=cv2.resize(f,(W,H),interpolation=cv2.INTER_LINEAR)
     f[...,0]*=W/w;f[...,1]*=H/h
     Y,X=np.mgrid[:H,:W].astype(np.float32)
@@ -46,11 +48,16 @@ class KSTemporalRepairBlend:
         bounded(n,h,w)
         out=torch.empty_like(original,device="cpu")
         previous=prev_delta=prev_mask=None
+        prev_gray=None
         for i in range(n):
             a=frame(original[i]);c=frame(candidate[i]);m=mask_frame(mask,i,n,h,w)
-            d=(c-a)
+            d=c-a
+            gray=None
             if previous is not None and history_strength>0 and m.any() and prev_mask.any():
-                x,y,conf=flow_maps(a,previous,preview_max_side)
+                gray=gray_preview(a,preview_max_side)
+                if prev_gray is None:
+                    prev_gray=gray_preview(previous,preview_max_side)
+                x,y,conf=preview_flow_maps(gray,prev_gray,(h,w))
                 prior=cv2.remap(prev_delta,x,y,cv2.INTER_LINEAR)
                 pm=cv2.remap(prev_mask,x,y,cv2.INTER_LINEAR)
                 agreement=np.max(np.abs(prior-d),axis=-1)<residual_agreement
@@ -58,5 +65,5 @@ class KSTemporalRepairBlend:
                 d=d*(1-alpha)+prior*alpha
             b=np.where(m[...,None]>0,np.clip(a+d*m[...,None],0,1),a)
             out[i]=torch.from_numpy(b)
-            previous=a;prev_delta=d;prev_mask=m
+            previous=a;prev_delta=d;prev_mask=m;prev_gray=gray
         return (out,)
