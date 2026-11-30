@@ -23,3 +23,17 @@ python tools/prepare_reference_batch.py --template workflow_api.json --input-roo
 ```
 
 Replace the three node IDs with the native LoadImage node, the node holding the literal prompt, and the output node holding `filename_prefix`. Use `--prompt-field description` when the target is Porosh Prompt Prepare. The output folder must be new. The tool writes ordered API graphs and a manifest; it does **not** submit jobs. Run them with your existing API runner one at a time. Images without sidecars use the template prompt. This is for sequential single-reference work, not a simultaneous multi-reference conditioning pack.
+
+## Try several prompts with one workflow
+
+Keep your model, settings and reference inputs fixed while preparing a separate job for each prompt. Save a JSON array of prompt strings as `prompts.json`, for example:
+
+```json
+["A quiet village at dawn.\nWide establishing shot.", "A quiet village at dusk.\nWide establishing shot."]
+```
+
+```bash
+python tools/prepare_reference_batch.py --template workflow_api.json --prompts prompts.json --prompt-node 2 --save-node 3 --prefix variations --output prompt_jobs
+```
+
+Use `--prompt-field description` for Porosh Prompt Prepare. Each entry becomes its own numbered API graph. Multiline prompts and repeated entries remain intact; the existing reference and sampler settings stay unchanged. Choose the seed behavior in your template before preparing jobs. The list supports up to 500 prompts, 64 KiB per prompt and 8 MiB per input file. Run the resulting jobs sequentially with your existing runner; the helper does not generate images, vary seeds automatically or submit jobs.

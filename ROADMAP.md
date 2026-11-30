@@ -12,13 +12,14 @@
 ## Next — faster, lighter everyday use
 
 - Faster model-free image and video refinement with less repeated mask processing.
-- Lightweight sequential reference-job preparation for existing API workflows.
+- Lightweight sequential prompt and reference-job preparation for existing API workflows.
 - More memory-conscious motion and regional processing on consumer hardware.
 
 - One-step discovery and installation through ComfyUI Manager.
 - Real before/after walkthroughs so creators can choose the useful enhancement for their shot.
 - Practical settings and hardware guidance for Intel Arc and NVIDIA.
 - Easier ways to use the existing selective-refinement and video-production recipes.
+- A clearer Porosh sidebar with local icons and touch-friendly controls.
 
 ## Later — guided by real creator needs
 
