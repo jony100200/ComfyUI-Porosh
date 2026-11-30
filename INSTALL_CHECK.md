@@ -1,8 +1,10 @@
-# Candidate installation check
-Not published. Use a separate ComfyUI test instance; do not load duplicate Porosh / legacy KS node IDs.
-Use its existing Torch, NumPy, Pillow and one OpenCV distribution that imports cv2.
-Check versions and imports with the runtime Python, not system Python. No automatic package installation or GPU replacement.
-Optional OpenVINO and compatible detector files are needed for specialist detectors only.
-VideoHelperSuite is required for the video examples; native PreviewAny for the review examples.
-Choose a short nonprivate source; test all four examples before migration. Do not include credentials in workflows.
-The Porosh Registry metadata template is not activated until the publisher and repository are confirmed.
+# Installation notes
+
+Install Porosh in ComfyUI's custom_nodes directory and restart. Search for Porosh in the node menu.
+
+- Use the existing ComfyUI Torch, NumPy, Pillow and OpenCV environment.
+- Video examples use VideoHelperSuite. Review examples use native PreviewAny.
+- Optional specialist detectors need compatible detector assets and OpenVINO.
+- Avoid loading the standalone KSRegionalDetail, KSVideoDetail and KSMotionCheck packages together with Porosh; their node IDs overlap.
+
+See [the usage guide](docs/USAGE.md) for details. This is an early preview; try it in a separate test installation.
