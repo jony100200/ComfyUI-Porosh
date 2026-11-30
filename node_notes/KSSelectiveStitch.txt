@@ -1,7 +1,0 @@
-KSSelectiveStitch
-Purpose: Selective image repair
-Acknowledgment: KS original ROI size/sharpness rule and inherited KSRegionStitch; ComfyUI native lazy execution.
-Sources:
-https://docs.comfy.org/custom-nodes/backend/lazy_evaluation
-https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html
-Limitations: Threshold is heuristic; review-only default.

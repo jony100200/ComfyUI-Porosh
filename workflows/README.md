@@ -1,12 +1,12 @@
-# Porosh workflows
+# Workflows you can use
 
-Choose a starter, open its JSON in ComfyUI and select your own media.
+Choose a JSON file, open it in ComfyUI, select your own media and inspect the output.
 
-| Workflow | Purpose | Requirements |
+| Workflow | What you get | Requirements |
 | --- | --- | --- |
-| [Video Detail](01_Video_Detail_24fps.json) | 24 fps clip enhancement; optional sharpening | VideoHelperSuite |
-| [Video Understanding](02_Video_Understanding.json) | Sample the first ~8 seconds; shot evidence and prompt proposals | VideoHelperSuite, PreviewAny |
-| [Image Reference Review](03_Image_Reference_Review.json) | Still-image prompt/evidence review; enhancement off by default | PreviewAny |
-| [Manual Region Preview](04_Manual_Region_Preview.json) | First 39 frames; manual crop and silent preview | VideoHelperSuite |
+| [Sharpen a video without AI](01_Sharpen_Video_Without_AI_24fps.json) | A short 24 fps source; adjustable sharpening. Connect source audio to the video output. | VideoHelperSuite |
+| [Analyze video and prepare shot prompts](02_Analyze_Video_and_Prepare_Shot_Prompts.json) | Inspect the first ~8 seconds. Deterministic mode gives evidence; Hybrid or AI only with a local vision model proposes descriptions. | VideoHelperSuite, PreviewAny |
+| [Analyze an image and prepare a prompt](03_Analyze_Image_and_Prepare_Prompt.json) | Inspect a still reference and optionally ask a local vision model for a prompt. Image enhancement is off by default. | PreviewAny |
+| [Select and preview a video region](04_Select_and_Preview_Video_Region.json) | Preview a fixed crop of the first 39 frames. Silent preview, not a tracker or final render. | VideoHelperSuite |
 
-Start with short clips. For longer video, use a suitable streaming workflow. For configuration and delivery, see the [usage guide](../docs/USAGE.md).
+For longer videos and original audio stream copying, see [Export Video](../tools/README.md).

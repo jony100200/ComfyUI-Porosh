@@ -1,6 +1,7 @@
 [project]
 name = "comfyui-porosh"
 version = "0.1.0"
+license = { file = "LICENSE" }
 description = "Porosh image and video production toolkit for ComfyUI."
 dependencies = ["numpy", "Pillow"]
 

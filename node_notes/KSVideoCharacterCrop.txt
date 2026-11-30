@@ -1,6 +1,0 @@
-KSVideoCharacterCrop
-Purpose: Video crop
-Acknowledgment: KS original fixed union crop, context padding and aspect-preserving resizing using supplied masks and PyTorch.
-Sources:
-https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html
-Limitations: Not a tracker; separate subject masks supplied by caller.

@@ -1,7 +1,0 @@
-KSDeterministicEnhance
-Purpose: Model-free resize and sharpen
-Acknowledgment: KS original bounded luminance detail residual, conventional unsharp masking and OpenCV Lanczos4.
-Sources:
-https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html
-https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html
-Limitations: Cannot restore missing semantic details; output RAM budget.

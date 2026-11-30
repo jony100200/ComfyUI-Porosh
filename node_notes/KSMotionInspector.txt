@@ -1,6 +1,0 @@
-KSMotionInspector
-Purpose: Motion screening
-Acknowledgment: KS original motion report built on Gunnar Farneback optical flow via OpenCV.
-Sources:
-https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html
-Limitations: Flags motion and appearance anomalies; no anatomy verdict.

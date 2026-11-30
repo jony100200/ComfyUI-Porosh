@@ -1,6 +1,0 @@
-KSRegionStitch
-Purpose: Legacy image stitch
-Acknowledgment: KS original ellipse/rectangle feathering and compositing; conventional smoothstep and PyTorch tensor operations.
-Sources:
-https://pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html
-Limitations: Compatibility only; prefer selective stitch for new workflows.

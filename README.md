@@ -10,9 +10,10 @@ Image & video production tools for ComfyUI, by Kalponic Studio.
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20nodes-315c76?style=flat-square)](https://github.com/Comfy-Org/ComfyUI)
 [![Python](https://img.shields.io/badge/Python-tools-3670A0?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-image%20%26%20video-258676?style=flat-square&logo=opencv&logoColor=white)](https://opencv.org/)
+[![MIT](https://img.shields.io/github/license/jony100200/ComfyUI-Porosh?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/jony100200/ComfyUI-Porosh?style=flat-square&logo=github)](https://github.com/jony100200/ComfyUI-Porosh/stargazers)
 
-[**Get started**](#installation) · [**Workflows**](workflows/README.md) · [**Node guide**](docs/USAGE.md) · [**Releases**](https://github.com/jony100200/ComfyUI-Porosh/releases)
+[**Get started**](#installation) · [**Workflows**](workflows/README.md) · [**Node guide**](node_notes/README.md) · [**Roadmap**](ROADMAP.md) · [**Releases**](https://github.com/jony100200/ComfyUI-Porosh/releases)
 
 </div>
 
@@ -30,16 +31,16 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**19 nodes. Four starter workflows. No bundled model weights.**
+**18 creative tools + 1 compatibility node. Four starter workflows. No bundled model weights.**
 
 ## Workflows
 
 | Start with | What it does |
 | --- | --- |
-| [Video Detail](workflows/01_Video_Detail_24fps.json) | Optional sharpening and 24 fps video output. |
-| [Video Understanding](workflows/02_Video_Understanding.json) | Inspect sampled shots and prepare prompt proposals. |
-| [Image Reference Review](workflows/03_Image_Reference_Review.json) | Analyze a still reference and optionally enhance it. |
-| [Manual Region Preview](workflows/04_Manual_Region_Preview.json) | Select and preview a subject region from a short clip. |
+| [Sharpen video without AI](workflows/01_Sharpen_Video_Without_AI_24fps.json) | Optional sharpening and 24 fps video output. |
+| [Analyze video and prepare shot prompts](workflows/02_Analyze_Video_and_Prepare_Shot_Prompts.json) | Inspect sampled shots and prepare prompt proposals. |
+| [Analyze an image and prepare a prompt](workflows/03_Analyze_Image_and_Prepare_Prompt.json) | Analyze a still reference and optionally enhance it. |
+| [Select and preview a video region](workflows/04_Select_and_Preview_Video_Region.json) | Select and preview a subject region from a short clip. |
 
 Open any JSON in ComfyUI, select your media, and use the nodes you need. See the [workflow guide](workflows/README.md) for requirements.
 
@@ -65,8 +66,14 @@ Video examples require [VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI
 
 Use the [guide](docs/USAGE.md) to configure your endpoint and review proposals. Sampled video analysis is not continuous video or audio understanding. Regional repair uses your chosen model; it does not guarantee reconstruction of missing detail. Resource estimates are media-buffer estimates, not total model VRAM requirements.
 
+## What is coming next?
+
+Easier installation, practical selective-refinement recipes and real before/after examples. See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
+
 ## Support Porosh
 
 If Porosh helps your workflow, [star the repository](https://github.com/jony100200/ComfyUI-Porosh) and share it with other ComfyUI creators. For questions, suggestions and reproducible issues, use [GitHub Issues](https://github.com/jony100200/ComfyUI-Porosh/issues).
 
-[Individual node notes](node_notes/) · [Acknowledgments](NODE_ACKNOWLEDGMENTS.md)
+[Explore every node](node_notes/README.md) · [What's next](ROADMAP.md) · [Optional video export tool](tools/README.md) · [Acknowledgments](NODE_ACKNOWLEDGMENTS.md)
+
+[Contribute](CONTRIBUTING.md) · [Community](CODE_OF_CONDUCT.md) · [MIT](LICENSE)

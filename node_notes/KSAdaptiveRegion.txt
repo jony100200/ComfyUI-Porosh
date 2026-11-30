@@ -1,6 +1,0 @@
-KSAdaptiveRegion
-Purpose: Distance-aware mask weighting
-Acknowledgment: KS original short-side mask size weighting with smoothstep and temporal smoothing; uses externally provided masks.
-Sources:
-https://numpy.org/doc/stable/
-Limitations: Does not track people or skip computation by itself.

@@ -1,8 +1,0 @@
-KSHandLandmarks
-Purpose: Hand landmark inspection
-Acknowledgment: KS original preprocessing/overlay and SimCC decoding integration; OpenMMLab RTMPose Hand5 and RTMLib raw export references.
-Sources:
-https://github.com/open-mmlab/mmpose
-https://github.com/Tau-J/rtmlib
-https://arxiv.org/abs/2208.10040
-Limitations: Optional compatible ONNX; not anatomy or finger count verification.

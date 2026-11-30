@@ -1,6 +1,0 @@
-KSVideoManualRegion
-Purpose: Manual video mask
-Acknowledgment: KS original normalized rectangular mask using PyTorch.
-Sources:
-https://pytorch.org/docs/stable/torch.html
-Limitations: Static rectangle; not tracking.

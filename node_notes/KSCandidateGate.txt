@@ -1,6 +1,0 @@
-KSCandidateGate
-Purpose: Image repair candidate review
-Acknowledgment: KS original boundary and native Laplacian variance checks; standard Laplacian operator.
-Sources:
-https://docs.opencv.org/4.x/d5/db5/tutorial_laplace_operator.html
-Limitations: Not semantic quality or anatomy detection; candidate already computed.

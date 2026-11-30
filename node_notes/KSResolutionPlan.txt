@@ -1,9 +1,0 @@
-KSResolutionPlan
-Purpose: Choose pixel-bounded dimensions and H3 frame counts
-Acknowledgment: KS dimension and duration planner; H3 frame lattice and 24 fps convention are model constraints from MiniMax H3 ecosystem.
-Sources:
-https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union
-https://huggingface.co/MiniMaxAI/MiniMax-H3
-Limitations: Geometry advisor only, not a VRAM estimator; H3 preset caps at 345 frames (14.375 seconds), short requests snap to supported counts.
-
-Memory extension: exact dense float32 RGB and mask storage arithmetic, a 768 MiB source-plus-2x-output planning target, and a suggested streaming chunk limit; not model VRAM admission. No geometry change. Goose-inspired estimate-before-allocation approach.

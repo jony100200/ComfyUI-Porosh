@@ -1,8 +1,0 @@
-KSReferenceFolder
-Purpose: Load one ordered reference and optional text sidecar from the ComfyUI input directory
-Acknowledgment: KS implementation using Pillow, NumPy, Python pathlib and ComfyUI IMAGE conventions. Existing RefPacks is a separate integration candidate, not the source of this implementation.
-Sources:
-https://pillow.readthedocs.io/
-https://docs.comfy.org/custom-nodes/backend/datatypes
-https://github.com/BExplains/ComfyUI-RefPacks
-Limitations: Still images only; zero-based lexicographic index; no multi-reference identity binding, latent pack or automatic queue.
