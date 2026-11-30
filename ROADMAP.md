@@ -4,21 +4,22 @@
 
 - Prepare prompts and references without a separate application.
 - Analyze images and sampled video with optional local AI.
-- Refine a selected region instead of regenerating the whole scene.
-- Inspect motion, sharpen without another model and export a finished video.
-- Start from four ready-to-open example workflows and the node guide.
+- Refine a selected image or video region and preserve the surrounding scene.
+- Inspect motion and review temporal repair proposals.
+- Sharpen without another model and export finished video.
+- Explore eight downloadable workflows, including a model-specific H3 reference-to-video recipe.
 
 ## Next — easier everyday use
 
-- More straightforward setup through ComfyUI Manager.
-- Clearer image and video walkthroughs with real before/after examples.
-- Ready-to-use selective refinement workflows for common production tasks.
-- Practical hardware guidance for Intel Arc and NVIDIA users.
+- One-step discovery and installation through ComfyUI Manager.
+- Real before/after walkthroughs so creators can choose the useful enhancement for their shot.
+- Practical settings and hardware guidance for Intel Arc and NVIDIA.
+- Easier ways to use the existing selective-refinement and video-production recipes.
 
 ## Later — guided by real creator needs
 
-- Easier reference collections and sequential batch production, if they save time in actual workflows.
-- Additional ready-to-use model-specific recipes when there is a useful difference.
+- Reusable reference collections and sequential batch production when they save time in actual workflows.
+- Additional model-specific recipes when they offer a useful difference.
 - Improvements requested by creators, rather than more nodes for their own sake.
 
 These are intended directions, not promised dates. Suggest a workflow or problem in GitHub Issues.

@@ -6,7 +6,7 @@
 
 Image & video production tools for ComfyUI, by Kalponic Studio.
 
-[![Preview release](https://img.shields.io/badge/release-v0.1.0--rc1-685b91?style=flat-square&logo=github)](https://github.com/jony100200/ComfyUI-Porosh/releases)
+[![Preview release](https://img.shields.io/badge/release-v0.1.0--rc2-685b91?style=flat-square&logo=github)](https://github.com/jony100200/ComfyUI-Porosh/releases)
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20nodes-315c76?style=flat-square)](https://github.com/Comfy-Org/ComfyUI)
 [![Python](https://img.shields.io/badge/Python-tools-3670A0?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-image%20%26%20video-258676?style=flat-square&logo=opencv&logoColor=white)](https://opencv.org/)
@@ -31,7 +31,7 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**18 creative tools + 1 compatibility node. Four starter workflows. No bundled model weights.**
+**18 creative tools + 1 compatibility node. Eight practical workflows. No bundled model weights.**
 
 ## Workflows
 
@@ -41,6 +41,10 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | [Analyze video and prepare shot prompts](workflows/02_Analyze_Video_and_Prepare_Shot_Prompts.json) | Inspect sampled shots and prepare prompt proposals. |
 | [Analyze an image and prepare a prompt](workflows/03_Analyze_Image_and_Prepare_Prompt.json) | Analyze a still reference and optionally enhance it. |
 | [Select and preview a video region](workflows/04_Select_and_Preview_Video_Region.json) | Select and preview a subject region from a short clip. |
+| [Refine only a selected image region](workflows/05_Refine_Only_a_Selected_Image_Region.json) | Refine a face, hand or detail without processing the whole image. |
+| [Refine video region and keep background](workflows/06_Refine_Video_Region_and_Keep_Background.json) | Crop, refine and reinsert a selected subject. |
+| [Inspect motion and reduce repair flicker](workflows/07_Inspect_Motion_and_Reduce_Repair_Flicker.json) | Review motion and stabilize an aligned candidate repair. |
+| [Create H3 video with image reference and audio](workflows/08_Create_H3_Video_with_Image_Reference_and_Audio.json) | Model-specific reference-to-video recipe with optional finishing. |
 
 Open any JSON in ComfyUI, select your media, and use the nodes you need. See the [workflow guide](workflows/README.md) for requirements.
 
@@ -68,7 +72,7 @@ Use the [guide](docs/USAGE.md) to configure your endpoint and review proposals. 
 
 ## What is coming next?
 
-Easier installation, practical selective-refinement recipes and real before/after examples. See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
+Easier installation, practical before/after demonstrations and hardware-specific recommendations. See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
 
 ## Support Porosh
 

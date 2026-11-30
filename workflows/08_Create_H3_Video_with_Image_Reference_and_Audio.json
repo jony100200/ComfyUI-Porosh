@@ -1,0 +1,1215 @@
+{
+  "last_node_id": 20,
+  "last_link_id": 26,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "title": "01 | Choose your reference image",
+      "pos": [
+        60,
+        120
+      ],
+      "size": [
+        320,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 2,
+      "type": "KSPromptPrepare",
+      "title": "02 | Describe motion, scene and audio",
+      "pos": [
+        450,
+        120
+      ],
+      "size": [
+        370,
+        420
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSPromptPrepare"
+      },
+      "widgets_values": [
+        "literal",
+        "Use <Picture 1> as the visual reference. A gentle camera pullback reveals the surrounding environment. Preserve the subject and setting. Natural ambient sound.",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 3,
+      "type": "KSResolutionPlan",
+      "title": "03 | Plan short H3 clip",
+      "pos": [
+        450,
+        610
+      ],
+      "size": [
+        370,
+        290
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSResolutionPlan"
+      },
+      "widgets_values": [
+        "H3 video 24 fps",
+        960,
+        544,
+        5.17,
+        1048576
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 4,
+      "type": "UNETLoader",
+      "title": "Choose compatible TriPRISM video model",
+      "pos": [
+        60,
+        1120
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "TriPRISM-TurboFusion-Ojon-Adaptive-W4A8-W6A8.safetensors",
+        "default"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 5,
+      "type": "CLIPLoader",
+      "title": "Choose matching H3 encoder",
+      "pos": [
+        60,
+        1280
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "title": "Video VAE",
+      "pos": [
+        60,
+        1470
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            9,
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 7,
+      "type": "VAELoader",
+      "title": "Audio VAE",
+      "pos": [
+        60,
+        1620
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 8,
+      "type": "MiniMaxChunkFeedForward",
+      "title": "Bound feed-forward working set",
+      "pos": [
+        450,
+        1120
+      ],
+      "size": [
+        370,
+        130
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxChunkFeedForward"
+      },
+      "widgets_values": [
+        4,
+        4096
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxH3SigmaShift",
+      "title": "TriPRISM video/audio shift",
+      "pos": [
+        450,
+        1310
+      ],
+      "size": [
+        370,
+        130
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            12,
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12,
+        3
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "title": "04 | H3 reference conditioning",
+      "pos": [
+        880,
+        120
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 10
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 5,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 6,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": 7,
+          "widget": {
+            "name": "length"
+          }
+        },
+        {
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "ref_image_size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        960,
+        544,
+        124,
+        "match"
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 11,
+      "type": "PreviewAny",
+      "title": "Resolution and media budget",
+      "pos": [
+        880,
+        610
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 11
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    },
+    {
+      "id": 12,
+      "type": "BetaSamplingScheduler",
+      "title": "TriPRISM 8-step Beta schedule",
+      "pos": [
+        880,
+        1120
+      ],
+      "size": [
+        390,
+        155
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BetaSamplingScheduler"
+      },
+      "widgets_values": [
+        8,
+        0.5,
+        0.7
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 13,
+      "type": "BasicGuider",
+      "title": "Native conditioning guider",
+      "pos": [
+        880,
+        1340
+      ],
+      "size": [
+        390,
+        110
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 14,
+      "type": "RandomNoise",
+      "title": "Seed",
+      "pos": [
+        880,
+        1510
+      ],
+      "size": [
+        390,
+        100
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        42601,
+        "fixed"
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 15,
+      "type": "KSamplerSelect",
+      "title": "Euler",
+      "pos": [
+        880,
+        1660
+      ],
+      "size": [
+        390,
+        100
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 16,
+      "type": "SamplerCustomAdvanced",
+      "title": "05 | Generate video and audio",
+      "pos": [
+        1340,
+        120
+      ],
+      "size": [
+        360,
+        210
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 15
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            20,
+            22
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 17,
+      "type": "VAEDecodeTiled",
+      "title": "06 | Tiled video decode",
+      "pos": [
+        1340,
+        400
+      ],
+      "size": [
+        360,
+        190
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        256,
+        64,
+        32,
+        8
+      ],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 18,
+      "type": "VAEDecodeAudio",
+      "title": "Decode generated audio",
+      "pos": [
+        1340,
+        680
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": [],
+      "color": "#655135",
+      "bgcolor": "#383024"
+    },
+    {
+      "id": 19,
+      "type": "KSDeterministicEnhance",
+      "title": "07 | Optional detail (off by default)",
+      "pos": [
+        1770,
+        120
+      ],
+      "size": [
+        360,
+        290
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSDeterministicEnhance"
+      },
+      "widgets_values": [
+        1,
+        0,
+        1,
+        0.012,
+        0.045
+      ],
+      "color": "#28594f",
+      "bgcolor": "#203c36"
+    },
+    {
+      "id": 20,
+      "type": "VHS_VideoCombine",
+      "title": "08 | Save video and generated audio",
+      "pos": [
+        2200,
+        120
+      ],
+      "size": [
+        350,
+        340
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "Porosh/h3_reference_video",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      8,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      1,
+      0,
+      10,
+      3,
+      "IMAGE"
+    ],
+    [
+      4,
+      2,
+      0,
+      10,
+      4,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      0,
+      10,
+      5,
+      "INT"
+    ],
+    [
+      6,
+      3,
+      1,
+      10,
+      6,
+      "INT"
+    ],
+    [
+      7,
+      3,
+      2,
+      10,
+      7,
+      "INT"
+    ],
+    [
+      8,
+      5,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      6,
+      0,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      7,
+      0,
+      10,
+      2,
+      "VAE"
+    ],
+    [
+      11,
+      3,
+      4,
+      11,
+      0,
+      "STRING"
+    ],
+    [
+      12,
+      9,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      9,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      10,
+      0,
+      13,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      14,
+      0,
+      16,
+      0,
+      "NOISE"
+    ],
+    [
+      16,
+      13,
+      0,
+      16,
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      15,
+      0,
+      16,
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      12,
+      0,
+      16,
+      3,
+      "SIGMAS"
+    ],
+    [
+      19,
+      10,
+      1,
+      16,
+      4,
+      "LATENT"
+    ],
+    [
+      20,
+      16,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      6,
+      0,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      16,
+      0,
+      18,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      7,
+      0,
+      18,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      17,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      19,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      18,
+      0,
+      20,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "REFERENCE & PROMPT",
+      "bounding": [
+        40,
+        60,
+        800,
+        900
+      ],
+      "color": "#30485d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "MODEL SELECTION",
+      "bounding": [
+        40,
+        1060,
+        800,
+        720
+      ],
+      "color": "#30485d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "H3 CONDITIONING & SAMPLING",
+      "bounding": [
+        860,
+        60,
+        430,
+        1730
+      ],
+      "color": "#655135",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "GENERATION",
+      "bounding": [
+        1320,
+        60,
+        400,
+        780
+      ],
+      "color": "#655135",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "OPTIONAL FINISH",
+      "bounding": [
+        1750,
+        60,
+        400,
+        390
+      ],
+      "color": "#28594f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "DELIVERY",
+      "bounding": [
+        2180,
+        60,
+        410,
+        420
+      ],
+      "color": "#514365",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}
