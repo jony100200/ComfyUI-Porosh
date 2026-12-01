@@ -1,5 +1,6 @@
 """Bounded media evidence and optional endpoint-assisted prompt preparation."""
 import base64
+import re
 import io
 import ipaddress
 import json
@@ -146,6 +147,14 @@ def visual_content(images,fps,limit,edge,facts=None,roles=None):
                       {"type":"image_url","image_url":{"url":uri}}])
     return parts,picks
 
+def h3_format_valid(text):
+    """Check section structure only; never treat it as semantic validation."""
+    headers=("integrated_multimodal_description","overall_soundscape","non_diegetic_music")
+    matches=list(re.finditer(r"(?m)^[ \t]*(integrated_multimodal_description|overall_soundscape|non_diegetic_music):[ \t]*",text))
+    if tuple(m.group(1) for m in matches)!=headers or text[:matches[0].start()].strip():
+        return False
+    return all(text[m.end():matches[i+1].start() if i+1<len(matches) else len(text)].strip() for i,m in enumerate(matches))
+
 def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout,images=None,media_kind="Auto",role_labels=""):
     if mode not in ("Deterministic","Hybrid","AI only"):raise ValueError("Unknown mode")
     if task not in ("Image prompt","Video prompt","Describe media","Review output","Shot prompts","Review corrections"):raise ValueError("Unknown task")
@@ -199,6 +208,8 @@ def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout
             summary={k:v for k,v in facts.items() if k!="sample_activity"}
             user+="\nMeasured evidence (heuristics, not semantic facts): "+json.dumps(summary)
             user+="\nUse shot intervals to organize the proposal. Identify unsampled shots as uncertain; global image motion does not prove camera movement."
+        if task=="Video prompt":
+            rules+=" For Video prompt, output only these three literal section headers in order: integrated_multimodal_description:, overall_soundscape:, non_diegetic_music:. Put the proposed shot description after the first header. Use N/A for unspecified sound or music. Do not add observations, proposal headings, Markdown, code fences or commentary."
         if task=="Shot prompts":
             rules+=" For this task return ONLY a JSON object with shots array; each item has integer id, observation and prompt strings. Include exactly the sampled shot IDs; no unsampled shots. Observations describe supplied frames; prompts are proposals. Do not invent observed sound."
             user+="\nShot IDs and intervals: "+json.dumps([s for s in records if s["sampled_frames"]])
@@ -215,6 +226,11 @@ def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout
             report["review"]=review_proposals(reply,images is not None)
             reply=render_review(report["review"])
         report.update(status="AI completed; review required",model=chosen)
+        if task=="Video prompt":
+            report["h3_format_valid"]=h3_format_valid(reply)
+            if not report["h3_format_valid"]:
+                report["status"]="AI completed; H3 format invalid; review required"
+                report["format_note"]="Expected three nonempty H3 sections in order. Raw proposal retained; review before generation."
         return reply.strip(),json.dumps(report,indent=2),report["status"]
     except (ValueError,KeyError,IndexError,TypeError,OSError,urllib.error.URLError) as exc:
         report.update(status="AI failed; deterministic fallback" if mode=="Hybrid" else "AI failed; no AI output",error=type(exc).__name__)
