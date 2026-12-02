@@ -33,7 +33,9 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**18 creative tools + 1 compatibility node. Eight practical workflows. No bundled model weights.**
+**Eight practical workflows. No bundled model weights.**
+
+Choose Fast, Balanced or Quality for [2x image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
 
 ## Workflows
 

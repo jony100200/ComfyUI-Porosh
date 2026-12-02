@@ -8,6 +8,7 @@ Porosh is a toolkit for making and refining images and videos in ComfyUI. Update
 - Crop and refine a video region while keeping its background.
 - Inspect motion, review repairs and reduce repair flicker.
 - Sharpen or resize without loading another generation model.
+- Choose fast 2× image finishing, selective detail restoration or full-image restoration with a compatible upscaler. [See the guide](docs/IMAGE_SUPER_RESOLUTION.md).
 - Prepare prompts and reference images; use optional local AI to inspect media.
 - Choose from [eight example workflows](workflows/README.md), including reference-driven video with audio.
 

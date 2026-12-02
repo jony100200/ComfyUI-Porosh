@@ -1,8 +1,8 @@
 """Porosh: unified registration preserving existing workflow class IDs."""
-from . import KSRegionalDetail, KSVideoDetail, KSMotionCheck, preparation, understanding
+from . import KSRegionalDetail, KSVideoDetail, KSMotionCheck, preparation, understanding, super_resolution
 NODE_CLASS_MAPPINGS={}
 NODE_DISPLAY_NAME_MAPPINGS={}
-for module in (KSRegionalDetail, KSVideoDetail, KSMotionCheck, preparation, understanding):
+for module in (KSRegionalDetail, KSVideoDetail, KSMotionCheck, preparation, understanding, super_resolution):
     duplicate=set(NODE_CLASS_MAPPINGS)&set(module.NODE_CLASS_MAPPINGS)
     if duplicate: raise RuntimeError(f"Duplicate KS node IDs: {sorted(duplicate)}")
     NODE_CLASS_MAPPINGS.update(module.NODE_CLASS_MAPPINGS)
@@ -19,6 +19,8 @@ categories={
     "KSVideoCharacterCrop":"Porosh/01 Regions",
     "KSVideoCharacterStitch":"Porosh/01 Regions",
     "KSDeterministicEnhance":"Porosh/02 Enhance",
+    "KSSuperResolutionPlan":"Porosh/02 Enhance",
+    "KSImageSuperResolution":"Porosh/02 Enhance",
     "KSAdaptiveRegion":"Porosh/02 Enhance",
     "KSTemporalRepairBlend":"Porosh/02 Enhance",
     "KSReviewedRepairGate":"Porosh/03 Review",
