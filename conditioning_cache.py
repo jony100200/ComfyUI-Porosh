@@ -4,11 +4,11 @@ import json
 import math
 
 if __package__:
-    from .reference_contract import digest
-    from .reference_cache import CacheUnavailable
+    from .reference_manifest import digest
+    from .reference_tensor_cache import CacheUnavailable
 else:
-    from reference_contract import digest
-    from reference_cache import CacheUnavailable
+    from reference_manifest import digest
+    from reference_tensor_cache import CacheUnavailable
 
 MAX_NODES = 131072
 MAX_DEPTH = 24

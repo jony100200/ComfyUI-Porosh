@@ -3,9 +3,9 @@ from pathlib import Path
 from weakref import ref
 
 if __package__:
-    from .reference_contract import EncoderIdentity, digest, file_digest
+    from .reference_manifest import EncoderIdentity, digest, file_digest
 else:
-    from reference_contract import EncoderIdentity, digest, file_digest
+    from reference_manifest import EncoderIdentity, digest, file_digest
 
 MAX_CHECKPOINT_BYTES = 128 * 1024**3
 MAX_COMPONENTS = 16

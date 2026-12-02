@@ -6,9 +6,9 @@ import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from reference_contract import (EncoderIdentity, Reference, ReferenceSet, digest,
+from reference_manifest import (EncoderIdentity, Reference, ReferenceSet, digest,
                                 vae_key, conditioning_key)
-from reference_cache import TensorCache, CacheUnavailable, _writer_lock
+from reference_tensor_cache import TensorCache, CacheUnavailable, _writer_lock
 
 A = "a" * 64
 B = "b" * 64

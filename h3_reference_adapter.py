@@ -2,11 +2,11 @@
 from hashlib import sha256
 
 if __package__:
-    from .reference_contract import EncoderIdentity, digest
-    from .reference_cache import TensorCache, CacheUnavailable
+    from .reference_manifest import EncoderIdentity, digest
+    from .reference_tensor_cache import TensorCache, CacheUnavailable
 else:
-    from reference_contract import EncoderIdentity, digest
-    from reference_cache import TensorCache, CacheUnavailable
+    from reference_manifest import EncoderIdentity, digest
+    from reference_tensor_cache import TensorCache, CacheUnavailable
 
 MAX_PIXELS = 16_777_216
 MAX_WIDTH = 8192

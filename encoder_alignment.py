@@ -7,9 +7,9 @@ from dataclasses import dataclass
 import math
 
 if __package__:
-    from .reference_contract import EncoderIdentity
+    from .reference_manifest import EncoderIdentity
 else:
-    from reference_contract import EncoderIdentity
+    from reference_manifest import EncoderIdentity
 
 MAX_WORK_BYTES = 256 * 1024**2
 MAX_ROWS = 262144
@@ -143,9 +143,9 @@ def import_alignment_key(path, expected_sha256, donor_id, target_id, token_contr
     from safetensors import safe_open
     import torch
     if __package__:
-        from .reference_contract import file_digest, require_digest
+        from .reference_manifest import file_digest, require_digest
     else:
-        from reference_contract import file_digest, require_digest
+        from reference_manifest import file_digest, require_digest
     _check_identity(donor_id, target_id)
     require_digest(expected_sha256)
     if not isinstance(expected_metadata, dict) or not expected_metadata:

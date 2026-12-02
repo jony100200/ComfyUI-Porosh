@@ -2,9 +2,9 @@
 from dataclasses import dataclass
 
 if __package__:
-    from .reference_contract import ReferenceSet, Reference, digest
+    from .reference_manifest import ReferenceSet, Reference, digest
 else:
-    from reference_contract import ReferenceSet, Reference, digest
+    from reference_manifest import ReferenceSet, Reference, digest
 
 MAX_PANELS = 9
 IMAGE_ROLES = frozenset(("face","body","hair","outfit","room","style","object"))

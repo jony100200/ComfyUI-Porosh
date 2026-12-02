@@ -8,8 +8,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 import torch
 from safetensors.torch import save_file
-from reference_interop import ReferenceContainer
-from reference_contract import Reference, ReferenceSet, file_digest
+from reference_import import ReferenceContainer
+from reference_manifest import Reference, ReferenceSet, file_digest
 from storyboard_plan import Panel, Storyboard
 
 A,B,C,D,E = (s*64 for s in "abcde")

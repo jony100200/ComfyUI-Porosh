@@ -1,30 +1,29 @@
-# Porosh roadmap
+# What's next for Porosh
 
-## Play now — v0.1.0 preview
+Porosh is a toolkit for making and refining images and videos in ComfyUI. Updates focus on helping you finish better work with less repeated processing.
 
-- Prepare prompts and references without a separate application.
-- Analyze images and sampled video with optional local AI.
-- Refine a selected image or video region and preserve the surrounding scene.
-- Inspect motion and review temporal repair proposals.
-- Sharpen without another model and export finished video.
-- Explore eight downloadable workflows, including a model-specific H3 reference-to-video recipe.
+## Available now — preview
 
-## Next — faster, lighter everyday use
+- Refine a face, hand or other detail without replacing the whole image.
+- Crop and refine a video region while keeping its background.
+- Inspect motion, review repairs and reduce repair flicker.
+- Sharpen or resize without loading another generation model.
+- Prepare prompts and reference images; use optional local AI to inspect media.
+- Choose from [eight example workflows](workflows/README.md), including reference-driven video with audio.
 
-- Faster model-free image and video refinement with less repeated mask processing.
-- Lightweight sequential prompt and reference-job preparation for existing API workflows.
-- More memory-conscious motion and regional processing on consumer hardware.
+## Latest main-branch improvements
 
-- One-step discovery and installation through ComfyUI Manager.
-- Real before/after walkthroughs so creators can choose the useful enhancement for their shot.
-- Practical settings and hardware guidance for Intel Arc and NVIDIA.
-- Easier ways to use the existing selective-refinement and video-production recipes.
-- A clearer Porosh sidebar with local icons and touch-friendly controls.
+- Prepare multiple prompts or reference-image jobs from one existing workflow. [See how](tools/README.md#prepare-a-folder-of-reference-jobs).
+- Less temporary memory for selected video-region operations.
+- Clearer prompt preparation and a documented reference-to-video example.
 
-## Later — guided by real creator needs
+## Coming next
 
-- Reusable multi-reference collections when they save time in actual workflows.
-- Additional model-specific recipes when they offer a useful difference.
-- Improvements requested by creators, rather than more nodes for their own sake.
+- **Reusable references:** Keep character, clothing and location references together and reuse them across scenes without unnecessary re-encoding.
+- **Storyboard production:** Plan a sequence from one multi-panel image and guide individual shots with reusable references.
+- **Better video repairs:** Track a moving subject, refine selected details and preserve accepted parts of the footage.
+- **Easier controls:** A clearer library and sidebar, practical workflows and more before/after examples.
+- **Lighter local generation:** Test compatible shared encoders and reference caching to reduce repeated work while protecting output quality.
+- **Hardware guidance:** Practical settings for Intel Arc and NVIDIA, plus easier installation.
 
-These are intended directions, not promised dates. Suggest a workflow or problem in GitHub Issues.
+Upcoming features are not yet available as finished workflows. No promised release dates. Tell us which workflow would save you the most time in [GitHub Issues](https://github.com/jony100200/ComfyUI-Porosh/issues).

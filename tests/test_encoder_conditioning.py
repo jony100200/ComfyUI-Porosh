@@ -8,11 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import torch
 from encoder_identity import admit_encoder
-from reference_contract import EncoderIdentity
-from reference_cache import TensorCache
+from reference_manifest import EncoderIdentity
+from reference_tensor_cache import TensorCache
 from conditioning_cache import CachedCLIP
 from encoder_alignment import fit_alignment, import_alignment_key
-from reference_contract import file_digest
+from reference_manifest import file_digest
 
 A, B, C = "a"*64, "b"*64, "c"*64
 

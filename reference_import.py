@@ -9,9 +9,9 @@ import json
 import math
 
 if __package__:
-    from .reference_contract import file_digest, require_digest
+    from .reference_manifest import file_digest, require_digest
 else:
-    from reference_contract import file_digest, require_digest
+    from reference_manifest import file_digest, require_digest
 
 MAX_FILE = 2 * 1024**3
 MAX_HEADER = 256 * 1024

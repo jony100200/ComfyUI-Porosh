@@ -6,9 +6,9 @@ from pathlib import Path
 import tempfile
 
 if __package__:
-    from .reference_contract import require_digest
+    from .reference_manifest import require_digest
 else:
-    from reference_contract import require_digest
+    from reference_manifest import require_digest
 
 MAX_HEADER = 16 * 1024
 DEFAULT_ENTRY_BYTES = 128 * 1024**2

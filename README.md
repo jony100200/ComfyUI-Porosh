@@ -74,7 +74,7 @@ Use the [guide](docs/USAGE.md) to configure your endpoint and review proposals. 
 
 ## What is coming next?
 
-Faster refinement, less repeated processing, easier installation and practical hardware-specific recommendations. Read the [latest update](docs/NEWS.md). See the [roadmap](ROADMAP.md) for the upcoming creator-focused improvements.
+Prepare prompt variations and reference jobs today; reusable character and room references, single-sheet storyboards, moving-subject repair and simpler controls are coming next. Read [what's new](docs/NEWS.md) and [what's coming](ROADMAP.md).
 
 ## Support Porosh
 
