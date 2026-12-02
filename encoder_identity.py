@@ -31,8 +31,6 @@ def fingerprint_encoder(family, components, configuration):
     if any(not isinstance(role, str) or not role or len(role) > 64 for role in components):
         raise ValueError('Invalid component role')
     for role, raw in sorted(components.items()):
-        if not isinstance(role, str) or not role or len(role) > 64:
-            raise ValueError("Invalid encoder component role")
         path = Path(raw).resolve(strict=True)
         if not path.is_file():
             raise ValueError("Encoder component must be a file")

@@ -1,4 +1,5 @@
 """Standalone CPU regression tests: no ComfyUI import or model loading."""
+from concurrent.futures import ThreadPoolExecutor
 import sys
 from pathlib import Path
 import tempfile
@@ -6,8 +7,8 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from reference_contract import (EncoderIdentity, Reference, ReferenceSet, digest,
-                                vae_key, conditioning_key, source_path)
-from reference_cache import TensorCache
+                                vae_key, conditioning_key)
+from reference_cache import TensorCache, CacheUnavailable, _writer_lock
 
 A = "a" * 64
 B = "b" * 64
@@ -126,6 +127,40 @@ class CacheTests(unittest.TestCase):
             self.assertLess(half_bytes, full_bytes)
             print(f"storage fixture: FP16={half_bytes} bytes; FP32={full_bytes} bytes")
             del first, second
+
+    def test_writer_contention(self):
+        import torch
+        with tempfile.TemporaryDirectory() as root:
+            cache = TensorCache(root)
+            other = TensorCache(root)
+            value = torch.ones(4)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                with _writer_lock(cache.root):
+                    # Competing writer must fail promptly, never deadlock.
+                    with self.assertRaises(CacheUnavailable):
+                        pool.submit(other.put, A, value).result(timeout=5)
+                    got, hit = pool.submit(other.get_or_encode, B, lambda: value).result(timeout=5)
+                    self.assertFalse(hit)
+                    self.assertTrue(torch.equal(got, value))
+                self.assertTrue(pool.submit(other.put, A, value).result(timeout=5))
+            self.assertTrue(torch.equal(cache.get(A), value))
+            self.assertIsNone(cache.get(B))
+            self.assertEqual(list(Path(root).glob("*.tmp")), [])
+
+    def test_readers_do_not_overwrite_published_value(self):
+        import torch
+        with tempfile.TemporaryDirectory() as root:
+            cache = TensorCache(root)
+            value = torch.arange(8, dtype=torch.float32)
+            cache.put(A, value)
+            def read():
+                got = TensorCache(root).get(A)
+                self.assertTrue(torch.equal(got, value))
+                got.add_(10)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                for job in (pool.submit(read), pool.submit(read)):
+                    job.result(timeout=5)
+            self.assertTrue(torch.equal(cache.get(A), value))
 
 
 if __name__ == "__main__":

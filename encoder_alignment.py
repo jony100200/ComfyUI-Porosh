@@ -132,7 +132,7 @@ def fit_alignment(source, target, donor_id, target_id, token_contract,
                             bias.float().contiguous(), token_contract)
 
 
-def import_plato_key(path, expected_sha256, donor_id, target_id, token_contract,
+def import_alignment_key(path, expected_sha256, donor_id, target_id, token_contract,
                      expected_metadata):
     """Import the four-tensor affine key format, not LoRA or token remapping.
 
@@ -149,7 +149,7 @@ def import_plato_key(path, expected_sha256, donor_id, target_id, token_contract,
     _check_identity(donor_id, target_id)
     require_digest(expected_sha256)
     if not isinstance(expected_metadata, dict) or not expected_metadata:
-        raise ValueError("Expected upstream key metadata is required")
+        raise ValueError("Expected key metadata is required")
     path = Path(path).resolve(strict=True)
     before = path.stat()
     limit = MAX_WORK_BYTES // 2

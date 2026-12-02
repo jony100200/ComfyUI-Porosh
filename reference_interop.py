@@ -1,4 +1,4 @@
-"""Metadata-first read-only interoperability for H3 RefMod and RefPacks.
+"""Metadata-first read-only reference container interoperability.
 
 Foreign files are NOT proof of encoder identity. Loading yields reference
 data, not native conditioning; qualification is required before injection.

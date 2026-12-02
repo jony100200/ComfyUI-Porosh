@@ -102,7 +102,7 @@ class Storyboard:
                for v in (summary,sound,music)):
             raise ValueError("Invalid prompt fields")
         shots = ", ".join(f"[Shot {i+1}]" for i in range(len(self.panels)))
-        defs = [f"<Picture 1>: storyboard sheet, panels " +
+        defs = ["<Picture 1>: storyboard sheet, panels " +
                 ", ".join(p.label for p in self.panels) + "."]
         retention = [f"<Picture 1> ({shots}): reference - use the panels as shot composition guides."]
         groups = {}

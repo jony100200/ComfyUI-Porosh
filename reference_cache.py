@@ -38,7 +38,7 @@ def _writer_lock(root):
             unlock = lambda: fcntl.flock(f, fcntl.LOCK_UN)
         try:
             lock()
-        except (OSError, BlockingIOError) as exc:
+        except OSError as exc:
             raise CacheUnavailable('Cache writer busy') from exc
         try:
             yield
@@ -173,11 +173,8 @@ class TensorCache:
     def put(self, key, tensor):
         self._check_tensor(tensor)
         with _writer_lock(self.root):
-            return self._put_locked(key, tensor)
-
-    def _put_locked(self, key, tensor):
-        return self._publish(key, {"value": tensor},
-                             {"porosh_cache": "1", "key": key}, self.get)
+            return self._publish(key, {"value": tensor},
+                                 {"porosh_cache": "1", "key": key}, self.get)
 
     def _publish(self, key, tensors, metadata, reader):
         from safetensors.torch import save_file

@@ -1,4 +1,4 @@
-"""P0: encoder admission, native conditioning-cache and affine alignment tests."""
+"""Encoder admission, conditioning cache and affine alignment tests."""
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,7 +11,7 @@ from encoder_identity import admit_encoder
 from reference_contract import EncoderIdentity
 from reference_cache import TensorCache
 from conditioning_cache import CachedCLIP
-from plato_alignment import fit_alignment, import_plato_key
+from encoder_alignment import fit_alignment, import_alignment_key
 from reference_contract import file_digest
 
 A, B, C = "a"*64, "b"*64, "c"*64
@@ -142,13 +142,13 @@ class AlignmentTests(unittest.TestCase):
             save_file({"R":self.w.contiguous(), "scale":torch.ones(1), "donor_mean":torch.zeros(4),
                        "target_mean":self.bias}, str(path), metadata=meta)
             sha = file_digest(path, 1024*1024)
-            m = import_plato_key(path, sha, self.donor, self.target, "paired-v1", meta)
+            m = import_alignment_key(path, sha, self.donor, self.target, "paired-v1", meta)
             self.assertTrue(torch.allclose(m.apply(self.test, self.donor, self.target,
                                                   "paired-v1"), self.test @ self.w + self.bias))
             with self.assertRaises(ValueError):
-                import_plato_key(path, "0"*64, self.donor, self.target, "paired-v1", meta)
+                import_alignment_key(path, "0"*64, self.donor, self.target, "paired-v1", meta)
             with self.assertRaises(ValueError):
-                import_plato_key(path, sha, self.donor, self.target, "paired-v1",
+                import_alignment_key(path, sha, self.donor, self.target, "paired-v1",
                                  {"donor":"unverified"})
 
     def test_invalid_calibration(self):

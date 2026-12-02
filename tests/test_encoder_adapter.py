@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
 from encoder_identity import fingerprint_encoder
-from reference_contract import EncoderIdentity, digest
+from reference_contract import EncoderIdentity
 from reference_cache import TensorCache, CacheUnavailable
 from h3_reference_adapter import CachedH3StillVAE, h3_image_conditioning, h3_video_conditioning, pixel_key
 
