@@ -48,5 +48,10 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Private development and AI-agent state
+.agents/
+AGENTS.md
+**/AGENTS.md
 # Rust build output
 native/target/

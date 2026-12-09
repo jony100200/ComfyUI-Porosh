@@ -9,8 +9,10 @@ import json
 import math
 
 if __package__:
+    from .tensor_validation import validate_cpu_values
     from .reference_manifest import file_digest, require_digest
 else:
+    from tensor_validation import validate_cpu_values
     from reference_manifest import file_digest, require_digest
 
 MAX_FILE = 2 * 1024**3
@@ -60,7 +62,7 @@ def _layout(kind, shape):
     return shape[2] * (shape[3] // 2) * (shape[4] // 2)
 
 
-def _member(f, index, group, role, kind, fields, timestamps=()):
+def _member(f, index, group, role, kind, fields, timestamps=(), *, nougan=False):
     if not isinstance(group, str) or len(group) > 256 or not isinstance(role, str) or len(role) > 64:
         raise ValueError("Invalid reference labels")
     shapes, dtypes, total = [], [], 0
@@ -70,17 +72,25 @@ def _member(f, index, group, role, kind, fields, timestamps=()):
         sl = f.get_slice(key)
         shape = tuple(sl.get_shape())
         dtype = sl.get_dtype()
-        if dtype not in DTYPE_BYTES or not 1 <= len(shape) <= 5 or min(shape) < 1:
+        if (dtype not in DTYPE_BYTES and not (nougan and field=="vision" and dtype=="U8")) or not 1 <= len(shape) <= 5 or min(shape) < 1:
             raise ValueError("Unsupported reference tensor")
-        total += math.prod(shape) * DTYPE_BYTES[dtype]
+        if nougan and field=="vision" and dtype!="U8":
+            raise ValueError("Expected stored uint8 Nougan RGB")
+        # Bound the actual returned float32 RGB bytes, not just packed bytes.
+        total += math.prod(shape) * (4 if nougan and field=="vision" else DTYPE_BYTES[dtype])
         shapes.append(shape)
         dtypes.append(dtype)
-    tokens = _layout(kind, shapes[0])
+    latent_shape=shapes[0]
+    if nougan and len(latent_shape)==4:
+        latent_shape=latent_shape[:2]+(1,)+latent_shape[2:]
+    tokens = _layout(kind, latent_shape)
     if len(shapes) == 2:
         v = shapes[1]
         if (kind == "audio" or len(v) != 4 or v[-1] != 3
                 or kind == "image" and v[0] != 1):
             raise ValueError("Invalid RGB vision geometry")
+        if nougan and (v[1] != latent_shape[-2]*16 or v[2] != latent_shape[-1]*16):
+            raise ValueError("Nougan image/latent geometry mismatch")
         if kind == "video":
             if (not isinstance(timestamps, (list, tuple)) or len(timestamps) != v[0]
                     or any(type(t) not in (int,float) or not math.isfinite(t) for t in timestamps)
@@ -92,13 +102,18 @@ def _member(f, index, group, role, kind, fields, timestamps=()):
 
 def _records(f):
     meta = f.metadata() or {}
-    recognized = [k for k in ("refmod_meta","bexplains_refpack","bexplains_references") if k in meta]
+    recognized = [k for k in ("refmod_meta","bexplains_refpack","bexplains_references","nougan_minimaxh3image") if k in meta]
     if len(recognized) != 1:
         raise ValueError("Unknown or ambiguous reference container")
     key = recognized[0]
     obj = json.loads(meta[key])
     if not isinstance(obj, dict):
         raise ValueError("Invalid reference metadata")
+    if key=="nougan_minimaxh3image":
+        count=obj.get("count")
+        if obj.get("format")!="nougan_minimaxh3image_refmod" or type(obj.get("version")) is not int or obj["version"]!=1 or type(count) is not int or not 1<=count<=9:
+            raise ValueError("Unsupported Nougan H3 image format")
+        return "nougan-h3-image-v1",tuple(_member(f,i,obj.get("name","reference"),"reference","image",(("latent",f"lat_{i}"),("vision",f"img_{i}")),nougan=True) for i in range(count))
     if key == "refmod_meta":
         version = obj.get("_format_version")
         if type(version) is not int or version not in (2,3,4,5):
@@ -202,13 +217,9 @@ class ReferenceContainer:
                 data = {}
                 for name,key in m.fields:
                     t = f.get_tensor(key)
-                    flat = t.view(-1)
-                    for start in range(0,flat.numel(),262144):
-                        chunk = flat[start:start+262144]
-                        if not torch.isfinite(chunk).all().item():
-                            raise ValueError("Nonfinite reference data")
-                        if name == "vision" and (chunk.min().item()<0 or chunk.max().item()>1):
-                            raise ValueError("Vision data outside RGB range")
+                    validate_cpu_values(t, rgb=name == "vision")
+                    if self.format=="nougan-h3-image-v1" and name=="vision":
+                        t=t.float().div_(255.0)
                     data[name] = t
                 result.append((m,data))
         self._unchanged()

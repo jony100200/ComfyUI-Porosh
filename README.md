@@ -33,9 +33,15 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**Eight practical workflows. No bundled model weights.**
+**Eight preview workflows, plus development examples. No bundled model weights.**
 
-Choose Fast, Balanced or Quality for [2x image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
+Choose Fast, Balanced or Quality for [2× image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
+
+## Choose the tools for your shot
+
+Use the [categorized node guide](node_notes/README.md) for prompt preparation, reference libraries, character refinement, selective repair, video and motion, colour and finishing, alpha and matting, super-resolution, Photo Studio, review, resources and optional encoders. The development catalog includes new experimental tools beyond the RC2 release; check the individual guide and preview limitations.
+
+For everyday image adjustments, masks and layers, see [Photo Studio](docs/PHOTO_STUDIO.md). For reusable character and scene assets, see [Reference Library](docs/REFERENCE_LIBRARY.md).
 
 ## Workflows
 
@@ -49,6 +55,7 @@ Choose Fast, Balanced or Quality for [2x image super-resolution](docs/IMAGE_SUPE
 | [Refine video region and keep background](workflows/06_Refine_Video_Region_and_Keep_Background.json) | Crop, refine and reinsert a selected subject. |
 | [Inspect motion and reduce repair flicker](workflows/07_Inspect_Motion_and_Reduce_Repair_Flicker.json) | Review motion and stabilize an aligned candidate repair. |
 | [Create H3 video with image reference and audio](workflows/08_Create_H3_Video_with_Image_Reference_and_Audio.json) | Model-specific reference-to-video recipe with optional finishing. |
+| [Track, refine and review video](workflows/09_Track_Refine_and_Review_Video.json) | Track a chosen region, refine and review before export. Development example. |
 
 Open any JSON in ComfyUI, select your media, and use the nodes you need. See the [workflow guide](workflows/README.md) for requirements.
 
@@ -65,6 +72,10 @@ Use your existing ComfyUI Python environment with Torch, NumPy, Pillow and OpenC
 Video examples require [VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite); review examples use native PreviewAny. Optional specialist detectors require compatible assets and OpenVINO. Avoid loading the separate KSRegionalDetail, KSVideoDetail and KSMotionCheck packages alongside Porosh, because their node IDs overlap.
 
 > Porosh is currently an early preview. Try it in a test installation first; hardware compatibility and live AI integrations are still being qualified.
+
+## Find your tools faster
+
+Open the Porosh sidebar for a compact, icon-guided overview of the available tools. It uses local Tabler SVGs, system typography and expandable touch-friendly categories. Existing workflows and native node controls remain unchanged. See [interface details](web/README.md).
 
 ## Choose how much AI to use
 
@@ -84,4 +95,4 @@ If Porosh helps your workflow, [star the repository](https://github.com/jony1002
 
 [Explore every node](node_notes/README.md) · [What's next](ROADMAP.md) · [Optional video export tool](tools/README.md) · [Acknowledgments](NODE_ACKNOWLEDGMENTS.md)
 
-[Contribute](CONTRIBUTING.md) · [Community](CODE_OF_CONDUCT.md) · [MIT](LICENSE)
+[MIT](LICENSE)

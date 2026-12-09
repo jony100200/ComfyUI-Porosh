@@ -6,8 +6,10 @@ from pathlib import Path
 import tempfile
 
 if __package__:
+    from .tensor_validation import validate_cpu_values
     from .reference_manifest import require_digest
 else:
+    from tensor_validation import validate_cpu_values
     from reference_manifest import require_digest
 
 MAX_HEADER = 16 * 1024
@@ -77,13 +79,7 @@ class TensorCache:
             raise ValueError("Tensor exceeds cache entry budget")
         if not tensor.is_contiguous():
             raise ValueError("Caller must supply contiguous storage")
-        # Bounded temporary mask, no forced FP32 conversion or full tensor clone.
-        if not tensor.is_floating_point():
-            return
-        flat = tensor.detach().view(-1)
-        for i in range(0, flat.numel(), 262144):
-            if not torch.isfinite(flat[i:i+262144]).all().item():
-                raise ValueError("Nonfinite tensor")
+        validate_cpu_values(tensor)
 
     def _open_checked(self, key):
         path = self._path(key)
@@ -202,6 +198,18 @@ class TensorCache:
             except FileExistsError:
                 reader(key)
                 return False
+            except OSError as exc:
+                # Windows rename is atomic and refuses existing destinations.
+                # Some local filesystems support rename but not hard links.
+                if os.name != "nt":
+                    raise CacheUnavailable("Cache publication unavailable") from exc
+                try:
+                    os.rename(tmp, path)
+                except FileExistsError:
+                    reader(key)
+                    return False
+                except OSError as rename_error:
+                    raise CacheUnavailable("Cache publication unavailable") from rename_error
             return True
         finally:
             Path(tmp).unlink(missing_ok=True)

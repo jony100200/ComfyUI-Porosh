@@ -2,6 +2,8 @@
 import cv2
 import numpy as np
 import torch
+import math
+from .donor_detail import restore_detail
 
 def check(images):
     if images.ndim!=4 or images.shape[-1]!=3 or not images.is_floating_point() or min(images.shape[:3])<1:
@@ -36,13 +38,21 @@ def sharpen(rgb,amount=.35,radius=1.,threshold=.012,limit=.045):
 
 class KSDeterministicEnhance:
     CATEGORY="KS/Video Detail"
+    DESCRIPTION="Bounded sharpening, or transfer existing detail from a matching aligned donor. Never reconstructs missing geometry."
     RETURN_TYPES=("IMAGE",)
     FUNCTION="run"
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required":{"images":("IMAGE",),"scale":("INT",{"default":1,"min":1,"max":2}),"amount":("FLOAT",{"default":.35,"min":0,"max":1,"step":.05}),"radius":("FLOAT",{"default":1.,"min":.5,"max":3.,"step":.1}),"threshold":("FLOAT",{"default":.012,"min":0,"max":.1,"step":.001}),"max_delta":("FLOAT",{"default":.045,"min":0,"max":.15,"step":.005})},"optional":{"mask":("MASK",)}}
-    def run(self,images,scale,amount,radius,threshold,max_delta,mask=None):
+        return {"required":{"images":("IMAGE",),"scale":("INT",{"default":1,"min":1,"max":2}),"amount":("FLOAT",{"default":.35,"min":0,"max":1,"step":.05}),"radius":("FLOAT",{"default":1.,"min":.5,"max":3.,"step":.1}),"threshold":("FLOAT",{"default":.012,"min":0,"max":.1,"step":.001}),"max_delta":("FLOAT",{"default":.045,"min":0,"max":.15,"step":.005})},"optional":{"mask":("MASK",),"aligned_donor":("IMAGE",{"tooltip":"Optional matching pre-enhancement frames at output resolution; exact alignment required. Transfers detail instead of sharpening."})}}
+    def run(self,images,scale,amount,radius,threshold,max_delta,mask=None,aligned_donor=None):
         n,h,w=check(images)
+        if scale not in (1,2) or not all(math.isfinite(v) and lo<=v<=hi for v,lo,hi in ((amount,0,1),(radius,.5,3),(threshold,0,.1),(max_delta,0,.15))):
+            raise ValueError("Invalid enhancement parameters")
+        if aligned_donor is not None:
+            if check(aligned_donor)!=(n,h*scale,w*scale):
+                raise ValueError("Donor must contain one matching frame per output frame at output resolution")
+            if h*w*scale*scale>4_194_304:
+                raise ValueError("Detail transfer exceeds per-frame limit")
         if scale==1 and (amount==0 or max_delta==0):return (images,)
         bounded(n,h*scale,w*scale)
         out=torch.empty((n,h*scale,w*scale,3),dtype=images.dtype,device="cpu")
@@ -56,8 +66,11 @@ class KSDeterministicEnhance:
             if scale!=1:
                 a=cv2.resize(a,(w*scale,h*scale),interpolation=cv2.INTER_LANCZOS4)
                 np.clip(a,0,1,out=a)
-            b=sharpen(a,amount,radius,threshold,max_delta)
-            if m is not None:
+            if aligned_donor is not None:
+                b=restore_detail(a,frame(aligned_donor[i]),m,amount,radius,threshold,max_delta)
+            else:
+                b=sharpen(a,amount,radius,threshold,max_delta)
+            if m is not None and aligned_donor is None:
                 b-=a
                 b*=m[...,None]
                 b+=a

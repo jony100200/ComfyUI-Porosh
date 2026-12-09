@@ -1,0 +1,473 @@
+[
+  {
+    "family": "prepare",
+    "label": "00 Prepare",
+    "icon": "file-text",
+    "colors": [
+      "#30485d",
+      "#202d39"
+    ],
+    "help": "Write prompts and understand source media.",
+    "nodes": [
+      {
+        "id": "KSPromptPrepare",
+        "category": "Porosh/00 Prepare/Prompts",
+        "title": "Prompt Prepare",
+        "source": "preparation.py",
+        "guide": "node_notes/KSPromptPrepare.md"
+      },
+      {
+        "id": "KSPromptUnderstanding",
+        "category": "Porosh/00 Prepare/Understanding",
+        "title": "Prompt & Understanding",
+        "source": "understanding.py",
+        "guide": "node_notes/KSPromptUnderstanding.md"
+      }
+    ]
+  },
+  {
+    "family": "library",
+    "label": "01 Reference Library",
+    "icon": "file-text",
+    "colors": [
+      "#41577c",
+      "#28374f"
+    ],
+    "help": "Reuse character, environment, voice and motion references.",
+    "nodes": [
+      {
+        "id": "KSReferenceFolder",
+        "category": "Porosh/01 Reference Library/Folders",
+        "title": "Reference Folder",
+        "source": "preparation.py",
+        "guide": "node_notes/KSReferenceFolder.md"
+      },
+      {
+        "id": "PoroshReferencePackage",
+        "category": "Porosh/01 Reference Library/Packages",
+        "title": "Reference Package",
+        "source": "reference_package.py",
+        "guide": "docs/REFERENCE_LIBRARY.md"
+      },
+      {
+        "id": "PoroshReferenceImage",
+        "category": "Porosh/01 Reference Library/Images",
+        "title": "Package Image",
+        "source": "reference_package.py",
+        "guide": "docs/REFERENCE_LIBRARY.md"
+      },
+      {
+        "id": "PoroshReferenceVoice",
+        "category": "Porosh/01 Reference Library/Voice",
+        "title": "Package Voice",
+        "source": "reference_package.py",
+        "guide": "docs/REFERENCE_LIBRARY.md"
+      },
+      {
+        "id": "PoroshReferenceMotion",
+        "category": "Porosh/01 Reference Library/Motion",
+        "title": "Package Motion",
+        "source": "reference_package.py",
+        "guide": "docs/REFERENCE_LIBRARY.md"
+      },
+      {
+        "id": "PoroshReferencePrompt",
+        "category": "Porosh/01 Reference Library/Prompts",
+        "title": "Package Prompt",
+        "source": "reference_package.py",
+        "guide": "docs/REFERENCE_LIBRARY.md"
+      }
+    ]
+  },
+  {
+    "family": "character",
+    "label": "02 Character",
+    "icon": "eye",
+    "colors": [
+      "#754658",
+      "#422b35"
+    ],
+    "help": "Inspect and refine identity, anatomy and portrait detail.",
+    "nodes": [
+      {
+        "id": "KSPoseCrop",
+        "category": "Porosh/02 Character/Anatomy",
+        "title": "Pose Region Crop (OpenVINO MoveNet)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSPoseCrop.md"
+      },
+      {
+        "id": "KSHandLandmarks",
+        "category": "Porosh/02 Character/Anatomy",
+        "title": "Hand Landmark Inspection (OpenVINO)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSHandLandmarks.md"
+      },
+      {
+        "id": "KSCharacterReferenceCompare",
+        "category": "Porosh/02 Character/Identity",
+        "title": "Character Reference Comparison (OpenVINO)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSCharacterReferenceCompare.md"
+      },
+      {
+        "id": "PoroshPortraitFinish",
+        "category": "Porosh/02 Character/Portrait",
+        "title": "Portrait Finish (CPU)",
+        "source": "portrait_nodes.py",
+        "guide": "docs/SHARED_MEDIA_FINISH.md"
+      },
+      {
+        "id": "PoroshCharacterSheet",
+        "category": "Porosh/02 Character/Sheets",
+        "title": "Character Sheet (Rust)",
+        "source": "native_sheet.py",
+        "guide": "node_notes/PoroshCharacterSheet.md"
+      }
+    ]
+  },
+  {
+    "family": "repair",
+    "label": "03 Selective Repair",
+    "icon": "crop",
+    "colors": [
+      "#2c5060",
+      "#203640"
+    ],
+    "help": "Repair only the part that needs work.",
+    "nodes": [
+      {
+        "id": "KSRegionCrop",
+        "category": "Porosh/03 Selective Repair/Image",
+        "title": "Region Crop (OpenVINO / Manual)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSRegionCrop.md"
+      },
+      {
+        "id": "KSSelectiveStitch",
+        "category": "Porosh/03 Selective Repair/Image",
+        "title": "Selective Stitch (Lazy Refinement)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSSelectiveStitch.md"
+      },
+      {
+        "id": "KSAdaptiveRegion",
+        "category": "Porosh/03 Selective Repair/Mask",
+        "title": "Adaptive Region (Size Fade)",
+        "source": "KSMotionCheck/regional.py",
+        "guide": "node_notes/KSAdaptiveRegion.md"
+      },
+      {
+        "id": "PoroshRegionQuality",
+        "category": "Porosh/03 Selective Repair/Mask",
+        "title": "Region Quality Plan",
+        "source": "region_quality.py",
+        "guide": "docs/VIDEO_REGION_TRACKING.md"
+      }
+    ]
+  },
+  {
+    "family": "motion",
+    "label": "04 Video and Motion",
+    "icon": "crop",
+    "colors": [
+      "#315b64",
+      "#203c43"
+    ],
+    "help": "Track moving regions, preserve timing and reduce flicker.",
+    "nodes": [
+      {
+        "id": "KSVideoManualRegion",
+        "category": "Porosh/04 Video and Motion/Regions",
+        "title": "Video Manual Region",
+        "source": "KSVideoDetail/video_regions.py",
+        "guide": "node_notes/KSVideoManualRegion.md"
+      },
+      {
+        "id": "PoroshTrackRegion",
+        "category": "Porosh/04 Video and Motion/Tracking",
+        "title": "Track Region (CPU)",
+        "source": "region_tracking.py",
+        "guide": "docs/VIDEO_REGION_TRACKING.md"
+      },
+      {
+        "id": "KSVideoCharacterCrop",
+        "category": "Porosh/04 Video and Motion/Regions",
+        "title": "Video Character Crop",
+        "source": "KSVideoDetail/video_regions.py",
+        "guide": "node_notes/KSVideoCharacterCrop.md"
+      },
+      {
+        "id": "KSVideoCharacterStitch",
+        "category": "Porosh/04 Video and Motion/Regions",
+        "title": "Video Character Stitch",
+        "source": "KSVideoDetail/video_regions.py",
+        "guide": "node_notes/KSVideoCharacterStitch.md"
+      },
+      {
+        "id": "KSTemporalRepairBlend",
+        "category": "Porosh/04 Video and Motion/Consistency",
+        "title": "Temporal Repair Blend (CPU)",
+        "source": "KSMotionCheck/temporal.py",
+        "guide": "node_notes/KSTemporalRepairBlend.md"
+      }
+    ]
+  },
+  {
+    "family": "grade",
+    "label": "05 Colour and Finishing",
+    "icon": "adjustments",
+    "colors": [
+      "#655135",
+      "#383024"
+    ],
+    "help": "Improve images, materials and shot colour without unnecessary generation.",
+    "nodes": [
+      {
+        "id": "KSDeterministicEnhance",
+        "category": "Porosh/05 Colour and Finishing/Detail",
+        "title": "Deterministic Enhance (CPU)",
+        "source": "KSMotionCheck/regional.py",
+        "guide": "node_notes/KSDeterministicEnhance.md"
+      },
+      {
+        "id": "PoroshPhotoAdjust",
+        "category": "Porosh/05 Colour and Finishing/Colour",
+        "title": "Photo Adjust (CPU)",
+        "source": "photo_nodes.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      },
+      {
+        "id": "PoroshToneMatch",
+        "category": "Porosh/05 Colour and Finishing/Colour",
+        "title": "Tone Match (CPU)",
+        "source": "portrait_nodes.py",
+        "guide": "docs/SHARED_MEDIA_FINISH.md"
+      },
+      {
+        "id": "PoroshPhotoRecipe",
+        "category": "Porosh/05 Colour and Finishing/Recipes",
+        "title": "Photo Recipe (CPU)",
+        "source": "photo_recipe_node.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      },
+      {
+        "id": "PoroshAutoPhotoPlan",
+        "category": "Porosh/05 Colour and Finishing/Planning",
+        "title": "Adaptive Photo Plan (CPU)",
+        "source": "adaptive_photo.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      }
+    ]
+  },
+  {
+    "family": "alpha",
+    "label": "06 Alpha and Matting",
+    "icon": "eye",
+    "colors": [
+      "#365e4c",
+      "#233e32"
+    ],
+    "help": "Separate subjects and polish transparent edges.",
+    "nodes": [
+      {
+        "id": "PoroshPhotoCutout",
+        "category": "Porosh/06 Alpha and Matting/Cutout",
+        "title": "Photo Cutout (CPU)",
+        "source": "photo_cutout.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      },
+      {
+        "id": "PoroshAlphaRefine",
+        "category": "Porosh/06 Alpha and Matting/Edges",
+        "title": "Alpha Refine & Inspect",
+        "source": "alpha_nodes.py",
+        "guide": "docs/ALPHA_STUDIO.md"
+      },
+      {
+        "id": "PoroshAlphaExtract",
+        "category": "Porosh/06 Alpha and Matting/Experimental",
+        "title": "Alpha Extract (experimental)",
+        "source": "alpha_nodes.py",
+        "guide": "docs/ALPHA_STUDIO.md"
+      }
+    ]
+  },
+  {
+    "family": "upscale",
+    "label": "07 Super Resolution",
+    "icon": "sparkles",
+    "colors": [
+      "#28594f",
+      "#203c36"
+    ],
+    "help": "Choose fast, regional or full enhancement.",
+    "nodes": [
+      {
+        "id": "KSSuperResolutionPlan",
+        "category": "Porosh/07 Super Resolution/Planning",
+        "title": "Super Resolution Plan",
+        "source": "super_resolution.py",
+        "guide": "docs/IMAGE_SUPER_RESOLUTION.md"
+      },
+      {
+        "id": "KSImageSuperResolution",
+        "category": "Porosh/07 Super Resolution/Image",
+        "title": "Image Super Resolution",
+        "source": "super_resolution.py",
+        "guide": "docs/IMAGE_SUPER_RESOLUTION.md"
+      },
+      {
+        "id": "KSSuperResolutionTiles",
+        "category": "Porosh/07 Super Resolution/Experimental",
+        "title": "Super Resolution Tiles (Experimental)",
+        "source": "super_resolution_tiles.py",
+        "guide": "docs/SR_ADVANCED.md"
+      },
+      {
+        "id": "KSMultiRegionSRPlan",
+        "category": "Porosh/07 Super Resolution/Experimental",
+        "title": "Multi-Region SR Plan",
+        "source": "super_resolution_regions.py",
+        "guide": "docs/SR_ADVANCED.md"
+      },
+      {
+        "id": "KSMultiRegionSRMerge",
+        "category": "Porosh/07 Super Resolution/Experimental",
+        "title": "Multi-Region SR Merge",
+        "source": "super_resolution_regions.py",
+        "guide": "docs/SR_ADVANCED.md"
+      }
+    ]
+  },
+  {
+    "family": "photo",
+    "label": "08 Photo Workspace",
+    "icon": "adjustments",
+    "colors": [
+      "#614b69",
+      "#382c40"
+    ],
+    "help": "Send an image to the editor and return it to the graph.",
+    "nodes": [
+      {
+        "id": "PoroshPhotoSend",
+        "category": "Porosh/08 Photo Workspace/Graph transfer",
+        "title": "Send to Photo Studio",
+        "source": "photo_transfer.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      },
+      {
+        "id": "PoroshPhotoReceive",
+        "category": "Porosh/08 Photo Workspace/Graph transfer",
+        "title": "Receive from Photo Studio",
+        "source": "photo_transfer.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      }
+    ]
+  },
+  {
+    "family": "review",
+    "label": "09 Review",
+    "icon": "check",
+    "colors": [
+      "#514365",
+      "#30283d"
+    ],
+    "help": "Screen candidate repairs and motion before approval.",
+    "nodes": [
+      {
+        "id": "KSCandidateGate",
+        "category": "Porosh/09 Review/Image",
+        "title": "Candidate Quality Gate",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSCandidateGate.md"
+      },
+      {
+        "id": "KSReviewedRepairGate",
+        "category": "Porosh/09 Review/Image",
+        "title": "Reviewed Repair Gate (Lazy)",
+        "source": "KSMotionCheck/regional.py",
+        "guide": "node_notes/KSReviewedRepairGate.md"
+      },
+      {
+        "id": "KSMotionInspector",
+        "category": "Porosh/09 Review/Video",
+        "title": "Motion Inspector (CPU, no model)",
+        "source": "KSMotionCheck/motion_nodes.py",
+        "guide": "node_notes/KSMotionInspector.md"
+      },
+      {
+        "id": "PoroshVideoRepairReview",
+        "category": "Porosh/09 Review/Video",
+        "title": "Video Repair Review",
+        "source": "video_repair_review.py",
+        "guide": "docs/VIDEO_REPAIR_REVIEW.md"
+      }
+    ]
+  },
+  {
+    "family": "resource",
+    "label": "10 Resources and Batch",
+    "icon": "cpu",
+    "colors": [
+      "#46505a",
+      "#30373e"
+    ],
+    "help": "Plan buffers and replay approved recipes.",
+    "nodes": [
+      {
+        "id": "KSResolutionPlan",
+        "category": "Porosh/10 Resources and Batch/Planning",
+        "title": "Resolution & Duration",
+        "source": "preparation.py",
+        "guide": "node_notes/KSResolutionPlan.md"
+      },
+      {
+        "id": "PoroshPhotoBatch",
+        "category": "Porosh/10 Resources and Batch/Batch",
+        "title": "Photo Batch (CPU)",
+        "source": "photo_batch.py",
+        "guide": "docs/PHOTO_STUDIO.md"
+      }
+    ]
+  },
+  {
+    "family": "encoder",
+    "label": "11 Encoders",
+    "icon": "cpu",
+    "colors": [
+      "#3c526b",
+      "#293749"
+    ],
+    "help": "Optional model-specific conditioning routes.",
+    "nodes": [
+      {
+        "id": "PoroshLoadAlignedEncoder",
+        "category": "Porosh/11 Encoders/Experimental",
+        "title": "Load Aligned Encoder",
+        "source": "encoder_nodes.py",
+        "guide": "docs/ENCODER_ALIGNMENT.md"
+      }
+    ]
+  },
+  {
+    "family": "compat",
+    "label": "90 Compatibility",
+    "icon": "tools",
+    "colors": [
+      "#45464a",
+      "#303134"
+    ],
+    "help": "Keep old saved workflows usable.",
+    "nodes": [
+      {
+        "id": "KSRegionStitch",
+        "category": "Porosh/90 Compatibility/Legacy",
+        "title": "Region Stitch (CPU)",
+        "source": "KSRegionalDetail/image_regions.py",
+        "guide": "node_notes/KSRegionStitch.md"
+      }
+    ]
+  }
+]

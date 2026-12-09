@@ -1,46 +1,19 @@
 # Porosh node guide
 
-18 everyday and specialist tools, plus one legacy compatibility node. Choose a task, then open its instructions.
+Find tools by the job you need to do. Existing workflow node IDs remain unchanged. Experimental entries require review; not all are in RC2.
 
-## Prepare
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Prompt Prepare](KSPromptPrepare.md) | Format your prompt | [Source](../preparation.py) |
-| [Porosh Reference Folder](KSReferenceFolder.md) | Load a reference and its prompt | [Source](../preparation.py) |
-| [Porosh Resolution & Duration](KSResolutionPlan.md) | Plan image size, video length and memory | [Source](../preparation.py) |
-| [Porosh Prompt & Understanding](KSPromptUnderstanding.md) | Understand a reference and propose a prompt | [Source](../understanding.py) |
-
-## Regions
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Region Crop (OpenVINO / Manual)](KSRegionCrop.md) | Select an image region for repair | [Source](../KSRegionalDetail/image_regions.py) |
-| [Porosh Selective Stitch (Lazy Refinement)](KSSelectiveStitch.md) | Apply an image repair only when needed | [Source](../KSRegionalDetail/image_regions.py) |
-| [Porosh Video Manual Region](KSVideoManualRegion.md) | Make a rectangular video mask | [Source](../KSVideoDetail/video_regions.py) |
-| [Porosh Video Character Crop](KSVideoCharacterCrop.md) | Crop a subject from a video | [Source](../KSVideoDetail/video_regions.py) |
-| [Porosh Video Character Stitch](KSVideoCharacterStitch.md) | Blend a processed subject back into video | [Source](../KSVideoDetail/video_regions.py) |
-
-## Enhance
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Deterministic Enhance (CPU)](KSDeterministicEnhance.md) | Sharpen or resize without another model | [Source](../KSMotionCheck/regional.py) |
-| [Porosh Adaptive Region (Size Fade)](KSAdaptiveRegion.md) | Adjust repair strength as a subject changes size | [Source](../KSMotionCheck/regional.py) |
-| [Porosh Temporal Repair Blend (CPU)](KSTemporalRepairBlend.md) | Reduce variation in a masked repair over time | [Source](../KSMotionCheck/temporal.py) |
-
-## Review
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Motion Inspector (CPU, no model)](KSMotionInspector.md) | Find candidate motion problems | [Source](../KSMotionCheck/motion_nodes.py) |
-| [Porosh Reviewed Repair Gate (Lazy)](KSReviewedRepairGate.md) | Skip or approve a repair branch | [Source](../KSMotionCheck/regional.py) |
-| [Porosh Candidate Quality Gate](KSCandidateGate.md) | Choose between an original and a repaired image | [Source](../KSRegionalDetail/image_regions.py) |
-
-## Specialist
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Pose Region Crop (OpenVINO MoveNet)](KSPoseCrop.md) | Locate an image body region | [Source](../KSRegionalDetail/image_regions.py) |
-| [Porosh Character Reference Comparison (OpenVINO)](KSCharacterReferenceCompare.md) | Compare character reference similarity | [Source](../KSRegionalDetail/image_regions.py) |
-| [Porosh Hand Landmark Inspection (OpenVINO)](KSHandLandmarks.md) | Inspect hand landmarks | [Source](../KSRegionalDetail/image_regions.py) |
-
-## Compatibility
-| Node | What it does | Code |
-| --- | --- | --- |
-| [Porosh Region Stitch (CPU)](KSRegionStitch.md) | Blend a repaired region (legacy) | [Source](../KSRegionalDetail/image_regions.py) |
+| Category | Tools | Purpose |
+|---|---:|---|
+| [00 Prepare](prepare/README.md) | 2 | Write prompts and understand source media. |
+| [01 Reference Library](library/README.md) | 6 | Reuse character, environment, voice and motion references. |
+| [02 Character](character/README.md) | 5 | Inspect and refine identity, anatomy and portrait detail. |
+| [03 Selective Repair](repair/README.md) | 4 | Repair only the part that needs work. |
+| [04 Video and Motion](motion/README.md) | 5 | Track moving regions, preserve timing and reduce flicker. |
+| [05 Colour and Finishing](grade/README.md) | 5 | Improve images, materials and shot colour without unnecessary generation. |
+| [06 Alpha and Matting](alpha/README.md) | 3 | Separate subjects and polish transparent edges. |
+| [07 Super Resolution](upscale/README.md) | 5 | Choose fast, regional or full enhancement. |
+| [08 Photo Workspace](photo/README.md) | 2 | Send an image to the editor and return it to the graph. |
+| [09 Review](review/README.md) | 4 | Screen candidate repairs and motion before approval. |
+| [10 Resources and Batch](resource/README.md) | 2 | Plan buffers and replay approved recipes. |
+| [11 Encoders](encoder/README.md) | 1 | Optional model-specific conditioning routes. |
+| [90 Compatibility](compat/README.md) | 1 | Keep old saved workflows usable. |

@@ -16,7 +16,7 @@ def _stamp(path):
     return s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns
 
 
-def fingerprint_encoder(family, components, configuration):
+def fingerprint_encoder(family, components, configuration, *, component_hashes=None):
     """Hash checkpoint/tokenizer/projector files by declared role.
 
     Call once during explicit model admission, not for each generation. The
@@ -27,6 +27,8 @@ def fingerprint_encoder(family, components, configuration):
         raise ValueError("Invalid component inventory")
     if "weights" not in components:
         raise ValueError("Encoder weights are required")
+    if component_hashes is not None and set(component_hashes) != set(components):
+        raise ValueError("Pinned encoder component roles do not match")
     records = {}
     if any(not isinstance(role, str) or not role or len(role) > 64 for role in components):
         raise ValueError('Invalid component role')
@@ -38,6 +40,8 @@ def fingerprint_encoder(family, components, configuration):
         if before[2] > MAX_CHECKPOINT_BYTES:
             raise ValueError("Encoder component exceeds budget")
         value = file_digest(path, MAX_CHECKPOINT_BYTES)
+        if component_hashes is not None and value != component_hashes[role]:
+            raise ValueError(f"Encoder {role} fingerprint mismatch")
         if before != _stamp(path):
             raise ValueError("Encoder component changed while hashing")
         records[role] = value
@@ -49,11 +53,25 @@ def _runtime_state(model):
     patcher = getattr(model, "patcher", None)
     if patcher is None:
         raise ValueError("Loaded encoder needs a verifiable patcher")
+    # Stock ComfyUI CLIP sets manual_cast_dtype=float32 at construction.
+    # Admit only that exact built-in setting, never arbitrary object patches.
+    import torch
+    objects = getattr(patcher, "object_patches", {})
+    if not isinstance(objects, dict) or any(
+        name != "manual_cast_dtype" or value is not torch.float32
+        for name, value in objects.items()
+    ):
+        raise ValueError("Unsupported encoder object patch")
     if any(getattr(patcher, name, None) for name in
-           ("patches", "object_patches", "forced_hooks", "hook_patches",
-            "wrappers", "callbacks", "additional_models")):
+           ("patches", "forced_hooks", "hook_patches", "weight_wrapper_patches",
+            "wrappers", "callbacks", "additional_models", "injections")):
         raise ValueError("Patched or hooked encoders are not admitted")
+    tokenizer_options = getattr(model, "tokenizer_options", {})
+    runtime_options = digest({"layer": getattr(model, "layer_idx", None),
+                              "tokenizer": tokenizer_options,
+                              "clip_schedule": getattr(model, "use_clip_schedule", False)})
     return (id(patcher), str(getattr(patcher, "patches_uuid", "")),
+            runtime_options, tuple((k, str(v)) for k, v in sorted(objects.items())),
             str(getattr(model, "vae_dtype", "")),
             str(getattr(model, "output_device", "")),
             str(getattr(model, "latent_dim", "")))
@@ -82,7 +100,7 @@ class EncoderBinding:
         return self.identity
 
 
-def admit_encoder(family, components, configuration, loader):
+def admit_encoder(family, components, configuration, loader, *, component_hashes=None):
     """Hash before explicit load and confirm files did not change during load.
 
     loader receives the resolved role->Path mapping. It must load precisely
@@ -92,7 +110,7 @@ def admit_encoder(family, components, configuration, loader):
         raise ValueError("Invalid component inventory")
     resolved = {role: Path(path).resolve(strict=True) for role, path in components.items()}
     stamps = [(path, _stamp(path)) for path in resolved.values()]
-    identity = fingerprint_encoder(family, resolved, configuration)
+    identity = fingerprint_encoder(family, resolved, configuration, component_hashes=component_hashes)
     model = loader(resolved)
     if any(_stamp(path) != stamp for path, stamp in stamps):
         raise ValueError("Encoder files changed during loading")

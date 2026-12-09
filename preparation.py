@@ -16,12 +16,12 @@ def prompt_text(mode,description,style,camera,sound,music):
     if any(len(x)>MAX_TEXT for x in fields):raise ValueError("Prompt field too long")
     if not description.strip():raise ValueError("Enter a description")
     if mode=="literal":return description
-    parts=[x.strip() for x in (style,camera,description) if x.strip()]
+    parts=[x for x in (style.strip(),camera.strip(),description.strip()) if x]
     body="\n".join(parts)
     if mode=="image":return body
     if mode!="H3 base video":raise ValueError("Unknown prompt profile")
     # Avoid double wrapping already structured prompts.
-    if any(re.search(r"(?m)^\s*"+k+r":",body) for k in ("integrated_multimodal_description","overall_soundscape","non_diegetic_music")):
+    if any(line.lstrip().startswith(("integrated_multimodal_description:", "overall_soundscape:", "non_diegetic_music:")) for line in body.split("\n")):
         raise ValueError("Already structured prompt: use literal mode")
     if not re.match(r"^\[Shot\s+\d+\]",body):body="[Shot 1] "+body
     return ("integrated_multimodal_description: "+body+"\n\noverall_soundscape: "+
@@ -140,3 +140,11 @@ class KSResolutionPlan:
 
 NODE_CLASS_MAPPINGS={c.__name__:c for c in (KSPromptPrepare,KSReferenceFolder,KSResolutionPlan)}
 NODE_DISPLAY_NAME_MAPPINGS={"KSPromptPrepare":"KS Prompt Prepare","KSReferenceFolder":"KS Reference Folder","KSResolutionPlan":"KS Resolution & Duration"}
+
+# Local package integration uses the existing reference authority and Comfy types.
+if __package__:
+    from . import reference_package
+else:
+    import reference_package
+NODE_CLASS_MAPPINGS.update(reference_package.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(reference_package.NODE_DISPLAY_NAME_MAPPINGS)

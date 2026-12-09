@@ -1,13 +1,14 @@
 """Exact CPU conditioning cache for native CLIP calls; unsupported trees bypass."""
+from dataclasses import asdict
 from hashlib import sha256
 import json
 import math
 
 if __package__:
-    from .reference_manifest import digest
+    from .reference_manifest import EncoderIdentity, digest
     from .reference_tensor_cache import CacheUnavailable
 else:
-    from reference_manifest import digest
+    from reference_manifest import EncoderIdentity, digest
     from reference_tensor_cache import CacheUnavailable
 
 MAX_NODES = 131072
@@ -155,28 +156,120 @@ class CachedCLIP:
     def __getattr__(self, name):
         return getattr(self.clip, name)
 
+    def _cache_identity(self, identity):
+        return identity
+
+    def _encode(self, tokens, *args, **kwargs):
+        return self.clip.encode_from_tokens_scheduled(tokens, *args, **kwargs)
+
     def encode_from_tokens_scheduled(self, tokens, *args, **kwargs):
         import torch
         identity = self.binding.require(self.clip)
         if args or kwargs or torch.device(self.device()).type != "cpu":
             self.bypasses += 1
-            return self.clip.encode_from_tokens_scheduled(tokens, *args, **kwargs)
+            return self._encode(tokens, *args, **kwargs)
         try:
-            key = _token_key(tokens, identity)
+            key = _token_key(tokens, self._cache_identity(identity))
         except UnsupportedConditioning:
             self.bypasses += 1
-            return self.clip.encode_from_tokens_scheduled(tokens)
-        hit = self.cache.get_bundle(key)
+            return self._encode(tokens)
+        try:
+            hit = self.cache.get_bundle(key)
+        except (OSError, CacheUnavailable):
+            self.bypasses += 1
+            return self._encode(tokens)
         if hit is not None:
             self.hits += 1
             return _restore(*hit)
         self.misses += 1
-        output = self.clip.encode_from_tokens_scheduled(tokens)
+        output = self._encode(tokens)
         # Recheck state after native call before publishing any result.
         self.binding.require(self.clip)
         try:
             tree, tensors = _pack(output, self.cache.max_entry_bytes)
             self.cache.put_bundle(key, tree, tensors)
-        except (UnsupportedConditioning, CacheUnavailable):
+        except (UnsupportedConditioning, CacheUnavailable, OSError):
             self.bypasses += 1
         return output
+
+
+class AlignedCLIP(CachedCLIP):
+    """Use a bound encoder and pinned projection without mutating a shared CLIP.
+
+    Tokenization, prompt formatting and hidden-layer selection are supplied by the
+    admitted donor configuration. Metadata requires an explicit target contract.
+    """
+    def __init__(self, clip, binding, cache, alignment, *, passthrough=(),
+                 auxiliary=None, device=_native_device):
+        super().__init__(clip, binding, cache, device)
+        self.alignment = alignment
+        self.passthrough = frozenset(passthrough)
+        self.auxiliary = dict(auxiliary or {})
+        donor = binding.require(clip)
+        for projection in (alignment, *self.auxiliary.values()):
+            if (projection.donor != donor or projection.target != alignment.target
+                    or projection.token_contract != alignment.token_contract or not projection.key_digest):
+                raise ValueError("Projected conditioning requires pinned maps for this encoder route")
+        if self.passthrough & self.auxiliary.keys():
+            raise ValueError("Ambiguous conditioning metadata contract")
+        self.identity = EncoderIdentity(donor.family, donor.weights, digest({
+            "projection_schema": 1, "donor": asdict(donor), "target": asdict(alignment.target),
+            "key": alignment.key_digest, "token_contract": alignment.token_contract,
+            "projection_device": alignment.weight.device.type, "passthrough": sorted(self.passthrough),
+            "auxiliary": {name: [p.key_digest, p.weight.device.type] for name, p in self.auxiliary.items()},
+        }))
+
+    def _cache_identity(self, identity):
+        return self.identity
+
+    def __getattr__(self, name):
+        # Native patching/configuration methods can return or mutate the raw
+        # donor. Keep the projected route limited to conditioning operations.
+        raise AttributeError(f"Aligned encoder does not expose {name}")
+
+    def tokenize(self, text, return_word_ids=False, **kwargs):
+        self.binding.require(self.clip)
+        return self.clip.tokenize(text, return_word_ids=return_word_ids, **kwargs)
+
+    def encode_from_tokens(self, tokens, return_pooled=False, return_dict=False):
+        kwargs = {"unprojected": True} if return_pooled == "unprojected" else {}
+        rows = self.encode_from_tokens_scheduled(tokens, **kwargs)
+        if len(rows) != 1:
+            raise ValueError("Use scheduled encoding for multiple conditioning entries")
+        states, metadata = rows[0]
+        if return_dict:
+            return {**metadata, "cond": states}
+        return (states, metadata.get("pooled_output")) if return_pooled else states
+
+    def encode(self, text):
+        return self.encode_from_tokens(self.tokenize(text))
+
+    def _prepare_row(self, states, metadata, tokens):
+        return states, metadata
+
+    def _finish_row(self, states, metadata):
+        return [states, metadata]
+
+    def _encode(self, tokens, *args, **kwargs):
+        rows = super()._encode(tokens, *args, **kwargs)
+        projection = self.alignment
+
+        def apply(tensor, route):
+            device = tensor.device
+            return route.apply(tensor.to(route.weight.device), route.donor, route.target,
+                               route.token_contract).to(device)
+
+        result = []
+        for states, metadata in rows:
+            states, metadata = self._prepare_row(states, metadata, tokens)
+            projected = {k: metadata[k] for k in self.passthrough if k in metadata}
+            for key, route in self.auxiliary.items():
+                if key not in metadata or metadata[key] is None:
+                    raise ValueError(f"Donor conditioning is missing {key}")
+                projected[key] = apply(metadata[key], route)
+            unknown = {k for k, v in metadata.items() if v is not None} - projected.keys()
+            if unknown:
+                raise ValueError(f"Unverified target metadata: {', '.join(sorted(unknown))}")
+            projected.setdefault("pooled_output", None)
+            result.append(self._finish_row(apply(states, projection), projected))
+        return result

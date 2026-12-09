@@ -124,18 +124,40 @@ def resolve_model(url,model,timeout):
     if len(ids)!=1:raise ValueError("Specify model ID when endpoint lists zero or multiple models")
     return ids[0]
 
+def reference_order(text):
+    if len(text)>4096:
+        raise ValueError("Reference role labels exceed limit")
+    entries=json.loads(text)
+    if not isinstance(entries,list) or not 1<=len(entries)<=8:
+        raise ValueError("Reference order requires 1–8 entries")
+    for i,entry in enumerate(entries,1):
+        if (not isinstance(entry,dict) or type(entry.get("input_index")) is not int
+                or entry["input_index"]!=i or not isinstance(entry.get("role"),str)
+                or not isinstance(entry.get("label"),str)
+                or not entry["role"].strip() or not entry["label"].strip()
+                or len(entry["label"])+len(entry["role"])+2>160):
+            raise ValueError("Reference order requires consecutive indices and bounded labels and roles")
+    return entries
+
 def reference_roles(text,count):
-    roles=[x.strip() for x in text.splitlines() if x.strip()]
-    if len(text)>4096 or any(len(x)>160 for x in roles):raise ValueError("Reference role labels exceed limit")
-    if roles and len(roles)!=count:raise ValueError("Provide exactly one role label per reference image")
+    if len(text)>4096:
+        raise ValueError("Reference role labels exceed limit")
+    if text.lstrip().startswith("["):
+        roles=[f'{e["label"]}: {e["role"]}' for e in reference_order(text)]
+    else:
+        roles=[x.strip() for x in text.splitlines() if x.strip()]
+    if any(len(x)>160 for x in roles):
+        raise ValueError("Reference role labels exceed limit")
+    if roles and len(roles)!=count:
+        raise ValueError("Provide exactly one role label per reference image")
     return roles or [f"reference {i+1}" for i in range(count)]
 
 def reference_evidence(images,roles):
-    return {"media":"reference_images","references":[{"role":role,"index":i,"statistics":evidence(images[i:i+1],1.)} for i,role in enumerate(roles)],"shots":[],"limitations":"Independent still references, no temporal or identity inference."}
+    return {"media":"reference_images","references":[{"role":role,"index":i,"statistics":evidence(images[i][None],1.)} for i,role in enumerate(roles)],"shots":[],"limitations":"Independent still references, no temporal or identity inference."}
 
 def visual_content(images,fps,limit,edge,facts=None,roles=None):
     if images is None:return [],[]
-    n=images.shape[0];parts=[]
+    n=len(images);parts=[]
     picks=shot_samples(facts["shots"],n,limit,facts.get("sample_activity")) if facts and facts.get("shots") else sample_indices(n,limit)
     for i in picks:
         a=thumbnail(images[i],edge)
@@ -160,14 +182,17 @@ def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout
     if task not in ("Image prompt","Video prompt","Describe media","Review output","Shot prompts","Review corrections"):raise ValueError("Unknown task")
     if not math.isfinite(fps) or fps<=0 or not 1<=max_frames<=8 or not 128<=max_side<=768 or not 5<=timeout<=300:raise ValueError("Invalid analysis budget")
     if len(instruction)>65536:raise ValueError("Instruction exceeds limit")
-    if images is not None and (len(images.shape)!=4 or images.shape[0]<1 or images.shape[-1]!=3):raise ValueError("Expected nonempty BHWC image batch")
+    if isinstance(images,tuple):
+        if media_kind!="Reference images" or not images or any(len(im.shape)!=3 or im.shape[-1]!=3 for im in images):
+            raise ValueError("Expected independent RGB reference images")
+    elif images is not None and (len(images.shape)!=4 or images.shape[0]<1 or images.shape[-1]!=3):raise ValueError("Expected nonempty BHWC image batch")
     if media_kind not in ("Auto","Video frames","Reference images"):raise ValueError("Unknown media kind")
     roles=None
-    if task=="Shot prompts" and (images is None or images.shape[0]<2 or media_kind=="Reference images"):
+    if task=="Shot prompts" and (images is None or media_kind=="Reference images" or len(images)<2):
         raise ValueError("Shot prompts require consecutive video frames")
     if media_kind=="Reference images":
         if images is None:raise ValueError("Connect reference images")
-        count=images.shape[0]
+        count=len(images)
         if count>8 or (mode!="Deterministic" and count>max_frames):raise ValueError("Reference count exceeds budget; raise max_frames or select fewer references")
         roles=reference_roles(role_labels,count)
     elif role_labels.strip():raise ValueError("Select Reference images to assign roles")
@@ -200,7 +225,7 @@ def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout
             report["shot_plan"]=records
             report["shot_boundary_source"]="deterministic candidates" if facts else "whole clip only; AI-only mode does not detect boundaries"
         rules=("Keep user instructions authoritative. Separate observations from proposals. Do not invent unseen details, dialogue or audio. "
-               "Sampled frames are not continuous video. User-assigned reference roles are instructions, not verified identities. Independent reference images are not a timeline. Preserve requested subjects, style, and exact dialogue. "
+               "Sampled frames are not continuous video. User-assigned reference roles are instructions, not verified identities. Independent reference images are not a timeline. Preserve requested subjects, style, and exact dialogue. Preserve explicitly tagged <d>...</d> utterances verbatim and in order. "
                "For prompt tasks return only the proposed prompt; for description or review return observations and uncertainty. "
                "For H3 base video use integrated_multimodal_description, overall_soundscape and non_diegetic_music; proposed sound must not be presented as observed.")
         user="Task: "+task+"\nInstruction: "+(instruction or "(none)")
@@ -227,6 +252,12 @@ def analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout
             reply=render_review(report["review"])
         report.update(status="AI completed; review required",model=chosen)
         if task=="Video prompt":
+            # Explicit H3 dialogue tags are user-owned text, not rewrite suggestions.
+            dialogue=re.findall(r"<d>(.*?)</d>",instruction,re.DOTALL)
+            if dialogue:
+                report["dialogue_tags_match"]=dialogue==re.findall(r"<d>(.*?)</d>",reply,re.DOTALL)
+                if not report["dialogue_tags_match"]:
+                    report["status"]="AI completed; dialogue changed; review required"
             report["h3_format_valid"]=h3_format_valid(reply)
             if not report["h3_format_valid"]:
                 report["status"]="AI completed; H3 format invalid; review required"
@@ -255,8 +286,19 @@ class KSPromptUnderstanding:
             "timeout":("INT",{"default":90,"min":5,"max":300})},
             "optional":{"images":("IMAGE",),
                         "media_kind":(["Auto","Video frames","Reference images"],{"default":"Auto"}),
-                        "role_labels":("STRING",{"default":"","multiline":True,"tooltip":"One label per independent reference image, in batch order."})}}
-    def run(self,mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout,images=None,media_kind="Auto",role_labels=""):
+                        "role_labels":("STRING",{"default":"","multiline":True,"tooltip":"One label per image, or connect Package Prompt reference_order JSON."}),
+                        "package":("POROSH_REFPACK",)}}
+    def run(self,mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout,images=None,media_kind="Auto",role_labels="",package=None):
+        if package is not None:
+            if images is not None or media_kind=="Video frames" or task=="Shot prompts":
+                raise ValueError("Connect a package or an image batch, not both; packages are independent stills")
+            from .reference_package import image_tensor
+            entries=reference_order(role_labels)
+            roles=[entry["role"] for entry in entries]
+            if len(set(roles))!=len(roles) or not 1<=max_frames<=8 or not 128<=max_side<=768 or (mode!="Deterministic" and len(roles)>max_frames):
+                raise ValueError("Select distinct package roles within the reference budget")
+            images=tuple(image_tensor(package.get(role),max_side**2)[0] for role in roles)
+            media_kind="Reference images"
         return analyze(mode,task,instruction,endpoint,model,fps,max_frames,max_side,timeout,images,media_kind,role_labels)
 
 NODE_CLASS_MAPPINGS={"KSPromptUnderstanding":KSPromptUnderstanding}
