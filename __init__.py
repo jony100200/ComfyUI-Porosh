@@ -38,3 +38,12 @@ for key,cls in NODE_CLASS_MAPPINGS.items():
     NODE_DISPLAY_NAME_MAPPINGS[key]="Porosh "+(display[3:] if display.startswith("KS ") else display)
 
 WEB_DIRECTORY = "./web"
+
+# Run capture: per-node timing and memory of each run, read at /porosh/capture/*. Server process only.
+try:
+    from server import PromptServer as _CaptureServer
+except ImportError:
+    _CaptureServer = None
+if _CaptureServer is not None and getattr(_CaptureServer, "instance", None) is not None:
+    from . import run_capture
+    run_capture.install(_CaptureServer.instance)
