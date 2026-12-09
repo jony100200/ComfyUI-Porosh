@@ -37,6 +37,14 @@ for key,cls in NODE_CLASS_MAPPINGS.items():
     display=NODE_DISPLAY_NAME_MAPPINGS.get(key,key)
     NODE_DISPLAY_NAME_MAPPINGS[key]="Porosh "+(display[3:] if display.startswith("KS ") else display)
 
+# Character sheet built in Rust (porosh_native wheel); the node loads without the wheel and says what to install.
+from . import native_sheet
+for _key, _cls in native_sheet.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh node registration: "+_key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update({k:"Porosh "+v for k,v in native_sheet.NODE_DISPLAY_NAME_MAPPINGS.items()})
+
 WEB_DIRECTORY = "./web"
 
 # Run capture: per-node timing and memory of each run, read at /porosh/capture/*. Server process only.
