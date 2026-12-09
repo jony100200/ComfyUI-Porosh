@@ -48,3 +48,5 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+# Rust build output
+native/target/

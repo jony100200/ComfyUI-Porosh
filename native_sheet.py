@@ -44,7 +44,7 @@ class PoroshCharacterSheet:
     def build(self, images, names, title, columns, cell_size, gap, background):
         if porosh_native is None:
             raise RuntimeError("Porosh Character Sheet needs the porosh_native wheel: "
-                               "pip install the porosh_native wheel into ComfyUI's Python (see node_notes/PoroshCharacterSheet.md).")
+                               "pip install the porosh_native wheel into ComfyUI's Python (build it from native/, see native/README.md).")
         pictures = []
         for batch in images:  # a list of batches when views come one per run
             a = (batch.detach().cpu().clamp(0, 1).numpy() * 255.0 + 0.5).astype(np.uint8)
