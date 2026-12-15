@@ -34,3 +34,7 @@ This model-specific preview uses a TriPRISM-style eight-step production recipe: 
 These workflows are early previews. Use short clips and start in a test installation. The model-independent workflows require no additional generation weights; specialist and H3 workflows depend on your installed models. The H3 example has passed an isolated reference-to-video generation and audio export on an RTX 4060 Ti 16 GB at 448 × 256, 124 frames and eight sampling steps. The default 960 × 544 configuration, Intel execution and full visual/audio quality still require qualification. VideoHelperSuite can re-encode audio when saving; for verified encoded audio stream copying, see [Export Video](../tools/README.md). Keep original source files.
 
 [Node guide](../node_notes/README.md) · [Usage guide](../docs/USAGE.md) · [Roadmap](../ROADMAP.md)
+
+### Rupokar native video and audio
+
+[09_Rupokar_Video_Audio.json](09_Rupokar_Video_Audio.json) uses the optional Rust/PyO3 bridge and VideoHelperSuite. Start the independent server first; see [Rupokar setup](../Rupokar/README.md). No external inference model is loaded by the Porosh node itself.

@@ -1,0 +1,12 @@
+[package]
+name = "porosh-image"
+version = "0.1.0"
+edition = "2021"
+description = "Picture type, resampling and grid layout for the Porosh native nodes"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

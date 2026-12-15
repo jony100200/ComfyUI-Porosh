@@ -33,9 +33,13 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**Eight practical workflows. No bundled model weights.**
+**Practical workflows. No bundled model weights.**
 
 Choose Fast, Balanced or Quality for [2x image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
+
+## Rupokar native backend (preview)
+
+Use the independent [Rupokar Engine](https://github.com/jony100200/Rupokar-Engine) through Porosh in ComfyUI. The achieved 4 GiB inference budget is an engine milestone; finishing stages have their own memory requirements. See the [setup and qualification notes](Rupokar/README.md) and [starter workflow](workflows/09_Rupokar_Video_Audio.json).
 
 ## Workflows
 

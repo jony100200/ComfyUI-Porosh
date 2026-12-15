@@ -1,0 +1,24 @@
+[package]
+name = "porosh-native"
+version = "0.1.0"
+edition = "2021"
+description = "Rust core for the Porosh ComfyUI nodes, exposed to Python with PyO3 (abi3, CPython >= 3.10)"
+publish = false
+
+[workspace]
+members = ["crates/porosh-image", "crates/porosh-text"]
+
+[lib]
+name = "porosh_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.25", features = ["extension-module", "abi3-py310"] }
+porosh-image = { path = "crates/porosh-image" }
+porosh-text = { path = "crates/porosh-text" }
+rayon = "1"
+sha2 = "0.10"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
