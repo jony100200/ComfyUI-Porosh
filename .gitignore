@@ -48,3 +48,23 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Private development and AI-agent state
+.agents/
+AGENTS.md
+**/AGENTS.md
+# Rust build output
+native/target/
+
+# Native packages, build products and release staging
+*.pyd
+*.dll
+*.so
+*.dylib
+*.whl
+*.exe
+*.pem
+*.key
+**/target/
+**/dist/
+**/.ruff_cache/

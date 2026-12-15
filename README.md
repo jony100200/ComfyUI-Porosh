@@ -33,13 +33,22 @@ Good generation is only the beginning. Porosh brings prompt preparation, media u
 | **Resource planning** | Plan dimensions, duration and dense media-buffer sizes before processing. |
 | **Delivery** | Export video with source-audio preservation and an optional verification receipt. |
 
-**Practical workflows. No bundled model weights.**
+**59 nodes, practical workflows and development examples. No bundled model weights.**
 
-Choose Fast, Balanced or Quality for [2x image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
+Choose Fast, Balanced or Quality for [2× image super-resolution](docs/IMAGE_SUPER_RESOLUTION.md). Reuse your preferred AI upscaler only where it helps.
 
-## Rupokar native backend (preview)
+## Choose the tools for your shot
 
-Use the independent [Rupokar Engine](https://github.com/jony100200/Rupokar-Engine) through Porosh in ComfyUI. The achieved 4 GiB inference budget is an engine milestone; finishing stages have their own memory requirements. See the [setup and qualification notes](Rupokar/README.md) and [starter workflow](workflows/09_Rupokar_Video_Audio.json).
+Use the [categorized node guide](node_notes/README.md) for prompt preparation, reference libraries, character refinement, selective repair, video and motion, colour and finishing, alpha and matting, super-resolution, Photo Studio, review, resources and optional encoders. The development catalog includes new experimental tools beyond the RC2 release; check the individual guide and preview limitations.
+
+For everyday image adjustments, masks and layers, see [Photo Studio](docs/PHOTO_STUDIO.md). For reusable character and scene assets, see [Reference Library](docs/REFERENCE_LIBRARY.md).
+
+## Native Rupokar and video production
+
+- [Rupokar native backend](Rupokar/README.md): standalone inference with ComfyUI video/audio, continuation and preview image nodes. The 4 GiB engine milestone is separate from finishing memory requirements.
+- [Film writer](docs/LOCAL_FILM_WRITER.md): local LLM screenplay and scene prompts.
+- [Natural video finish](docs/NATURAL_VIDEO_FINISH.md): CPU grading and optional tracked detail.
+- [Video remix](docs/VIDEO_REMIX.md): scene selection, masks and optional experimental acceleration.
 
 ## Workflows
 
@@ -53,6 +62,7 @@ Use the independent [Rupokar Engine](https://github.com/jony100200/Rupokar-Engin
 | [Refine video region and keep background](workflows/06_Refine_Video_Region_and_Keep_Background.json) | Crop, refine and reinsert a selected subject. |
 | [Inspect motion and reduce repair flicker](workflows/07_Inspect_Motion_and_Reduce_Repair_Flicker.json) | Review motion and stabilize an aligned candidate repair. |
 | [Create H3 video with image reference and audio](workflows/08_Create_H3_Video_with_Image_Reference_and_Audio.json) | Model-specific reference-to-video recipe with optional finishing. |
+| [Track, refine and review video](workflows/09_Track_Refine_and_Review_Video.json) | Track a chosen region, refine and review before export. Development example. |
 
 Open any JSON in ComfyUI, select your media, and use the nodes you need. See the [workflow guide](workflows/README.md) for requirements.
 
@@ -70,6 +80,10 @@ Video examples require [VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI
 
 > Porosh is currently an early preview. Try it in a test installation first; hardware compatibility and live AI integrations are still being qualified.
 
+## Find your tools faster
+
+Open the Porosh sidebar for a compact, icon-guided overview of the available tools. It uses local Tabler SVGs, system typography and expandable touch-friendly categories. Existing workflows and native node controls remain unchanged. See [interface details](web/README.md).
+
 ## Choose how much AI to use
 
 - **Deterministic:** measured media evidence and conventional processing, without an AI endpoint.
@@ -80,7 +94,7 @@ Use the [guide](docs/USAGE.md) to configure your endpoint and review proposals. 
 
 ## What is coming next?
 
-Prepare prompt variations and reference jobs today; reusable character and room references, single-sheet storyboards, moving-subject repair and simpler controls are coming next. Read [what's new](docs/NEWS.md) and [what's coming](ROADMAP.md).
+The December 15 main-branch update includes local film writing, reusable references, native Rupokar integration, Photo Studio and video finishing. Next: broader hardware qualification, cinematic enhancement, production-ready repair and easier installation. Read [what's new](docs/NEWS.md) and [what's coming](ROADMAP.md).
 
 ## Support Porosh
 
@@ -88,4 +102,4 @@ If Porosh helps your workflow, [star the repository](https://github.com/jony1002
 
 [Explore every node](node_notes/README.md) · [What's next](ROADMAP.md) · [Optional video export tool](tools/README.md) · [Acknowledgments](NODE_ACKNOWLEDGMENTS.md)
 
-[Contribute](CONTRIBUTING.md) · [Community](CODE_OF_CONDUCT.md) · [MIT](LICENSE)
+[MIT](LICENSE)

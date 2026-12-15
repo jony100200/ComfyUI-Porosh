@@ -1,0 +1,635 @@
+{
+  "last_node_id": 10,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VHS_LoadVideo",
+      "title": "01 | Load short single-shot clip",
+      "pos": [
+        60,
+        120
+      ],
+      "size": [
+        340,
+        330
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            2,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": {
+        "video": "",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 24,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "None",
+        "videopreview": {
+          "hidden": true,
+          "paused": true,
+          "params": {}
+        }
+      },
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 2,
+      "type": "KSVideoManualRegion",
+      "title": "02 | Select first-frame region",
+      "pos": [
+        450,
+        120
+      ],
+      "size": [
+        360,
+        290
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSVideoManualRegion"
+      },
+      "widgets_values": [
+        0.25,
+        0.1,
+        0.75,
+        0.9
+      ],
+      "color": "#2c5060",
+      "bgcolor": "#203640"
+    },
+    {
+      "id": 3,
+      "type": "KSVideoCharacterCrop",
+      "title": "04 | Adaptive tracked crop",
+      "pos": [
+        1310,
+        120
+      ],
+      "size": [
+        360,
+        290
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "crop",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "crop_mask",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "region",
+          "type": "KS_VIDEO_REGION",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSVideoCharacterCrop"
+      },
+      "widgets_values": [
+        512,
+        0.15,
+        "adaptive"
+      ],
+      "color": "#2c5060",
+      "bgcolor": "#203640"
+    },
+    {
+      "id": 4,
+      "type": "KSDeterministicEnhance",
+      "title": "05 | Enhance crop (replaceable backend)",
+      "pos": [
+        1740,
+        120
+      ],
+      "size": [
+        360,
+        290
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSDeterministicEnhance"
+      },
+      "widgets_values": [
+        1,
+        0.35,
+        1,
+        0.012,
+        0.045
+      ],
+      "color": "#28594f",
+      "bgcolor": "#203c36"
+    },
+    {
+      "id": 5,
+      "type": "KSVideoCharacterStitch",
+      "title": "06 | Restore only selected region",
+      "pos": [
+        2170,
+        120
+      ],
+      "size": [
+        360,
+        290
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "candidate",
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "name": "region",
+          "type": "KS_VIDEO_REGION",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12,
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSVideoCharacterStitch"
+      },
+      "widgets_values": [
+        0.65,
+        8
+      ],
+      "color": "#2c5060",
+      "bgcolor": "#203640"
+    },
+    {
+      "id": 6,
+      "type": "VHS_VideoCombine",
+      "title": "08 | Export with original audio",
+      "pos": [
+        3030,
+        120
+      ],
+      "size": [
+        350,
+        340
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "Porosh/tracked_region_reviewed",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    },
+    {
+      "id": 8,
+      "type": "PoroshTrackRegion",
+      "title": "03 | Track region; stop on loss",
+      "pos": [
+        880,
+        120
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "seed_mask",
+          "type": "MASK",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tracked_mask",
+          "type": "MASK",
+          "links": [
+            5,
+            13
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoroshTrackRegion"
+      },
+      "widgets_values": [
+        512
+      ],
+      "color": "#2c5060",
+      "bgcolor": "#203640"
+    },
+    {
+      "id": 9,
+      "type": "PoroshVideoRepairReview",
+      "title": "07 | Review before accepting",
+      "pos": [
+        2600,
+        120
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "candidate",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "accepted",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoroshVideoRepairReview"
+      },
+      "widgets_values": [
+        false,
+        0.06,
+        0.2,
+        true,
+        0.035
+      ],
+      "color": "#514365",
+      "bgcolor": "#30283d"
+    },
+    {
+      "id": 10,
+      "type": "PreviewImage",
+      "title": "Inspect candidate before approval",
+      "pos": [
+        2170,
+        470
+      ],
+      "size": [
+        360,
+        300
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      1,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      0,
+      8,
+      1,
+      "MASK"
+    ],
+    [
+      4,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      8,
+      0,
+      3,
+      1,
+      "MASK"
+    ],
+    [
+      6,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      3,
+      1,
+      4,
+      1,
+      "MASK"
+    ],
+    [
+      8,
+      1,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      4,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      10,
+      3,
+      2,
+      5,
+      2,
+      "KS_VIDEO_REGION"
+    ],
+    [
+      11,
+      1,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      5,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ],
+    [
+      13,
+      8,
+      0,
+      9,
+      2,
+      "MASK"
+    ],
+    [
+      14,
+      9,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      1,
+      2,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      16,
+      5,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}

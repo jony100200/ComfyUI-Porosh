@@ -5,6 +5,11 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
+try:
+    from porosh_native import reference_digest as _native_digest
+except ImportError:  # Older wheels and pure-Python installations remain supported.
+    _native_digest = None
+
 SCHEMA = 1
 MAX_REFERENCES = 32
 MAX_MANIFEST_BYTES = 128 * 1024
@@ -58,6 +63,8 @@ def source_path(root, relative):
 
 def file_digest(path, limit=MAX_SOURCE_BYTES):
     """Bounded streaming hash; does not decode or copy original media."""
+    if _native_digest is not None and isinstance(limit, int) and 0 <= limit <= 2**64 - 1:
+        return _native_digest(str(Path(path)), limit)
     h = sha256()
     total = 0
     with Path(path).open("rb") as f:

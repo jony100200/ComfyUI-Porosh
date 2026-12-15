@@ -1,0 +1,90 @@
+/* Porosh-only styles. System fonts; no webfonts, animations or global theme overrides. */
+.porosh-guide {
+    box-sizing: border-box;
+    font: 400 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: inherit;
+    min-width: 0;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+.porosh-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 4px;
+    font: 650 19px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.porosh-intro { margin: 0 0 12px; font-weight: 600; }
+.porosh-hint, .porosh-help { margin: 0 0 10px; opacity: .86; }
+.porosh-group {
+    margin: 0 0 8px;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 7px;
+    padding: 0 10px;
+}
+.porosh-summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+.porosh-summary::-webkit-details-marker { display: none; }
+.porosh-summary::after { content: "+"; font-size: 17px; }
+.porosh-group[open] > .porosh-summary::after { content: "−"; }
+.porosh-count { margin-inline-start: auto; font-size: 12px; font-weight: 400; }
+.porosh-node-list { margin: 0 0 12px; padding-inline-start: 20px; }
+.porosh-node-list li { margin-block: 4px; }
+.porosh-guide-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.porosh-summary:focus-visible, .porosh-guide-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.porosh-icon, .porosh-sidebar-icon {
+    display: inline-block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    mask: var(--porosh-icon) center / contain no-repeat;
+    -webkit-mask: var(--porosh-icon) center / contain no-repeat;
+}
+.porosh-sidebar-icon, .porosh-icon-adjustments { --porosh-icon: url("./icons/adjustments.svg"); }
+.porosh-icon-file-text { --porosh-icon: url("./icons/file-text.svg"); }
+.porosh-icon-eye { --porosh-icon: url("./icons/eye.svg"); }
+.porosh-icon-cpu { --porosh-icon: url("./icons/cpu.svg"); }
+.porosh-icon-crop { --porosh-icon: url("./icons/crop.svg"); }
+.porosh-icon-sparkles { --porosh-icon: url("./icons/sparkles.svg"); }
+.porosh-icon-check { --porosh-icon: url("./icons/check.svg"); }
+.porosh-icon-tools { --porosh-icon: url("./icons/tools.svg"); }
+.porosh-icon-external-link { --porosh-icon: url("./icons/external-link.svg"); }
+@media (pointer: coarse) {
+    .porosh-summary, .porosh-guide-link { min-height: 48px; }
+    .porosh-guide { font-size: 15px; }
+}
+
+/* Category accents supplement text labels, never replace them. */
+.porosh-family-prepare { border-inline-start: 3px solid #30485d; }
+.porosh-family-library { border-inline-start: 3px solid #41577c; }
+.porosh-family-character { border-inline-start: 3px solid #754658; }
+.porosh-family-repair { border-inline-start: 3px solid #2c5060; }
+.porosh-family-motion { border-inline-start: 3px solid #315b64; }
+.porosh-family-grade { border-inline-start: 3px solid #655135; }
+.porosh-family-alpha { border-inline-start: 3px solid #365e4c; }
+.porosh-family-upscale { border-inline-start: 3px solid #28594f; }
+.porosh-family-photo { border-inline-start: 3px solid #614b69; }
+.porosh-family-review { border-inline-start: 3px solid #514365; }
+.porosh-family-resource { border-inline-start: 3px solid #46505a; }
+.porosh-family-encoder { border-inline-start: 3px solid #3c526b; }
+.porosh-family-compat { border-inline-start: 3px solid #45464a; }

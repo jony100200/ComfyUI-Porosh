@@ -37,3 +37,26 @@ python tools/prepare_reference_batch.py --template workflow_api.json --prompts p
 ```
 
 Use `--prompt-field description` for Porosh Prompt Prepare. Each entry becomes its own numbered API graph. Multiline prompts and repeated entries remain intact; the existing reference and sampler settings stay unchanged. Choose the seed behavior in your template before preparing jobs. The list supports up to 500 prompts, 64 KiB per prompt and 8 MiB per input file. Run the resulting jobs sequentially with your existing runner; the helper does not generate images, vary seeds automatically or submit jobs.
+
+## Run a community workflow from a script
+
+Convert a workflow saved from the ComfyUI page (UI format) into an API graph, using the running server's node list. The workflow's own custom nodes and settings stay as they are; notes and other display-only nodes are dropped.
+
+```bash
+python tools/ui_to_api.py workflow.json workflow.api.json --host http://127.0.0.1:8188 --set "UNETLoader.unet_name=my_model.safetensors"
+```
+
+`--set Class.input=value` changes that input on every node of that class, for example to swap the model.
+
+## Time a workflow, node by node
+
+Run an API graph and record the total time, the time of every node grouped by phase (load, text encode, image encode, sample, decode, save) and the peak memory:
+
+```bash
+python tools/porosh_capture.py --host http://127.0.0.1:8188 --out-dir captures run --workflow workflow.api.json --label mine --runs 3 --vary-seed --free-first
+python tools/porosh_capture.py --out-dir captures compare
+```
+
+`--free-first` unloads models so run 1 includes loading; `--vary-seed` changes the seed each run so later runs really generate. Each run writes a JSON record and a subtitle file of the phases; `compare` prints a table of all labels. `watch --label X --count N` records runs started from the browser instead. `--record SECONDS` also screen-records with an external recorder named by `--cholpo` or `CHOLPO_BIN`.
+
+The same timing is recorded inside ComfyUI for every run, including runs started from the browser: open `/porosh/capture/list` (recent runs) or `/porosh/capture/latest` (newest run, every node) on your ComfyUI address.

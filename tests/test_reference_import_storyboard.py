@@ -72,6 +72,22 @@ class InteropTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ReferenceContainer(self.path).load([0])
 
+    def test_nougan_image_import_and_decoded_budget(self):
+        rgb=torch.arange(64*96*3,dtype=torch.int32).remainder(256).to(torch.uint8).reshape(1,64,96,3)
+        lat=self.image.squeeze(2).float()
+        self.write({"lat_0":lat,"img_0":rgb},{"format":"nougan_minimaxh3image_refmod","version":1,"count":1,"name":"fixture"},"nougan_minimaxh3image")
+        c=ReferenceContainer(self.path)
+        self.assertEqual(c.format,"nougan-h3-image-v1")
+        self.assertEqual(c.members[0].byte_count,lat.numel()*4+rgb.numel()*4)
+        x=c.load([0])[0][1]
+        self.assertTrue(torch.equal(x["latent"],lat))
+        self.assertTrue(torch.equal(x["vision"],rgb.float()/255.0))
+        with self.assertRaises(ValueError):
+            c.load([0],max_bytes=lat.numel()*4+rgb.numel())
+        self.write({"lat_0":lat,"img_0":rgb[:,:32]},{"format":"nougan_minimaxh3image_refmod","version":1,"count":1,"name":"fixture"},"nougan_minimaxh3image")
+        with self.assertRaisesRegex(ValueError,"geometry"):
+            ReferenceContainer(self.path)
+
     def test_bad_geometry(self):
         self.write({"latent":self.image},{"_format_version":4,"kind":"image","latent_h":99})
         with self.assertRaises(ValueError):
@@ -125,6 +141,27 @@ class StoryboardTests(unittest.TestCase):
         self.assertNotEqual(a.panel_key(0),b.panel_key(0))
         self.assertEqual(a.inputs()[2][1],b.inputs()[1][1])
 
+
+
+
+class PromptPreparationTests(unittest.TestCase):
+    def test_literal_image_and_video(self):
+        from preparation import prompt_text
+        self.assertEqual(prompt_text("literal","  café  ","style","","",""),"  café  ")
+        self.assertEqual(prompt_text("image","  বাংলা  "," style "," camera ","",""),"style\ncamera\nবাংলা")
+        self.assertEqual(prompt_text("H3 base video","[Shot ١] café","",""," wind ",""),
+            "integrated_multimodal_description: [Shot ١] café\n\noverall_soundscape: wind\n\nnon_diegetic_music: N/A")
+
+    def test_structured_header_boundaries(self):
+        from preparation import prompt_text
+        for whitespace in ("\n","\n\t","\n\u2003","\n\x1c","\n\r\n"):
+            with self.subTest(whitespace=whitespace), self.assertRaisesRegex(ValueError,"Already structured"):
+                prompt_text("H3 base video","lead"+whitespace+"overall_soundscape: wind","","","","")
+        for separator in ("\r","\u2028","\u2029","\x85"):
+            self.assertIn("lead"+separator+"overall_soundscape: wind",
+                prompt_text("H3 base video","lead"+separator+"overall_soundscape: wind","","","",""))
+        with self.assertRaisesRegex(ValueError,"too long"):
+            prompt_text("image","x"*65537,"","","","")
 
 if __name__=="__main__":
     unittest.main()

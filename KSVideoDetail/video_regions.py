@@ -2,6 +2,7 @@
 import math
 import torch
 import torch.nn.functional as F
+from .tracked import plan_boxes
 
 # All coordinates are source pixels; a fixed crop over a clip preserves motion.
 def resize(x, h, w, mode="bilinear"):
@@ -45,10 +46,12 @@ class KSVideoCharacterCrop:
     FUNCTION="run"
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required":{"images":("IMAGE",),"mask":("MASK",),"long_side":("INT",{"default":512,"min":128,"max":1536,"step":32}),"context":("FLOAT",{"default":0.15,"min":0,"max":1,"step":.05})}}
-    def run(self,images,mask,long_side,context):
+        return {"required":{"images":("IMAGE",),"mask":("MASK",),"long_side":("INT",{"default":512,"min":128,"max":1536,"step":32}),"context":("FLOAT",{"default":0.15,"min":0,"max":1,"step":.05})},"optional":{"crop_mode":(["fixed","tracked","adaptive"],{"default":"fixed","tooltip":"Use one shot and externally tracked masks. Adaptive keeps small subjects at a consistent working resolution."})}}
+    def run(self,images,mask,long_side,context,crop_mode="fixed"):
         m=validate(images,mask)
         n,h,w,_=images.shape
+        if crop_mode != "fixed":
+            return self._moving(images,m,long_side,context,crop_mode)
         # A fixed union box avoids crop wobble. Split shots if the actor traverses the frame.
         static=m.stride(0)==0
         if not static and m.device.type=="cuda":
@@ -89,6 +92,32 @@ class KSVideoCharacterCrop:
         report=f"{n} frames; source {w}x{h}; region {cw}x{ch}; crop {ow}x{oh}; area {cw*ch/(w*h):.1%}"
         return crops,masks,region,report,ow,oh,n
 
+    def _moving(self,images,m,long_side,context,mode):
+        n,h,w,_=images.shape
+        if not 128 <= long_side <= 1536:
+            raise ValueError("Working long side must be 128..1536")
+        boxes,missing=plan_boxes(m,context,mode)
+        side=math.ceil(long_side/32)*32
+        # Bound combined RGB and mask output, not merely one buffer.
+        budget(n,side,side,4)
+        crops=torch.empty((n,side,side,3),device=images.device,dtype=images.dtype)
+        masks=torch.empty((n,side,side),device=images.device,dtype=torch.float32)
+        contents=[]
+        for i,(x0,y0,x1,y1) in enumerate(boxes):
+            ch,cw=y1-y0,x1-x0
+            scale=side/max(ch,cw)
+            rh,rw=max(1,round(ch*scale)),max(1,round(cw*scale))
+            py,px=(side-rh)//2,(side-rw)//2
+            padding=(px,side-rw-px,py,side-rh-py)
+            rgb=images[i:i+1,y0:y1,x0:x1].permute(0,3,1,2).float()
+            crops[i]=F.pad(resize(rgb,rh,rw),padding,mode="replicate")[0].permute(1,2,0)
+            masks[i]=F.pad(resize(m[i:i+1,None,y0:y1,x0:x1],rh,rw),padding)[0,0]
+            contents.append((px,py,rw,rh))
+        region={"shape":(n,h,w,3),"boxes":boxes,"contents":tuple(contents),
+                "canvas":(side,side),"mask":m}
+        report=f"{n} frames; {mode} crop {side}x{side}; {missing} missing masks; review before repair"
+        return crops,masks,region,report,side,side,n
+
 class KSVideoCharacterStitch:
     CATEGORY="KS/Video Detail"
     RETURN_TYPES=("IMAGE",)
@@ -103,13 +132,18 @@ class KSVideoCharacterStitch:
         if tuple(candidate.shape)!=(n,oh,ow,3): raise ValueError("Candidate frame count or crop canvas changed; do not interpolate frames")
         if strength==0:return (original,)
         budget(n,h,w,3)
-        x0,y0,x1,y1=region["box"]
-        px,py,rw,rh=region["content"]
+        moving="boxes" in region
+        if moving and (len(region["boxes"])!=n or len(region["contents"])!=n):
+            raise ValueError("Invalid per-frame crop metadata")
         out=original.clone()
         m=region["mask"]
-        static=m.stride(0)==0
+        static=m.stride(0)==0 and not moving
         a=None
         for i in range(n):
+            x0,y0,x1,y1=region["boxes"][i] if moving else region["box"]
+            px,py,rw,rh=region["contents"][i] if moving else region["content"]
+            if not (0<=x0<x1<=w and 0<=y0<y1<=h and 0<=px<px+rw<=ow and 0<=py<py+rh<=oh):
+                raise ValueError("Invalid crop geometry")
             raw=candidate[i:i+1,py:py+rh,px:px+rw].to(original.device,torch.float32)
             if not torch.isfinite(raw).all(): raise ValueError("Non-finite candidate frame")
             repaired=resize(raw.permute(0,3,1,2),y1-y0,x1-x0)[0].permute(1,2,0).clamp(0,1)

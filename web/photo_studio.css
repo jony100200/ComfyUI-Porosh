@@ -1,0 +1,32 @@
+.porosh-photo-studio{padding:12px;font:14px/1.45 system-ui,sans-serif;min-width:0;color:inherit}
+.porosh-photo-studio h2{font-size:18px;margin:0 0 8px}
+.ps-toolbar,.ps-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block:8px}
+.ps-toolbar button,.ps-controls button,.ps-controls select,.ps-controls input{min-height:36px;border:1px solid #a56880;border-radius:5px;background:var(--comfy-input-bg,#302830);color:inherit;padding:4px 8px;font:inherit}
+.ps-toolbar button:focus-visible,.ps-controls button:focus-visible,.ps-controls input:focus-visible{outline:2px solid #ca91a7}
+.ps-controls label{display:flex;align-items:center;gap:5px;font-size:12px}
+.ps-controls input{width:70px}
+.ps-stage{overflow:auto;max-height:56vh;min-height:120px;border:1px solid #754658;border-radius:5px;background:repeating-conic-gradient(#777 0% 25%,#aaa 0% 50%) 0/16px 16px}
+.ps-stack{position:relative;width:100%;min-width:0}
+.ps-stack canvas{display:block;width:100%;height:auto}
+.ps-stack canvas[hidden]{display:none}
+.ps-stack .ps-overlay{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.ps-status{overflow-wrap:anywhere}
+@media(pointer:coarse){.ps-toolbar button,.ps-controls button{min-height:44px}}
+
+.ps-layer-panel,.ps-portrait{width:100%;border:1px solid #754658;border-radius:5px;padding:8px;box-sizing:border-box}
+.ps-layer-panel summary,.ps-portrait summary{cursor:pointer;font-weight:600;padding:5px}
+.ps-layer-fields{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px}.ps-layer-row{border-top:1px solid #754658}
+.ps-layer-preview{max-width:100%;height:auto;background:repeating-conic-gradient(#777 0% 25%,#aaa 0% 50%) 0/16px 16px}
+
+.ps-workspace{width:calc(100vw - 36px);height:calc(100vh - 36px);max-width:none;max-height:none;padding:0;border:1px solid #754658;border-radius:8px;background:var(--comfy-menu-bg,#211f23);color:var(--input-text,#eee);overflow:auto}
+.ps-workspace::backdrop{background:rgba(0,0,0,.55)}
+.ps-workspace .porosh-photo-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);grid-template-rows:auto auto auto minmax(0,1fr) auto;min-height:calc(100% - 24px);gap:6px 12px}
+.ps-workspace .porosh-photo-studio>h2,.ps-workspace .porosh-photo-studio>p,.ps-workspace .ps-toolbar,.ps-workspace .ps-status{grid-column:1/-1}
+.ps-workspace .ps-stage{grid-column:1;max-height:72vh;min-height:48vh;align-self:start}
+.ps-workspace .ps-controls{grid-column:2;align-content:start;max-height:72vh;overflow:auto;margin:0}
+.ps-workspace .ps-controls .ps-toolbar{width:100%}
+@media(max-width:750px){.ps-workspace .porosh-photo-studio{display:block}.ps-workspace .ps-controls{max-height:none}.ps-workspace .ps-stage{min-height:25vh}}
+
+.ps-adjustment,.ps-layer-masks,.ps-layer-adjustments{width:100%;box-sizing:border-box;padding:6px;border:1px solid #754658;border-radius:5px;margin-block:4px}.ps-adjustment label{margin-block:4px;justify-content:space-between}.ps-curve{display:block;max-width:100%;height:auto;margin-block:8px;border:1px solid #755768;border-radius:4px}.ps-mask-thumb{width:48px;height:48px;object-fit:contain;border:1px solid #755768}.ps-layer-masks span{font-size:12px}.ps-layer-masks .ps-layer-fields{border-bottom:1px solid #624653}
+
+.ps-layer-thumb{width:36px;height:36px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:3px;background:#39343a}.ps-layer-viewport{position:relative;width:100%;overflow:hidden}.ps-layer-viewport .ps-layer-preview{display:block;width:100%;touch-action:none;cursor:move}.ps-layer-viewport .ps-layer-preview[hidden],.ps-layer-guide[hidden],.ps-stack .ps-draft[hidden]{display:none}.ps-layer-guide{position:absolute;border:2px dashed #f6b3cd;box-sizing:border-box;pointer-events:none;transform-origin:center}.ps-curve{touch-action:none;cursor:crosshair}.ps-histogram{width:100%;height:auto;max-width:256px;background:#242126;border-radius:4px}.ps-stack .ps-draft{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.ps-stack .ps-overlay{z-index:2}

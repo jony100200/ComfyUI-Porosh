@@ -35,6 +35,8 @@ These workflows are early previews. Use short clips and start in a test installa
 
 [Node guide](../node_notes/README.md) · [Usage guide](../docs/USAGE.md) · [Roadmap](../ROADMAP.md)
 
-### Rupokar native video and audio
+- **12_Write_and_Save_Short_Film.json** — local LLM text-only writer, structured screenplay, saved plan and selected scene prompt. See ../docs/LOCAL_FILM_WRITER.md. Set your endpoint and exact model ID before queueing.
 
-[09_Rupokar_Video_Audio.json](09_Rupokar_Video_Audio.json) uses the optional Rust/PyO3 bridge and VideoHelperSuite. Start the independent server first; see [Rupokar setup](../Rupokar/README.md). No external inference model is loaded by the Porosh node itself.
+### Rupokar starter
+
+[09_Rupokar_Video_Audio.json](09_Rupokar_Video_Audio.json) — native server and VideoHelperSuite. See [setup](../Rupokar/README.md). This is separate from 09_Track_Refine_and_Review_Video.json.

@@ -1,9 +1,5 @@
-"""Bounded closed-form alignment for already token-aligned encoder states.
-
-No tokenizer conversion, model downloads, or implied image/video quality parity.
-Calibration is offline; runtime applies a single affine transform.
-"""
-from dataclasses import dataclass
+"""Bounded offline fitting and runtime projection for token-aligned encoder states."""
+from dataclasses import dataclass, replace
 import math
 
 if __package__:
@@ -14,6 +10,8 @@ else:
 MAX_WORK_BYTES = 256 * 1024**2
 MAX_ROWS = 262144
 MAX_DIM = 8192
+MAX_PROJECTION_INPUT = 16384
+MAX_LAYERS = 64
 
 
 def _check_identity(donor, target):
@@ -21,19 +19,28 @@ def _check_identity(donor, target):
         raise ValueError("Explicit donor and target identities required")
 
 
-def _matrix(x):
+def _matrix(x, min_rows=2):
     import torch
     if (not isinstance(x, torch.Tensor) or x.ndim != 2 or x.device.type != "cpu"
             or x.layout != torch.strided or x.is_nested
             or x.dtype not in (torch.float16, torch.bfloat16, torch.float32, torch.float64)
-            or not 2 <= x.shape[0] <= MAX_ROWS or not 1 <= x.shape[1] <= MAX_DIM):
+            or not min_rows <= x.shape[0] <= MAX_ROWS or not 1 <= x.shape[1] <= MAX_DIM):
         raise ValueError("Expected bounded paired CPU hidden-state rows")
     return x
 
 
 def _finite(t):
     import torch
-    if not torch.isfinite(t).all().item():
+    # CPU: one reduction, without full-size temporary Boolean masks.
+    # Keep the established accelerator path until its alternative is qualified.
+    if t.numel() == 0:
+        return
+    if t.device.type == "cpu" and t.is_floating_point():
+        lo, hi = torch.aminmax(t)
+        valid = (torch.isfinite(lo) & torch.isfinite(hi)).item()
+    else:
+        valid = torch.isfinite(t).all().item()
+    if not valid:
         raise ValueError("Nonfinite alignment values")
 
 
@@ -44,6 +51,9 @@ class AlignmentMap:
     weight: object
     bias: object
     token_contract: str
+    flatten_layers: bool = False
+    preserve_dtype: bool = False
+    key_digest: str | None = None
 
     def __post_init__(self):
         import torch
@@ -52,78 +62,165 @@ class AlignmentMap:
             raise ValueError("Explicit token alignment contract required")
         w, b = self.weight, self.bias
         if (not isinstance(w, torch.Tensor) or not isinstance(b, torch.Tensor)
-                or w.ndim != 2 or b.ndim != 1 or b.shape[0] != w.shape[1]
-                or not all(1 <= n <= MAX_DIM for n in w.shape)
+                or w.ndim not in (2, 3) or b.shape != w.shape[:-2] + w.shape[-1:]
+                or not (1 <= w.shape[-2] <= MAX_PROJECTION_INPUT and 1 <= w.shape[-1] <= MAX_DIM)
+                or (w.ndim == 3 and not 1 <= w.shape[0] <= MAX_LAYERS)
                 or w.dtype != torch.float32 or b.dtype != torch.float32
-                or w.device.type != "cpu" or b.device.type != "cpu"
+                or w.device.type not in ("cpu", "cuda", "xpu") or b.device != w.device
                 or (w.numel()+b.numel())*4 > MAX_WORK_BYTES):
             raise ValueError("Invalid alignment map")
-        _finite(w)
+        for layer in (w.unbind(0) if w.ndim == 3 else (w,)):
+            _finite(layer)
         _finite(b)
+
+    def on_device(self, device):
+        """Prepare once per admitted route; reuse this instance for subsequent prompts."""
+        import torch
+        device = torch.device(device)
+        if device.type not in ("cpu", "cuda", "xpu"):
+            raise ValueError("Unsupported projection device")
+        weight = self.weight.to(device)
+        return self if weight is self.weight else replace(self, weight=weight, bias=self.bias.to(device))
 
     def apply(self, states, donor, target, token_contract):
         import torch
         if (donor != self.donor or target != self.target
                 or token_contract != self.token_contract):
             raise ValueError("Alignment identity or token contract mismatch")
-        if (not isinstance(states, torch.Tensor) or states.ndim < 2
-                or states.ndim > 3 or states.shape[-1] != self.weight.shape[0]
-                or states.device.type != "cpu" or not states.is_contiguous()
+        if (not isinstance(states, torch.Tensor) or not 2 <= states.ndim <= 4
+                or states.device != self.weight.device or states.layout != torch.strided
                 or states.dtype not in (torch.float16, torch.bfloat16, torch.float32)):
             raise ValueError("Unsupported donor states")
-        rows = states.numel() // states.shape[-1]
+        dimensions = self.weight.shape
+        a, b = dimensions[-2:]
+        if states.numel() > MAX_WORK_BYTES // 4:
+            raise ValueError("Alignment input exceeds work budget")
+        if self.weight.ndim == 2 and states.ndim == 4:
+            states = states.transpose(1, 2).flatten(2)
+        elif self.weight.ndim == 3 and states.ndim == 3 and states.shape[-1] == dimensions[0] * a:
+            states = states.unflatten(-1, (dimensions[0], a)).transpose(1, 2)
+        if (states.shape[-1] != a or (self.weight.ndim == 3
+                and (states.ndim != 4 or states.shape[1] != dimensions[0]))):
+            raise ValueError("Donor shape does not match projection layers and width")
+        rows = states.numel() // a
         if not 0 < rows <= MAX_ROWS:
             raise ValueError("Invalid donor row count")
-        # Preserve FP32 outputs; callers decide any lower precision separately.
-        if rows * (states.shape[-1] + self.weight.shape[1]) * 4 > MAX_WORK_BYTES:
+        if rows * (a + b) * 4 > MAX_WORK_BYTES:
             raise ValueError("Alignment application exceeds work budget")
         with torch.inference_mode():
-            flat = states.detach().view(rows, -1)
-            out = torch.empty((rows, self.weight.shape[1]), dtype=torch.float32)
-            for i in range(0, rows, 256):
-                chunk = flat[i:i+256].float()
-                _finite(chunk)
-                torch.addmm(self.bias, chunk, self.weight, out=out[i:i+256])
-                _finite(out[i:i+256])
-        return out.view(*states.shape[:-1], self.weight.shape[1])
+            if self.weight.ndim == 2:
+                out = _project(states, self.weight, self.bias)
+            else:
+                batch, layers, tokens, _ = states.shape
+                if states.device.type == "cpu":
+                    shape = (batch, tokens, layers, b) if self.flatten_layers else (batch, layers, tokens, b)
+                    out = torch.empty(shape, device=states.device, dtype=states.dtype if self.preserve_dtype else torch.float32)
+                    for i, (weight, bias) in enumerate(zip(self.weight, self.bias)):
+                        dst = out[:, :, i] if self.flatten_layers else out[:, i]
+                        dst.copy_(_project(states[:, i], weight, bias))
+                    if self.flatten_layers:
+                        out = out.flatten(-2)
+                else:
+                    flat = states.transpose(0, 1).reshape(layers, batch*tokens, a).float()
+                    out = torch.baddbmm(self.bias[:, None, :], flat, self.weight)
+                    out = out.view(layers, batch, tokens, b).transpose(0, 1)
+                    if self.flatten_layers:
+                        out = out.transpose(1, 2).flatten(-2)
+            if self.preserve_dtype:
+                out = out.to(states.dtype)
+            if states.device.type == "cpu":
+                _finite(states)
+                _finite(out)
+            elif not (torch.isfinite(states).all() & torch.isfinite(out).all()).item():
+                raise ValueError("Nonfinite alignment values")
+            return out
+
+
+def _project(states, weight, bias):
+    import torch
+    flat = states.reshape(-1, weight.shape[0]).float()
+    return torch.addmm(bias, flat, weight).view(*states.shape[:-1], weight.shape[-1])
+
+
+def align_token_states(states, donor_spans, target_spans):
+    """Align independently tokenized UTF-8 byte spans, with bounded workspace."""
+    if __package__:
+        from .token_span_plan import compile_span_plan, apply_span_plan
+    else:
+        from token_span_plan import compile_span_plan, apply_span_plan
+    return apply_span_plan(states, compile_span_plan(donor_spans, target_spans, MAX_ROWS),
+                           work_bytes=MAX_WORK_BYTES)
 
 
 def fit_alignment(source, target, donor_id, target_id, token_contract,
                   *, method="procrustes", ridge=1e-3):
-    """Fit an affine map from paired, already aligned hidden-state samples.
+    """Fit a map from in-memory paired states through the streaming fitter."""
+    x, y = _matrix(source), _matrix(target)
+    if x.shape[0] != y.shape[0]:
+        raise ValueError("Incompatible calibration inputs")
+    return fit_alignment_batches(((x, y),), donor_id, target_id, token_contract, method=method, ridge=ridge)
 
-    Dense calibration workspace is conservatively estimated; real large
-    calibration requires explicit admission/profiling, not a node side effect.
-    """
+
+def fit_alignment_batches(batches, donor_id, target_id, token_contract,
+                          *, method="procrustes", ridge=1e-3, work_bytes=MAX_WORK_BYTES):
+    """Merge centered statistics from already aligned CPU rows. Run offline."""
     import torch
     _check_identity(donor_id, target_id)
-    x, y = _matrix(source), _matrix(target)
-    if x.shape[0] != y.shape[0] or method not in ("procrustes", "ridge"):
-        raise ValueError("Incompatible calibration inputs")
+    if method not in ("procrustes", "ridge") or type(work_bytes) is not int or work_bytes < 1:
+        raise ValueError("Invalid calibration method or work budget")
     if method == "ridge" and (not math.isfinite(ridge) or ridge <= 0):
         raise ValueError("Ridge regularization must be positive")
-    n, a = x.shape
-    b = y.shape[1]
-    # Conservative admission estimate, not a backend allocator guarantee.
-    estimated = 8 * (3*n*(a+b) + 8*a*b + 4*a*a + 4*b*b)
-    if estimated > MAX_WORK_BYTES:
-        raise ValueError("Calibration exceeds work budget")
+    n = 0
+    energy = 0.
     with torch.inference_mode():
-        x, y = x.detach().double(), y.detach().double()
-        _finite(x)
-        _finite(y)
-        mx, my = x.mean(0), y.mean(0)
-        xc, yc = x - mx, y - my
-        cross = xc.T @ yc
+        for source, target in batches:
+            source, target = _matrix(source, 1), _matrix(target, 1)
+            a, b = source.shape[1], target.shape[1]
+            if source.shape[0] != target.shape[0] or (n and cross.shape != (a, b)):
+                raise ValueError("Incompatible calibration inputs")
+            if not n:
+                # Gram/solver or cross/SVD dominate the budget. Prompt count does not.
+                matrix_work = 3*a*a + 3*a*b if method == "ridge" else 8*a*b + 4*min(a,b)**2
+                if method == "procrustes" and a > b:
+                    matrix_work += a*a
+                if 8 * (matrix_work + 512*(a+b)) > work_bytes:
+                    raise ValueError("Calibration exceeds work budget")
+                if 4 * (a+1) * b > MAX_WORK_BYTES:
+                    raise ValueError("Result exceeds projection budget")
+                mx, my = torch.zeros(a, dtype=torch.float64), torch.zeros(b, dtype=torch.float64)
+                cross = torch.zeros((a, b), dtype=torch.float64)
+                gram = torch.zeros((a, a), dtype=torch.float64) if method == "ridge" or a > b else None
+            for i in range(0, source.shape[0], 256):
+                x = source[i:i+256].detach().to(dtype=torch.float64, copy=True)
+                y = target[i:i+256].detach().to(dtype=torch.float64, copy=True)
+                _finite(x)
+                _finite(y)
+                k = x.shape[0]
+                if n + k > MAX_ROWS:
+                    raise ValueError("Calibration row count exceeds budget")
+                bx, by = x.mean(0), y.mean(0)
+                x.sub_(bx)
+                y.sub_(by)
+                dx, dy = bx - mx, by - my
+                correction = n * k / (n + k)
+                cross.addmm_(x.T, y).addr_(dx, dy, alpha=correction)
+                if gram is None:
+                    energy += x.square().sum().item() + correction * dx.dot(dx).item()
+                else:
+                    gram.addmm_(x.T, x).addr_(dx, dx, alpha=correction)
+                mx.add_(dx, alpha=k / (n + k))
+                my.add_(dy, alpha=k / (n + k))
+                n += k
+        if n < 2:
+            raise ValueError("Calibration requires at least two paired rows")
         if method == "ridge":
-            gram = xc.T @ xc
             gram.diagonal().add_(ridge)
             w = torch.linalg.solve(gram, cross)
         else:
             u, s, vh = torch.linalg.svd(cross, full_matrices=False)
             w = u @ vh
-            # Least-squares scalar for the semi-orthogonal map.
-            energy = (xc @ w).square().sum()
+            if gram is not None:
+                energy = ((gram @ w) * w).sum().item()
             if energy <= 0:
                 raise ValueError("Degenerate donor calibration")
             w.mul_(s.sum() / energy)
@@ -134,14 +231,13 @@ def fit_alignment(source, target, donor_id, target_id, token_contract,
 
 def import_alignment_key(path, expected_sha256, donor_id, target_id, token_contract,
                      expected_metadata):
-    """Import the four-tensor affine key format, not LoRA or token remapping.
+    """Import a pinned H3 or PlatoKeys affine projection.
 
     The exact file digest and encoder pairing must come from an independently
     checked admission manifest. Metadata names/dimensions alone are insufficient.
     """
     from pathlib import Path
     from safetensors import safe_open
-    import torch
     if __package__:
         from .reference_manifest import file_digest, require_digest
     else:
@@ -163,29 +259,83 @@ def import_alignment_key(path, expected_sha256, donor_id, target_id, token_contr
         raise ValueError("Key content fingerprint mismatch")
     with safe_open(str(path), framework="pt", device="cpu") as f:
         meta = f.metadata() or {}
-        if (meta.get("format") != "platos_key_v1"
-                or any(meta.get(k) != v for k, v in expected_metadata.items())
-                or set(f.keys()) != {"R", "scale", "donor_mean", "target_mean"}):
+        if any(meta.get(k) != v for k, v in expected_metadata.items()):
             raise ValueError("Unsupported key format or metadata")
-        # Layer selection / tokenizer alignment must be resolved before applying.
-        shape = f.get_slice("R").get_shape()
-        if (len(shape) != 2 or not all(1 <= n <= MAX_DIM for n in shape)
-                or shape[0] * shape[1] * 8 > MAX_WORK_BYTES):
-            raise ValueError("Key matrix exceeds import budget")
-        expected = {"scale": [1], "donor_mean": [shape[0]], "target_mean": [shape[1]]}
-        if any(f.get_slice(k).get_shape() != v for k, v in expected.items()):
-            raise ValueError("Key tensor geometry mismatch")
-        tensors = [f.get_tensor(k) for k in ("R", "scale", "donor_mean", "target_mean")]
-        if any(t.dtype not in (torch.float16, torch.bfloat16, torch.float32) for t in tensors):
-            raise ValueError("Unsupported key precision")
-        for t in tensors:
-            _finite(t)
-        R, scale, mu_d, mu_t = tensors
-        with torch.inference_mode():
-            w = R.float() * scale.float()
-            bias = mu_t.float() - mu_d.float() @ w
+        w, bias, flatten, preserve = _read_affine(f, meta)
     after = path.stat()
     if (before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_ino) != (
             after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino):
         raise ValueError("Key changed during import")
-    return AlignmentMap(donor_id, target_id, w.contiguous(), bias.contiguous(), token_contract)
+    return AlignmentMap(donor_id, target_id, w, bias, token_contract, flatten, preserve, expected_sha256)
+
+
+def _read_affine(file, meta):
+    import torch
+    keys = set(file.keys())
+    plato = meta.get("plato.format_version") == "1"
+    if plato:
+        required = {"weight", "mu_x", "mu_y"}
+        if not required <= keys or keys - required - {"scale", "source_token_rms", "target_token_rms"}:
+            raise ValueError("Plato key requires unsupported conditioning tensors")
+        name, source_mean, target_mean = "weight", "mu_x", "mu_y"
+    else:
+        if (meta.get("format") not in ("platos_key_v1", "platos_key_v3_streaming_ridge")
+                or keys != {"R", "scale", "donor_mean", "target_mean"}):
+            raise ValueError("Unsupported key format or metadata")
+        name, source_mean, target_mean = "R", "donor_mean", "target_mean"
+    matrix = file.get_slice(name)
+    shape = tuple(matrix.get_shape())
+    if len(shape) not in ((2, 3) if plato else (2,)):
+        raise ValueError("Unsupported key matrix rank")
+    layers = shape[:-2]
+    a, b = shape[-2:][::-1] if plato else shape
+    if (not all(1 <= d <= MAX_DIM for d in (a, b))
+            or (layers and not 1 <= layers[0] <= MAX_LAYERS)
+            or math.prod(layers) * (a + 1) * b * 4 > MAX_WORK_BYTES):
+        raise ValueError("Key matrix exceeds import budget")
+    for key, size in ((source_mean, layers + (a,)), (target_mean, layers + (b,))):
+        if tuple(file.get_slice(key).get_shape()) != size:
+            raise ValueError("Key tensor geometry mismatch")
+    if plato:
+        for key, count in (("d_source", a), ("d_target", b), ("num_layers", math.prod(layers))):
+            if key in meta and meta[key] != str(count):
+                raise ValueError(f"Key metadata disagrees with {key}")
+        flatten = meta.get("plato.flatten_layers", "false")
+        if flatten not in ("true", "false"):
+            raise ValueError("Invalid flatten_layers metadata")
+    else:
+        for key, count in (("d_donor", a), ("d_target", b)):
+            if key in meta and meta[key] != str(count):
+                raise ValueError(f"Key metadata disagrees with {key}")
+        flatten = "false"
+    allowed = (torch.float16, torch.bfloat16, torch.float32)
+
+    def read(tensor):
+        if tensor.dtype not in allowed:
+            raise ValueError("Unsupported key precision")
+        _finite(tensor)
+        return tensor.float()
+
+    # PlatoKeys stores the fitted scale in the weight. H3 applies its scalar separately.
+    multiplier = 1.0
+    if not plato:
+        if file.get_slice("scale").get_shape() != [1]:
+            raise ValueError("Key tensor geometry mismatch")
+        multiplier = read(file.get_tensor("scale")).item()
+    else:
+        for key in keys & {"scale", "source_token_rms", "target_token_rms"}:
+            sizes = ([1], [math.prod(layers)]) if key == "scale" else ([1],)
+            if file.get_slice(key).get_shape() not in sizes:
+                raise ValueError("Key tensor geometry mismatch")
+            read(file.get_tensor(key))
+    with torch.inference_mode():
+        mx, my = read(file.get_tensor(source_mean)), read(file.get_tensor(target_mean))
+        weight = torch.empty(layers + (a, b), dtype=torch.float32)
+        bias = torch.empty(layers + (b,), dtype=torch.float32)
+        for i in range(math.prod(layers)):
+            source = read(matrix[i] if layers else file.get_tensor(name))
+            w, out = (weight[i], bias[i]) if layers else (weight, bias)
+            w.copy_(source.T if plato else source).mul_(multiplier)
+            x, y = (mx[i], my[i]) if layers else (mx, my)
+            torch.addmv(y, w.T, x, alpha=-1, out=out)
+    return weight, bias, flatten == "true", plato or meta.get("format") == "platos_key_v3_streaming_ridge"
