@@ -37,4 +37,12 @@ for key,cls in NODE_CLASS_MAPPINGS.items():
     display=NODE_DISPLAY_NAME_MAPPINGS.get(key,key)
     NODE_DISPLAY_NAME_MAPPINGS[key]="Porosh "+(display[3:] if display.startswith("KS ") else display)
 
+# Optional native Rupokar job service. Native extension loads on request.
+from . import Rupokar as _rupokar
+for _key, _cls in _rupokar.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh node ID: " + _key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update(_rupokar.NODE_DISPLAY_NAME_MAPPINGS)
+
 WEB_DIRECTORY = "./web"

@@ -1,0 +1,10 @@
+[package]
+name = "porosh-text"
+version = "0.1.0"
+edition = "2021"
+description = "Text drawing and labelled picture grids for the Porosh native nodes"
+publish = false
+
+[dependencies]
+ab_glyph = "0.2"
+porosh-image = { path = "../porosh-image" }
