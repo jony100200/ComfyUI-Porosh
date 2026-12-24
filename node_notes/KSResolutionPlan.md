@@ -11,4 +11,4 @@ Connect width, height and frames only to compatible generation inputs.
 ## Requirements and limits
 H3-specific frame lattice; not a model VRAM prediction.
 
-Node ID: `KSResolutionPlan`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSResolutionPlan`.

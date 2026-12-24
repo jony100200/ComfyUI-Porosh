@@ -3,7 +3,7 @@ import importlib,json,sys,types,unittest,tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
-package=types.ModuleType("portrait_qualification")
+package=types.ModuleType("portrait_test_pkg")
 package.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[package.__name__]=package
 pc=importlib.import_module(package.__name__+".portrait_core")

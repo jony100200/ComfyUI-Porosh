@@ -52,7 +52,7 @@ def _outputs(rgb: np.ndarray, alpha: np.ndarray, report: dict):
 
 def extract_alphaanything(rgb: np.ndarray, description: str, checkpoint: str,
                           base_model: str, device: str, seed: int):
-    """Use upstream generative extraction; no silent download or fallback."""
+    """Generative foreground extraction; no silent download or fallback."""
     adapter = _local_dir(checkpoint, "AlphaAnything checkpoint")
     base = _local_dir(base_model, "base model")
     if not description.strip() or len(description) > 4096:

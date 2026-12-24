@@ -1,5 +1,5 @@
 """Small shared helpers for selected-region edits and long take planning.
-Reuse upstream algorithms when available. No heavy imports at module load.
+Reuse external mask-planning algorithms when available. No heavy imports at module load.
 """
 def prepare_masked_video(frames, redraw_mask, protect_mask=None):
     """Build gray-filled reference and explicit redraw mask; never edit source in place."""
@@ -19,7 +19,7 @@ def prepare_masked_video(frames, redraw_mask, protect_mask=None):
     return frames*(1-m[...,None])+(.5*m[...,None]),m
 
 def longtake_plan(n24, clip_frames=124, context_frames=22):
-    """Call the reviewed upstream planner lazily; validate full output coverage."""
+    """Call the external planner lazily; validate full output coverage."""
     from importlib import import_module
     from pathlib import Path
     try:from .video_remix_acceleration import root,_package
@@ -60,7 +60,7 @@ def reduce_h3_masks(redraw, protect, groups, protect_wins=False, backend="auto")
     if backend=="native":
         import porosh_native
         fn=getattr(porosh_native,"h3_mask_reduce",None)
-        if fn is None:raise RuntimeError("Install the qualified Porosh native build")
+        if fn is None:raise RuntimeError("Install the Porosh native extension")
         a,b,stats=fn(redraw.to(device="cpu",dtype=torch.uint8).contiguous().numpy().tobytes(),protect.to(device="cpu",dtype=torch.uint8).contiguous().numpy().tobytes(),t,h,w,list(groups),protect_wins)
         import numpy as np
         shape=(len(groups),h//32,w//32)
@@ -96,7 +96,7 @@ class PoroshH3EditMask:
         import sys,types
         try:from .video_remix_acceleration import root,_LOCK
         except ImportError:from video_remix_acceleration import root,_LOCK
-        # Import just the reviewed mask module; never execute upstream HTTP route registration.
+        # Import only the mask module; avoid executing HTTP route registration.
         name="_porosh_reframe_mask_only"
         path=str((root()/"ReFrameVideo"/"comfyui"/"ComfyUI-Reframe").resolve(strict=True))
         with _LOCK:

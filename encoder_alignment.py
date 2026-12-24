@@ -32,7 +32,7 @@ def _matrix(x, min_rows=2):
 def _finite(t):
     import torch
     # CPU: one reduction, without full-size temporary Boolean masks.
-    # Keep the established accelerator path until its alternative is qualified.
+    # Keep the established accelerator path unless explicitly configured otherwise.
     if t.numel() == 0:
         return
     if t.device.type == "cpu" and t.is_floating_point():

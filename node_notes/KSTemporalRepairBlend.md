@@ -11,4 +11,4 @@ Use returned IMAGE for review and export.
 ## Requirements and limits
 CPU optical flow; fast motion/occlusion can still fail. Not frame interpolation.
 
-Node ID: `KSTemporalRepairBlend`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSTemporalRepairBlend`.

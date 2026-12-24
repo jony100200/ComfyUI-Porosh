@@ -11,4 +11,4 @@ Inspect overlay, landmarks_report and reliable_points.
 ## Requirements and limits
 Optional model required; does not fix hands or verify anatomy.
 
-Node ID: `KSHandLandmarks`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSHandLandmarks`.

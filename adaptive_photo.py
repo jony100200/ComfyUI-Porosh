@@ -56,7 +56,7 @@ def plan(rgb, face, proposal, profile, text_policy, expected_text="", allow_expo
     report={"face_detector":"supplied mask" if face is not None else "not available",
         "faces_detected":n-1 if face is not None else None,"face_regions":regions,
         "face_detail_requested":bool(result.any()),"regional_sr_requested":sr,
-        "regional_context_fraction":fraction,"text_status":"expected/protected; OCR not qualified" if protect else "operator confirmed no text; not OCR verified",
+        "regional_context_fraction":fraction,"text_status":"expected/protected; OCR not enabled" if protect else "operator confirmed no text; not OCR verified",
         "text_repair":"requires reviewed cleaned background and correctly shaped text patch",
         "skin":"preserve; no automatic skin-tone target or anatomy correction",
         "color":"bounded exposure adjustment" if recipe else "preserve; no reliable color reference",

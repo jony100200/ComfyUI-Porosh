@@ -144,7 +144,7 @@ def video_matte(images,rough,checkpoint,device,radius,seed,max_side,pipeline_fac
     if pipeline_factory is None:
         if device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA unavailable")
         if device=="xpu" and not (hasattr(torch,"xpu") and torch.xpu.is_available()):raise RuntimeError("XPU unavailable")
-        # The upstream loader places the entire state on the target device.
+        # The external loader places the entire state on the target device.
         # Admit conservatively; this is not a measured inference guarantee.
         import psutil
         required=(folder/"model.safetensors").stat().st_size+2*1024**3
@@ -153,7 +153,7 @@ def video_matte(images,rough,checkpoint,device,radius,seed,max_side,pipeline_fac
             if psutil.virtual_memory().available < required:raise RuntimeError("Insufficient CPU memory for PRX")
         else:
             api=getattr(torch,device)
-            if not hasattr(api,"mem_get_info"):raise RuntimeError("Device free memory unavailable; qualify in isolated runtime first")
+            if not hasattr(api,"mem_get_info"):raise RuntimeError("Device free memory unavailable on this backend")
             if api.mem_get_info()[0]<required:raise RuntimeError("Insufficient free device memory for full PRX and reserve")
         from pixelmatte import PixelMattePipeline
         pipeline_factory=PixelMattePipeline.from_pretrained
@@ -181,7 +181,7 @@ class PoroshVideoMatte:
     FUNCTION="run"
     RETURN_TYPES=("IMAGE","MASK","STRING")
     RETURN_NAMES=("source_rgb","foreground_opacity","report")
-    DESCRIPTION="Bounded PRX-7B video matte from aligned rough masks; one load per batch. Connect Alpha Refine Temporal opacity afterward. Requires qualified local PixelMatte runtime."
+    DESCRIPTION="Bounded PRX-7B video matte from aligned rough masks; one load per batch. Connect Alpha Refine Temporal opacity afterward. Requires a local PixelMatte runtime."
     @classmethod
     def INPUT_TYPES(cls):
         return {"required":{"images":("IMAGE",),"rough_opacity":("MASK",),"checkpoint":("STRING",{"default":""}),"device":(["cuda","xpu","cpu"],),"radius":("INT",{"default":3,"min":1,"max":16}),"seed":("INT",{"default":42,"min":0,"max":2147483647}),"max_side":("INT",{"default":1024,"min":256,"max":1024,"step":32})}}

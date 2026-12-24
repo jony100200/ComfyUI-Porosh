@@ -1,4 +1,4 @@
-"""P2 CPU contracts: LUT grading, non-destructive effects and ORA import validation."""
+"""CPU contracts: LUT grading, non-destructive effects and ORA import validation."""
 import base64,importlib,io,json,sys,types,unittest,zipfile
 from pathlib import Path
 import numpy as np

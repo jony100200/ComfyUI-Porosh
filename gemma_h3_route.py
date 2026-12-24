@@ -99,7 +99,7 @@ class GemmaH3TextCLIP(AlignedCLIP):
         if not isinstance(text,str) or not text.strip() or len(text.encode("utf-8"))>65536:
             raise ValueError("Invalid text prompt")
         if any(x in text for x in ("<|","<d>","</d>","<Picture ","<Audio ","<Video ")):
-            raise ValueError("Special/reference token contract not qualified")
+            raise ValueError("Special/reference tokens are not supported by this route")
         self.binding.require(self.clip)
         tok=self.clip.tokenizer.gemma4.tokenizer.tokenizer
         donor=tok.encode(text,add_special_tokens=False)
@@ -124,7 +124,7 @@ class GemmaH3TextCLIP(AlignedCLIP):
         mask=metadata.get("attention_mask")
         if mask is not None and not bool(mask.all()):raise ValueError("Unexpected Gemma padding")
         # Donor BOS has no target byte span. This is an independent approximation,
-        # not the upstream key's token-zero or speech adapter behavior.
+        # not the external key's token-zero or speech adapter behavior.
         source_device=states.device
         projected_device=self.alignment.weight.device
         aligned=apply_span_plan(states[0,:,1:,:].to(projected_device),plan)

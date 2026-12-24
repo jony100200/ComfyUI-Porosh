@@ -1,8 +1,8 @@
-# Advanced super-resolution (experimental)
+# Advanced Super-Resolution (experimental)
 
-Use Super Resolution Plan and Image Super Resolution for ordinary 2x refinement. Advanced options are separate:
+For standard 2× refinement, use **Super Resolution Plan** and **Image Super Resolution**. Separate advanced nodes are available for specialized workflows:
 
-- Super Resolution Tiles requires a compatible loaded Kandinsky ImageSR handle with native tile controls. Choose tile size, overlap, tile batch and creativity. The node reports geometry and pipeline time. Its memory reservation is an estimate, not a guarantee.
-- Multi-Region SR Plan prepares bounded separate native-resolution crops from a reviewed mask. Connect a compatible 2x upscaler, then Multi-Region SR Merge with matching candidates and the plan. Review feathering, strength and max-delta. Empty or zero-strength plans can skip the lazy candidate branch. A region-area ratio is not a time or VRAM measurement.
+- **Super Resolution Tiles:** Drives a compatible loaded Kandinsky ImageSR handle with explicit tile size, overlap, tile batch, and creativity controls. Reports geometry and pipeline timing; memory estimates are advisory.
+- **Multi-Region SR Plan / Merge:** Splits a reviewed mask into bounded native-resolution crops for a connected 2× upscaler, then merges candidates with feathering, strength, and `max_delta` limits. Empty or zero-strength plans skip the lazy candidate branch.
 
-These routes have controlled tests but require real-backend and representative output qualification. Inspect seams, detail and identity before accepting.
+Inspect seams, detail, and identity before accepting results.

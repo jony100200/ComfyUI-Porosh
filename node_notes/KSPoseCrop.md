@@ -11,4 +11,4 @@ Inspect crop, then connect context to the stitch node if repairing.
 ## Requirements and limits
 Requires compatible MoveNet/OpenVINO assets; not pose correction.
 
-Node ID: `KSPoseCrop`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSPoseCrop`.

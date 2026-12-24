@@ -11,4 +11,4 @@ Use weighted_mask as the repair mask and inspect report.
 ## Requirements and limits
 Uses mask size as a heuristic, not actual distance or defect detection.
 
-Node ID: `KSAdaptiveRegion`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSAdaptiveRegion`.

@@ -11,4 +11,4 @@ Send crop to your existing image model and context to Selective Stitch.
 ## Requirements and limits
 Manual mode needs no model.
 
-Node ID: `KSRegionCrop`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSRegionCrop`.

@@ -9,6 +9,6 @@ Open `workflows/09_Track_Refine_and_Review_Video.json`. The workflow uses VideoH
 5. Approve only after visual review. The node checks all frames for changes outside the mask, unusually large changes and boundary changes. Enable Check temporal to screen repair-induced flicker along reliable motion in the source; inspect unverified pairs manually. See [Shared image and video finishing](SHARED_MEDIA_FINISH.md). A failing screen retains the original. Invalid tensor data raises an explicit error.
 6. Export with source audio, ensuring the output frame rate and duration match the loaded clip.
 
-This workflow defaults to holding the original. The integrity screen does not determine whether a face, body or hand is correct, and does not verify identity. Reference-guided model restoration remains a separately selected and qualified workflow.
+This workflow defaults to holding the original. The integrity screen does not determine whether a face, body or hand is correct, and does not verify identity. Reference-guided model restoration is a separately selected workflow.
 
 Regression tests use synthetic images. Run `python -B -m unittest discover -s tests -v`.

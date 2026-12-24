@@ -1,14 +1,16 @@
-# Shared image and video finishing
+# Shared Image and Video Finishing
 
-The same portrait and tone tools now accept one image or a bounded frame batch. Select a region manually or use a reliable tracked mask. Restore real detail from one matching aligned donor per frame, or use conservative tone correction and retouching. No donor repetition, auto-alignment or generated microtexture on clips. Lost/empty masks preserve the original frame. Output RGB, RGBA and opacity share a CPU float32 buffer; the frame count and geometry do not change. Use short segments within the 768 MiB output budget and review before export.
+The portrait detail and tone-matching nodes accept either a single image or a bounded frame batch. Select a region manually or supply an aligned tracked mask to restore real detail from a matching donor frame or apply conservative tone correction and retouching.
 
-## Recommended workflow
-1. Inspect the original clip; track/select the damaged area.
-2. Crop if an external repair model is needed. Use deterministic portrait finish or tone match first when the problem is lost detail or colour.
-3. For genuinely missing or distorted facial geometry, select an external reference-guided repair model, then stitch the matching frames back into the original. The CPU detail path cannot reconstruct geometry.
-4. Optionally enable temporal checking in Video Repair Review. It compares the current repair residual against the previous residual warped using motion in the original footage. A large change on reliable support rejects the candidate. Unreliable correspondence or edit start/stop is explicitly reported as unverified, not a proof of stability. Review all frames before approving; default retains the original.
-5. Export at source timing with source audio; verify delivery.
+- Empty or lost masks leave the original frame unchanged.
+- No donor repetition, auto-alignment, or generated microtexture on video clips.
+- Output RGB, RGBA, and opacity share a CPU `float32` buffer with unchanged geometry and frame count.
+- Keep video segments within the 768 MiB output budget.
 
-## Qualification (2026-12-02)
-85 regression tests passed. Existing SelfLift presenter clip, first 12 frames resized to 512x288; central test rectangle, not detected face. Synthetic blur within the selected region; aligned original as donor. CPU restoration 0.306 s for 12 frames on two threads; full-frame mean absolute error fell from 0.00475250 to 0.00175643, 63.0% lower. Outside-mask pixels exact. On the same source, stable injected residual passed and alternating residual failed; all 11 frame pairs had sufficient support. This is a controlled test of detail recovery and flicker detection, not a visual identity/anatomy benchmark or complete production shot qualification.
+## Recommended Workflow
 
+1. Inspect the source clip and select or track the target region.
+2. Apply CPU detail restoration or tone matching first when correcting lost texture or colour.
+3. For missing or distorted geometry, crop and repair with an external reference-guided model, then stitch back aligned frames.
+4. Optionally enable temporal checks in **Video Repair Review** to compare repair residuals against motion-compensated previous frames. Review all frames before approving.
+5. Export at source timing with source audio preserved.

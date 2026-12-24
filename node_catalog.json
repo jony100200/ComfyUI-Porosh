@@ -56,7 +56,7 @@
         "category": "Porosh/00 Prepare/Director",
         "title": "Director Shot",
         "source": "production_nodes.py",
-        "guide": "docs/PRODUCTION_P0.md"
+        "guide": "docs/USAGE.md"
       }
     ]
   },
@@ -338,7 +338,7 @@
         "category": "Porosh/06 Alpha and Matting",
         "title": "Video Matte (PRX)",
         "source": "production_nodes.py",
-        "guide": "docs/PRODUCTION_P0.md"
+        "guide": "docs/ALPHA_STUDIO.md"
       }
     ]
   },
@@ -557,7 +557,7 @@
         "category": "Porosh/12 Video Remix/Editor",
         "title": "Exact Planar Replacement",
         "source": "production_nodes.py",
-        "guide": "docs/PRODUCTION_P0.md"
+        "guide": "docs/VIDEO_REMIX.md"
       }
     ]
   },

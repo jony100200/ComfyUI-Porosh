@@ -11,4 +11,4 @@ Send MASK to Video Character Crop or another compatible mask consumer.
 ## Requirements and limits
 Fixed rectangle; no tracking or weights.
 
-Node ID: `KSVideoManualRegion`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSVideoManualRegion`.

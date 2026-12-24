@@ -49,7 +49,7 @@ def _validate_latent(z, pixels):
 
 
 class CachedH3StillVAE:
-    """Per-call proxy. Only CPU input/output caching is qualified in unit tests.
+    """Per-call proxy supporting CPU input/output caching.
 
     The identity must describe the bound native VAE, including execution
     precision, model/runtime revision and any tiled-encoding settings.

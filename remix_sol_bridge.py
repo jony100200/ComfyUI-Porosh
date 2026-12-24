@@ -1,6 +1,6 @@
 """Experimental composition of reference-row LoRA with existing Sol attention.
 No global monkey patches. Call the existing Sol forward using an attention proxy
-whose projections add only the upstream reference-row LoRA. Use the actual pruned
+whose projections add only the reference-row LoRA. Use the actual pruned
 layout for exact conditioning sinks, and retain dense protected blocks.
 """
 from types import SimpleNamespace

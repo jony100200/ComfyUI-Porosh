@@ -13,4 +13,4 @@ Preview IMAGE and save only if improvement is useful. The donor path uses a coar
 ## Requirements and limits
 CPU processing, no additional model weights. Donor mode is limited to 4 Mi-pixels per frame and the existing 768 MiB float32 output budget. These are allocation bounds, not total peak process memory. For long clips, process shorter intervals. Existing workflows without a donor retain conventional sharpening.
 
-Node ID: `KSDeterministicEnhance`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSDeterministicEnhance`.

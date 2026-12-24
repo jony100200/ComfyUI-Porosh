@@ -11,7 +11,7 @@ Read result, evidence_json and status using PreviewAny before using any proposed
 ## Requirements and limits
 AI modes require your own compatible endpoint. Samples are not continuous audio/video; deterministic mode does not recognize subjects.
 
-Node ID: `KSPromptUnderstanding`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSPromptUnderstanding`.
 
 ## Reference Package shortcut
 Connect Reference Package `package` to the optional `package` input, and Package Prompt `draft_prompt` and `reference_order` to `instruction` and `role_labels` respectively. Do not also connect an IMAGE batch. Package inputs select only the ordered still-image roles, preserve different aspect ratios and use the selected preview budget. The ordinary image/video batch route and manual newline-separated labels remain available. Hybrid and AI-only modes still require a compatible VLM endpoint for visual inputs; deterministic evidence does not establish identity or dialogue.

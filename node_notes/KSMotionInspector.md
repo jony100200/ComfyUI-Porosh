@@ -11,4 +11,4 @@ Inspect motion_report_json and flagged_frame_count. Use unchanged_video for the 
 ## Requirements and limits
 CPU analysis only; flags are not proof of bad anatomy.
 
-Node ID: `KSMotionInspector`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSMotionInspector`.

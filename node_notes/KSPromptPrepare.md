@@ -11,4 +11,4 @@ Connect the prompt output to your model's text encoder.
 ## Requirements and limits
 No AI required.
 
-Node ID: `KSPromptPrepare`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSPromptPrepare`.

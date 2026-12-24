@@ -11,4 +11,4 @@ Use image, report and accepted for downstream review.
 ## Requirements and limits
 The candidate has already been computed; heuristic screen is not semantic quality validation.
 
-Node ID: `KSCandidateGate`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSCandidateGate`.

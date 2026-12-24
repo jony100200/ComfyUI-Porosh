@@ -11,4 +11,4 @@ Use image and blend_mask outputs for review.
 ## Requirements and limits
 Compatibility node; use Selective Stitch in new workflows.
 
-Node ID: `KSRegionStitch`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSRegionStitch`.

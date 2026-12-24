@@ -6,8 +6,8 @@ Needs ComfyUI with ComfyUI-Porosh loaded (it serves /porosh/capture/*).
   # Submit an API-format workflow and record it (optionally screen-record with Cholpo)
   python porosh_capture.py run --workflow ours_api.json --label "KS Klein4B" --runs 3 --record 90
 
-  # Record runs you start yourself in the browser (works for any workflow, e.g. Pixaroma's)
-  python porosh_capture.py watch --label "Pixaroma Klein9B" --count 3 --record 120
+  # Record runs you start yourself in the browser (works for any workflow)
+  python porosh_capture.py watch --label "my-workflow" --count 3 --record 120
 
   # Side-by-side table from saved runs
   python porosh_capture.py compare --out-dir captures
@@ -278,7 +278,7 @@ def cmd_run(a) -> None:
                 for key in ("seed", "noise_seed"):
                     if isinstance(node.get("inputs", {}).get(key), int):
                         node["inputs"][key] += n - 1
-                state = node.get("inputs", {}).get("SeedState")  # Pixaroma Seed node keeps its seed in hidden state
+                state = node.get("inputs", {}).get("SeedState")  # hidden seed state used by some custom nodes
                 if isinstance(state, str) and '"seed"' in state:
                     s = json.loads(state)
                     s["seed"] = int(s.get("seed", 0)) + n - 1

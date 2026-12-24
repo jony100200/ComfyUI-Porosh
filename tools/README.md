@@ -57,6 +57,6 @@ python tools/porosh_capture.py --host http://127.0.0.1:8188 --out-dir captures r
 python tools/porosh_capture.py --out-dir captures compare
 ```
 
-`--free-first` unloads models so run 1 includes loading; `--vary-seed` changes the seed each run so later runs really generate. Each run writes a JSON record and a subtitle file of the phases; `compare` prints a table of all labels. `watch --label X --count N` records runs started from the browser instead. `--record SECONDS` also screen-records with an external recorder named by `--cholpo` or `CHOLPO_BIN`.
+`--free-first` unloads models so run 1 includes loading; `--vary-seed` changes the seed each run so later runs really generate. Each run writes a JSON record and a subtitle file of the phases; `compare` prints a table of all labels. `watch --label X --count N` records runs started from the browser instead. `--record SECONDS` optionally invokes an external screen recorder.
 
 The same timing is recorded inside ComfyUI for every run, including runs started from the browser: open `/porosh/capture/list` (recent runs) or `/porosh/capture/latest` (newest run, every node) on your ComfyUI address.

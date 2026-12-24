@@ -11,4 +11,4 @@ Connect reference to your image conditioning and prompt_sidecar to your text inp
 ## Requirements and limits
 Loads one image, not an entire folder batch. No AI required.
 
-Node ID: `KSReferenceFolder`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSReferenceFolder`.

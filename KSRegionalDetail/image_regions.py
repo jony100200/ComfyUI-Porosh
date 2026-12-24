@@ -143,7 +143,7 @@ NODE_DISPLAY_NAME_MAPPINGS={"KSRegionCrop":"KS Region Crop (OpenVINO / Manual)",
                            "KSRegionStitch":"KS Region Stitch (CPU)"}
 
 
-# Sprint 03: explicit-device single-person pose proposals and lazy refinement.
+# Single-person pose proposals and lazy refinement on an explicit device.
 @lru_cache(maxsize=1)
 def pose_detector(model_name, device):
     import openvino as ov
@@ -290,7 +290,7 @@ NODE_DISPLAY_NAME_MAPPINGS.update({"KSPoseCrop":"KS Pose Region Crop (OpenVINO M
     "KSSelectiveStitch":"KS Selective Stitch (Lazy Refinement)"})
 
 
-# Sprint 04: candidate acceptance and optional local reference/hand inspection.
+# Candidate acceptance and optional local reference/hand inspection.
 def compare_candidate(original,candidate,mask):
     base,edit=check_image(original),check_image(candidate)
     if base.shape!=edit.shape or tuple(mask.shape)!=tuple(base.shape[:3]):

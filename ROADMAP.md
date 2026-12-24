@@ -1,66 +1,22 @@
-# What's next for Porosh
+# Roadmap
 
-Porosh is a toolkit for making and refining images and videos in ComfyUI. Updates focus on helping you finish better work with less repeated processing.
+Porosh focuses on practical, model-free-first tools for refining images and videos inside ComfyUI without redundant computation.
 
-## Available now — preview
+## Available
 
-- Refine a face, hand or other detail without replacing the whole image.
-- Crop and refine a video region while keeping its background.
-- Inspect motion, review repairs and reduce repair flicker.
-- Sharpen or resize without loading another generation model.
-- Choose fast 2× image finishing, selective detail restoration or full-image restoration with a compatible upscaler. [See the guide](docs/IMAGE_SUPER_RESOLUTION.md).
-- Prepare prompts and reference images; use optional local AI to inspect media.
-- Choose from [eight example workflows](workflows/README.md), including reference-driven video with audio.
+- **Selective refinement:** Crop and refine faces, hands, or details in images and video while keeping unselected pixels intact.
+- **Motion & finishing:** Motion inspection, tracked regional masks, temporal repair blending, CPU shot grading with audio stream copy, and exact planar replacement.
+- **Photo Studio:** Interactive sidebar and CPU graph nodes for adjustments, masks, layers, curves, colour balance, clone/healing, LUTs, OpenRaster export, and batch recipes.
+- **Alpha Studio:** Edge inspection and contamination cleanup, temporal opacity stabilization, and optional AlphaAnything / PixelMatte wrappers.
+- **Super-resolution:** Fast (CPU), Balanced (regional 2×), and Quality (full 2×) composition with compatible upscalers.
+- **Prompts & references:** Prompt preparation, reference folders, storyboard helpers, local OpenAI-compatible script writing, and shot selection.
+- **Rupokar bridge:** Optional loopback client nodes for running image and video jobs through a local Rupokar server.
 
-## Latest main-branch improvements
+## Planned
 
-- Prepare multiple prompts or reference-image jobs from one existing workflow. [See how](tools/README.md#prepare-a-folder-of-reference-jobs).
-- Less temporary memory for selected video-region operations.
-- Clearer prompt preparation and a documented reference-to-video example.
+- Simpler unified Photo Studio document and layer controls with faster previews.
+- Expanded multi-shot continuity and reference reuse across scenes.
+- Broader encoder-alignment and hardware tuning guides across CPU, Intel Arc, and NVIDIA setups.
+- Additional example workflows and documentation.
 
-## Coming next
-
-- **Reusable references:** Keep character, clothing and location references together and reuse them across scenes without unnecessary re-encoding.
-- **Storyboard production:** Plan a sequence from one multi-panel image and guide individual shots with reusable references.
-- **Better video repairs:** Track a moving subject, refine selected details and preserve accepted parts of the footage.
-- **Easier controls:** A clearer library and sidebar, practical workflows and more before/after examples.
-- **Lighter local generation:** Test compatible shared encoders and reference caching to reduce repeated work while protecting output quality.
-  - The projection foundation reads pinned H3 and stacked Plato keys and separates projected conditioning from the native cache. The Krea 2 and H3 32B text routes are in qualification. Rendered quality, NVIDIA, and quantized encoder comparisons are open. [See the encoder qualification scope](docs/ENCODER_ALIGNMENT.md).
-- **Presenter production:** Qualify model-independent face repair, identity preservation, temporal review and reusable speech-driven shots on existing video models. Measure duration-aware generation, conditioning reuse and native acceleration before claiming production speedups. The independent H3 Gemma text route has completed a video test; exact speech and reference-media support remain experimental.
-- **Hardware guidance:** Practical settings for Intel Arc and NVIDIA, plus easier installation.
-
-## Next — shared still and video finishing
-
-- Apply portrait detail recovery and tone correction to stills or aligned video frames, preserving unselected areas and opacity.
-- Review motion-compensated repair changes to catch flicker before accepting a candidate.
-- Qualify actual reference-guided face and hand repairs and complete production exports with source audio. CPU detail recovery does not reconstruct missing geometry.
-
-See [shared media finishing](docs/SHARED_MEDIA_FINISH.md) for controlled clip results and remaining checks.
-
-## Next — Photo Studio: a mini photo editor inside ComfyUI
-
-- **Editing workspace:** open, paste or drop a photo; select and paint, use layers and masks, adjust, compare, undo and export. Build on native ComfyUI layer composition; keep graph operations usable independently.
-- **Cut out:** remove backgrounds from single photos or folders with lightweight local segmentation; choose a subject manually when necessary.
-- **Clean edges:** inspect alpha, fix white/black fringes and spill, preserve fine strands and soft transparency; optional deliberate feather/choke and sprite RGB padding.
-- **Adjust & filter:** fast CPU colour, exposure, contrast, saturation, gamma and reusable masked filter presets; resize, sharpen and crop using existing tools.
-- **Repair & paint:** mask painting, region fill and selective inpainting with original pixels protected outside the selected region.
-- **Compose & deliver:** compare on contrasting backgrounds, export transparent PNGs, apply repeatable edits in bounded batches without overwriting originals.
-- **Optional premium extraction:** qualify AlphaAnything and PixelMatte against lightweight baselines before recommending an upgrade. Publish actual hardware, quality and time results, including CPU-only workflows.
-- **One coherent toolkit:** consolidate useful general editing functionality from the retiring legacy suite; preserve saved graphs until migration is verified. No dependency on the new 3D application.
-
-- **Portrait & character finishing:** restore original fine texture, match repaired region tones, use controlled skin retouching and region-specific detail without unnecessary rerendering.
-- **Reusable editing recipes:** one set of operations for interactive editing and bounded folder batches; model-free first, optional AI on demand.
-
-A first CPU editing workspace and graph recipe are implemented, with a live browser round-trip test. Native layer integration is qualified in graph mode; the full layer workspace and automatic removal are not yet production-qualified. Portrait texture restoration, tone matching, retouch, editable raster-layer projects and sequential photo batches now pass isolated CPU integration tests. Production-model and representative-photo qualification remains open. Direct graph/editor handoff, full workspace, lossless 16-bit PNG transport and lightweight CPU cutout now pass isolated tests. See [Photo Studio](docs/PHOTO_STUDIO.md) for how to use it and current limits.
-
-The editable raster-layer preview now supports separate opacity/adjustment masks, ordered colour corrections and version-2 layer projects. Curves, colour balance, fill and clone controls are implemented. Next: simpler unified document UX, faster previews, practical composition and visual asset qualification.
-
-The six P1 editor interaction features are implemented and isolated browser-tested: unified document history, thumbnails, preview-canvas transforms, draggable curves/histogram, draft previews and clone/healing brushes. P2 text, gradient, shadow, outline, LUT, colour preset and flat OpenRaster exchange passed isolated browser acceptance. Real-world release qualification remains open.
-
-## Current development — consolidate and optimize
-
-- One shared filter engine now covers eighteen effects and eighteen adapted finishing presets across photo editing, layer adjustment recipes, graph colour batches and folder processing.
-- Reduced masked-blend allocations and eliminated wasted zero-strength donor restoration.
-- Compared legacy and bounded RGB restoration on three generated assets, migrated a copy of a two-node colour/filter chain and tested it in isolated ComfyUI. Source-resolution presenter clip export with copied AAC audio passed a short controlled test. Full legacy migration and production acceptance remain open; no packages retired.
-
-Upcoming features are not yet available as finished workflows. No promised release dates. Tell us which workflow would save you the most time in [GitHub Issues](https://github.com/jony100200/ComfyUI-Porosh/issues).
+Feature requests and reproducible issues are welcome in [GitHub Issues](https://github.com/jony100200/ComfyUI-Porosh/issues).

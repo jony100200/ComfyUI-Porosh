@@ -1,8 +1,7 @@
 """Opt-in Video Remix acceleration adapters.
 
 No optional backend import, network access, model scan or allocation at registration.
-A developer configures POROSH_REMIX_BACKEND_ROOT to the pinned, reviewed source tree.
-The public production registry should enable these only after full-render qualification.
+A developer configures POROSH_REMIX_BACKEND_ROOT to the local source tree.
 """
 from pathlib import Path
 import importlib
@@ -42,7 +41,7 @@ def _package(name,path):
     key=(name,str(path))
     with _LOCK:
         if key in _CACHE:return _CACHE[key]
-        if name in sys.modules:raise RuntimeError("Backend name already occupied; restart isolated qualification process")
+        if name in sys.modules:raise RuntimeError("Backend name already occupied; restart process")
         spec=importlib.util.spec_from_file_location(name,path/"__init__.py",submodule_search_locations=[str(path)])
         if spec is None or spec.loader is None:raise ImportError(path)
         module=importlib.util.module_from_spec(spec);sys.modules[name]=module
@@ -124,8 +123,8 @@ class PoroshReferenceOptimizer:
         to=model.model_options.get("transformer_options",{})
         if to.get("patches_replace",{}).get("dit"):
             raise ValueError("Existing DiT block replacements conflict with CodecOPSD; do not silently overwrite")
-        # Upstream BlockPatch implements attention itself and bypasses patched attn.forward.
-        # Until a composed implementation is qualified, prohibit combining these patches.
+        # BlockPatch implements attention directly and bypasses patched attn.forward.
+        # Keep these patches mutually exclusive until a composed implementation exists.
         object_keys=tuple(getattr(model,"object_patches",{}))
         if any(k.startswith("diffusion_model.") and (k.endswith(".forward") or k.endswith("._forward")) for k in object_keys):
             raise ValueError("Existing H3 forward/Sol patches would be bypassed by CodecOPSD; test a separate dense control")
@@ -164,7 +163,7 @@ class PoroshLatentEnhance:
             raise ValueError("Separate the H3 AV latent and connect only its video latent")
         pkg=steppe_backend();nodes=importlib.import_module(pkg.__name__+".nodes")
         path=weight("steppe_h3_video_259M_4step.safetensors")
-        # Use upstream Comfy memory-managed implementation, without auto-downloads.
+        # Use ComfyUI memory-managed loader without auto-downloads.
         up=nodes.load_upscaler_file(str(path),nodes.resolve_dtype("auto"))
         up.model.tiling="auto";up.model.free_memory=mm.get_free_memory
         return nodes.run_upscale(nodes.SteppeModel(up),video_latent,nodes.UpscaleSettings(spatial=True,temporal=False,hff=-1,guidance=1,steps=int(steps),seed=int(seed)))

@@ -2,12 +2,12 @@
 """Convert a ComfyUI UI workflow (.json with "nodes"/"links") to API format using the live server's /object_info,
 so a community workflow runs unchanged (its own custom nodes, its own settings) from a script.
 
-Hidden per-node state that front-end extensions keep in node.properties (e.g. Pixaroma's PromptEachState,
+Hidden per-node state that front-end extensions keep in node.properties (e.g. PromptEachState,
 LongestSideState, SeedState, JoinState, SaveImageState) is passed as the matching hidden input.
 UI-only nodes (notes, labels, timers: no outputs and not output nodes) are dropped.
 
   python ui_to_api.py workflow.json out.api.json --host http://127.0.0.1:8188 \
-      --set "UNETLoader.unet_name=Flux/x.safetensors" --set "PixaromaLoadImageMini.image=BallerinaBunny.png"
+      --set "UNETLoader.unet_name=model.safetensors" --set "LoadImage.image=example.png"
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def convert(ui: dict, info: dict) -> dict:
             if v is None and isinstance(values, list):  # some nodes keep state in their widget value
                 v = next((x for x in values if isinstance(x, dict)), None)
             if isinstance(v, dict) and "rows" in v and "prompts" not in v:
-                # Pixaroma Prompt Each: the front end sends enabled rows as "prompts" at queue time.
+                # Front-end prompt-list extensions send enabled rows as "prompts" at queue time.
                 v = dict(v, prompts=[r.get("text", "") for r in v["rows"] if r.get("enabled", True)])
             if v is not None:
                 inputs[h] = v if isinstance(v, str) else json.dumps(v)

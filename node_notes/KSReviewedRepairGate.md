@@ -11,4 +11,4 @@ Use returned IMAGE for final delivery.
 ## Requirements and limits
 Lazy execution can avoid work only when no other output requires the candidate.
 
-Node ID: `KSReviewedRepairGate`. [Algorithm references](../NODE_ACKNOWLEDGMENTS.md).
+Node ID: `KSReviewedRepairGate`.
