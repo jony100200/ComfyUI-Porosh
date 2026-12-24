@@ -6,9 +6,13 @@ import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from reference_manifest import (EncoderIdentity, Reference, ReferenceSet, digest,
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.ReferenceLibrary.reference_manifest import (EncoderIdentity, Reference, ReferenceSet, digest,
                                 vae_key, conditioning_key)
-from reference_tensor_cache import TensorCache, CacheUnavailable, _writer_lock
+from porosh_test_root.ReferenceLibrary.reference_tensor_cache import TensorCache, CacheUnavailable, _writer_lock
 
 A = "a" * 64
 B = "b" * 64

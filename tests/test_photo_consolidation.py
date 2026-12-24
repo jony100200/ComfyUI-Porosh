@@ -4,9 +4,9 @@ from pathlib import Path
 import numpy as np
 import cv2
 p=types.ModuleType("photo_consolidation_test");p.__path__=[str(Path(__file__).resolve().parents[1])];sys.modules[p.__name__]=p
-edit=importlib.import_module(p.__name__+".photo_edit")
-filters=importlib.import_module(p.__name__+".photo_filters")
-layers=importlib.import_module(p.__name__+".photo_layers")
+edit=importlib.import_module(p.__name__+".PhotoStudio.photo_edit")
+filters=importlib.import_module(p.__name__+".PhotoStudio.photo_filters")
+layers=importlib.import_module(p.__name__+".PhotoStudio.photo_layers")
 class Consolidation(unittest.TestCase):
     def setUp(self):
         r=np.random.default_rng(51)

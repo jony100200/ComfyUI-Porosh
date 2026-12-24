@@ -6,7 +6,7 @@ import sys
 import threading
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from rupokar_client import RupokarClient, RupokarError, job, JOBS
+from core.rupokar_client import RupokarClient, RupokarError, job, JOBS
 
 
 class Handler(BaseHTTPRequestHandler):

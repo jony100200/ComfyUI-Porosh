@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 import torch
 p=types.ModuleType("porosh_final_filters_test");p.__path__=[str(Path(__file__).resolve().parents[1])];sys.modules[p.__name__]=p
-e=importlib.import_module(p.__name__+".photo_edit")
-f=importlib.import_module(p.__name__+".photo_filters")
-presets=importlib.import_module(p.__name__+".photo_presets")
-node=importlib.import_module(p.__name__+".photo_recipe_node")
-portrait=importlib.import_module(p.__name__+".portrait_nodes")
+e=importlib.import_module(p.__name__+".PhotoStudio.photo_edit")
+f=importlib.import_module(p.__name__+".PhotoStudio.photo_filters")
+presets=importlib.import_module(p.__name__+".PhotoStudio.photo_presets")
+node=importlib.import_module(p.__name__+".PhotoStudio.photo_recipe_node")
+portrait=importlib.import_module(p.__name__+".PortraitFinish.portrait_nodes")
 class FinalFilters(unittest.TestCase):
     def setUp(self):
         self.rgb=np.random.default_rng(13).random((32,48,3),dtype=np.float32)

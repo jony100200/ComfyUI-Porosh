@@ -6,8 +6,8 @@ import numpy as np
 p=types.ModuleType("porosh_shared_finish_test")
 p.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[p.__name__]=p
-nodes=importlib.import_module(p.__name__+".portrait_nodes")
-review=importlib.import_module(p.__name__+".video_repair_review")
+nodes=importlib.import_module(p.__name__+".PortraitFinish.portrait_nodes")
+review=importlib.import_module(p.__name__+".VideoFinish.video_repair_review")
 
 class FinishTests(unittest.TestCase):
     def setUp(self):

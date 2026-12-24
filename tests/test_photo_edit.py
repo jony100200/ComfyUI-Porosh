@@ -6,7 +6,7 @@ import numpy as np
 package = types.ModuleType("photo_studio_test")
 package.__path__ = [str(Path(__file__).resolve().parents[1])]
 sys.modules[package.__name__] = package
-apply = importlib.import_module(package.__name__+".photo_edit").apply_recipe
+apply = importlib.import_module(package.__name__+".PhotoStudio.photo_edit").apply_recipe
 
 def recipe(*ops):return json.dumps({"version":1,"ops":list(ops)})
 class PhotoEditTests(unittest.TestCase):

@@ -2,7 +2,7 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import torch
-import native_sheet as ns
+import PortraitFinish.native_sheet as ns
 @unittest.skipIf(ns.porosh_native is None,"porosh_native wheel not installed")
 class CharacterSheetTests(unittest.TestCase):
  def build(self,images,names="A\nB\nC"):

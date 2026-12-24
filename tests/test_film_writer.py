@@ -3,7 +3,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT=Path(__file__).resolve().parents[1]
 pkg=types.ModuleType("porosh_writer_test");pkg.__path__=[str(ROOT)];sys.modules[pkg.__name__]=pkg
-fw=importlib.import_module(pkg.__name__+".film_writer")
+fw=importlib.import_module(pkg.__name__+".PromptAndDirector.film_writer")
 PLAN={"title":"The Replacement","logline":"A director meets his efficient replacement.","characters":["Alex","Maya"],"scenes":[
  {"id":1,"seconds":5,"location":"Office","action":"Alex arrives.","camera":"Medium shot","dialogue":[{"speaker":"Alex","line":"Am I late?"}],"sound":"Door","music":"Light piano","video_prompt":"A director enters a modern office."},
  {"id":2,"seconds":5,"location":"Office","action":"Maya shows a finished chart.","camera":"Close-up","dialogue":[{"speaker":"Maya","line":"Already done."}],"sound":"Paper","music":"Light piano","video_prompt":"A woman shows a finished chart."}]}

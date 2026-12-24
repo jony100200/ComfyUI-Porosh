@@ -13,8 +13,8 @@ import torch
 pkg = types.ModuleType("porosh_alpha_test")
 pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
 sys.modules[pkg.__name__] = pkg
-core = importlib.import_module(pkg.__name__ + ".alpha_core")
-nodes = importlib.import_module(pkg.__name__ + ".alpha_nodes")
+core = importlib.import_module(pkg.__name__ + ".AlphaStudio.alpha_core")
+nodes = importlib.import_module(pkg.__name__ + ".AlphaStudio.alpha_nodes")
 
 
 class AlphaCoreTests(unittest.TestCase):

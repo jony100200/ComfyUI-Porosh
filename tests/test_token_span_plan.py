@@ -2,8 +2,12 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import torch
-from token_span_plan import compile_span_plan,apply_span_plan
-from encoder_alignment import align_token_states
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.Encoders.token_span_plan import compile_span_plan,apply_span_plan
+from porosh_test_root.Encoders.encoder_alignment import align_token_states
 class SpanTests(unittest.TestCase):
  def test_identity_owns_output(self):
   x=torch.randn(2,5,7)

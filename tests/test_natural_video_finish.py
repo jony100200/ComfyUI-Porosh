@@ -2,7 +2,7 @@ import importlib.util,json,sys,types,tempfile,pathlib,subprocess,unittest
 import cv2,torch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 pkg=types.ModuleType("porosh_finish_test");pkg.__path__=[str(ROOT)];sys.modules[pkg.__name__]=pkg
-from porosh_finish_test.natural_video_finish import finish,digest,audio_hash,probe,PoroshNaturalVideoFinish
+from porosh_finish_test.VideoFinish.natural_video_finish import finish,digest,audio_hash,probe,PoroshNaturalVideoFinish
 class FinishTests(unittest.TestCase):
     def test_schema(self):
         x=PoroshNaturalVideoFinish.INPUT_TYPES()["required"]

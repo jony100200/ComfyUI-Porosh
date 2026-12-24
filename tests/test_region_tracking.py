@@ -13,8 +13,8 @@ import torch
 pkg=types.ModuleType("porosh_tracking_test")
 pkg.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[pkg.__name__]=pkg
-tracking=importlib.import_module(pkg.__name__+".region_tracking")
-quality=importlib.import_module(pkg.__name__+".region_quality")
+tracking=importlib.import_module(pkg.__name__+".VideoFinish.region_tracking")
+quality=importlib.import_module(pkg.__name__+".VideoFinish.region_quality")
 video=importlib.import_module(pkg.__name__+".KSVideoDetail.video_regions")
 
 

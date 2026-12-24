@@ -8,7 +8,7 @@ import tempfile
 import os
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from preparation import folder_files, MAX_TEXT
+from PromptAndDirector.preparation import folder_files, MAX_TEXT
 
 def literal_slot(graph,node,field):
     if not isinstance(graph.get(node),dict):

@@ -3,8 +3,8 @@ import importlib,json,sys,types,unittest
 from pathlib import Path
 import numpy as np
 p=types.ModuleType("photo_editable_layers_test");p.__path__=[str(Path(__file__).resolve().parents[1])];sys.modules[p.__name__]=p
-edit=importlib.import_module(p.__name__+".photo_edit")
-layer=importlib.import_module(p.__name__+".photo_layers")
+edit=importlib.import_module(p.__name__+".PhotoStudio.photo_edit")
+layer=importlib.import_module(p.__name__+".PhotoStudio.photo_layers")
 
 def recipe(*ops):return json.dumps({"version":1,"ops":list(ops)})
 class ColourTests(unittest.TestCase):

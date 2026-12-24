@@ -8,9 +8,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 import torch
 from safetensors.torch import save_file
-from reference_import import ReferenceContainer
-from reference_manifest import Reference, ReferenceSet, file_digest
-from storyboard_plan import Panel, Storyboard
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.ReferenceLibrary.reference_import import ReferenceContainer
+from porosh_test_root.ReferenceLibrary.reference_manifest import Reference, ReferenceSet, file_digest
+from porosh_test_root.PromptAndDirector.storyboard_plan import Panel, Storyboard
 
 A,B,C,D,E = (s*64 for s in "abcde")
 
@@ -146,14 +150,14 @@ class StoryboardTests(unittest.TestCase):
 
 class PromptPreparationTests(unittest.TestCase):
     def test_literal_image_and_video(self):
-        from preparation import prompt_text
+        from porosh_test_root.PromptAndDirector.preparation import prompt_text
         self.assertEqual(prompt_text("literal","  café  ","style","","",""),"  café  ")
         self.assertEqual(prompt_text("image","  বাংলা  "," style "," camera ","",""),"style\ncamera\nবাংলা")
         self.assertEqual(prompt_text("H3 base video","[Shot ١] café","",""," wind ",""),
             "integrated_multimodal_description: [Shot ١] café\n\noverall_soundscape: wind\n\nnon_diegetic_music: N/A")
 
     def test_structured_header_boundaries(self):
-        from preparation import prompt_text
+        from porosh_test_root.PromptAndDirector.preparation import prompt_text
         for whitespace in ("\n","\n\t","\n\u2003","\n\x1c","\n\r\n"):
             with self.subTest(whitespace=whitespace), self.assertRaisesRegex(ValueError,"Already structured"):
                 prompt_text("H3 base video","lead"+whitespace+"overall_soundscape: wind","","","","")

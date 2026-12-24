@@ -13,49 +13,49 @@
         "id": "KSPromptPrepare",
         "category": "Porosh/00 Prepare/Prompts",
         "title": "Prompt Prepare",
-        "source": "preparation.py",
+        "source": "PromptAndDirector/preparation.py",
         "guide": "node_notes/KSPromptPrepare.md"
       },
       {
         "id": "KSPromptUnderstanding",
         "category": "Porosh/00 Prepare/Understanding",
         "title": "Prompt & Understanding",
-        "source": "understanding.py",
+        "source": "PromptAndDirector/understanding.py",
         "guide": "node_notes/KSPromptUnderstanding.md"
       },
       {
         "id": "PoroshLocalLLM",
         "category": "Porosh/00 Prepare/Writing",
         "title": "Local LLM Connection",
-        "source": "film_writer.py",
+        "source": "PromptAndDirector/film_writer.py",
         "guide": "docs/LOCAL_FILM_WRITER.md"
       },
       {
         "id": "PoroshWriteText",
         "category": "Porosh/00 Prepare/Writing",
         "title": "Write Text / Short Film",
-        "source": "film_writer.py",
+        "source": "PromptAndDirector/film_writer.py",
         "guide": "docs/LOCAL_FILM_WRITER.md"
       },
       {
         "id": "PoroshScenePrompt",
         "category": "Porosh/00 Prepare/Writing",
         "title": "Scene Prompt",
-        "source": "film_writer.py",
+        "source": "PromptAndDirector/film_writer.py",
         "guide": "docs/LOCAL_FILM_WRITER.md"
       },
       {
         "id": "PoroshSaveText",
         "category": "Porosh/00 Prepare/Writing",
         "title": "Save Text",
-        "source": "film_writer.py",
+        "source": "PromptAndDirector/film_writer.py",
         "guide": "docs/LOCAL_FILM_WRITER.md"
       },
       {
         "id": "PoroshDirectorShot",
         "category": "Porosh/00 Prepare/Director",
         "title": "Director Shot",
-        "source": "production_nodes.py",
+        "source": "PromptAndDirector/production_nodes.py",
         "guide": "docs/USAGE.md"
       }
     ]
@@ -74,42 +74,42 @@
         "id": "KSReferenceFolder",
         "category": "Porosh/01 Reference Library/Folders",
         "title": "Reference Folder",
-        "source": "preparation.py",
+        "source": "PromptAndDirector/preparation.py",
         "guide": "node_notes/KSReferenceFolder.md"
       },
       {
         "id": "PoroshReferencePackage",
         "category": "Porosh/01 Reference Library/Packages",
         "title": "Reference Package",
-        "source": "reference_package.py",
+        "source": "ReferenceLibrary/reference_package.py",
         "guide": "docs/REFERENCE_LIBRARY.md"
       },
       {
         "id": "PoroshReferenceImage",
         "category": "Porosh/01 Reference Library/Images",
         "title": "Package Image",
-        "source": "reference_package.py",
+        "source": "ReferenceLibrary/reference_package.py",
         "guide": "docs/REFERENCE_LIBRARY.md"
       },
       {
         "id": "PoroshReferenceVoice",
         "category": "Porosh/01 Reference Library/Voice",
         "title": "Package Voice",
-        "source": "reference_package.py",
+        "source": "ReferenceLibrary/reference_package.py",
         "guide": "docs/REFERENCE_LIBRARY.md"
       },
       {
         "id": "PoroshReferenceMotion",
         "category": "Porosh/01 Reference Library/Motion",
         "title": "Package Motion",
-        "source": "reference_package.py",
+        "source": "ReferenceLibrary/reference_package.py",
         "guide": "docs/REFERENCE_LIBRARY.md"
       },
       {
         "id": "PoroshReferencePrompt",
         "category": "Porosh/01 Reference Library/Prompts",
         "title": "Package Prompt",
-        "source": "reference_package.py",
+        "source": "ReferenceLibrary/reference_package.py",
         "guide": "docs/REFERENCE_LIBRARY.md"
       }
     ]
@@ -149,14 +149,14 @@
         "id": "PoroshPortraitFinish",
         "category": "Porosh/02 Character/Portrait",
         "title": "Portrait Finish (CPU)",
-        "source": "portrait_nodes.py",
+        "source": "PortraitFinish/portrait_nodes.py",
         "guide": "docs/SHARED_MEDIA_FINISH.md"
       },
       {
         "id": "PoroshCharacterSheet",
         "category": "Porosh/02 Character/Sheets",
         "title": "Character Sheet (Rust)",
-        "source": "native_sheet.py",
+        "source": "PortraitFinish/native_sheet.py",
         "guide": "node_notes/PoroshCharacterSheet.md"
       }
     ]
@@ -196,7 +196,7 @@
         "id": "PoroshRegionQuality",
         "category": "Porosh/03 Selective Repair/Mask",
         "title": "Region Quality Plan",
-        "source": "region_quality.py",
+        "source": "VideoFinish/region_quality.py",
         "guide": "docs/VIDEO_REGION_TRACKING.md"
       }
     ]
@@ -222,7 +222,7 @@
         "id": "PoroshTrackRegion",
         "category": "Porosh/04 Video and Motion/Tracking",
         "title": "Track Region (CPU)",
-        "source": "region_tracking.py",
+        "source": "VideoFinish/region_tracking.py",
         "guide": "docs/VIDEO_REGION_TRACKING.md"
       },
       {
@@ -269,35 +269,35 @@
         "id": "PoroshPhotoAdjust",
         "category": "Porosh/05 Colour and Finishing/Colour",
         "title": "Photo Adjust (CPU)",
-        "source": "photo_nodes.py",
+        "source": "PhotoStudio/photo_nodes.py",
         "guide": "docs/PHOTO_STUDIO.md"
       },
       {
         "id": "PoroshToneMatch",
         "category": "Porosh/05 Colour and Finishing/Colour",
         "title": "Tone Match (CPU)",
-        "source": "portrait_nodes.py",
+        "source": "PortraitFinish/portrait_nodes.py",
         "guide": "docs/SHARED_MEDIA_FINISH.md"
       },
       {
         "id": "PoroshPhotoRecipe",
         "category": "Porosh/05 Colour and Finishing/Recipes",
         "title": "Photo Recipe (CPU)",
-        "source": "photo_recipe_node.py",
+        "source": "PhotoStudio/photo_recipe_node.py",
         "guide": "docs/PHOTO_STUDIO.md"
       },
       {
         "id": "PoroshAutoPhotoPlan",
         "category": "Porosh/05 Colour and Finishing/Planning",
         "title": "Adaptive Photo Plan (CPU)",
-        "source": "adaptive_photo.py",
+        "source": "PhotoStudio/adaptive_photo.py",
         "guide": "docs/PHOTO_STUDIO.md"
       },
       {
         "id": "PoroshNaturalVideoFinish",
         "category": "Porosh/05 Colour and Finishing/Video",
         "title": "Natural Video Finish (CPU)",
-        "source": "natural_video_finish.py",
+        "source": "VideoFinish/natural_video_finish.py",
         "guide": "docs/NATURAL_VIDEO_FINISH.md"
       }
     ]
@@ -316,28 +316,28 @@
         "id": "PoroshPhotoCutout",
         "category": "Porosh/06 Alpha and Matting/Cutout",
         "title": "Photo Cutout (CPU)",
-        "source": "photo_cutout.py",
+        "source": "PhotoStudio/photo_cutout.py",
         "guide": "docs/PHOTO_STUDIO.md"
       },
       {
         "id": "PoroshAlphaRefine",
         "category": "Porosh/06 Alpha and Matting/Edges",
         "title": "Alpha Refine & Inspect",
-        "source": "alpha_nodes.py",
+        "source": "AlphaStudio/alpha_nodes.py",
         "guide": "docs/ALPHA_STUDIO.md"
       },
       {
         "id": "PoroshAlphaExtract",
         "category": "Porosh/06 Alpha and Matting/Experimental",
         "title": "Alpha Extract (experimental)",
-        "source": "alpha_nodes.py",
+        "source": "AlphaStudio/alpha_nodes.py",
         "guide": "docs/ALPHA_STUDIO.md"
       },
       {
         "id": "PoroshVideoMatte",
         "category": "Porosh/06 Alpha and Matting",
         "title": "Video Matte (PRX)",
-        "source": "production_nodes.py",
+        "source": "PromptAndDirector/production_nodes.py",
         "guide": "docs/ALPHA_STUDIO.md"
       }
     ]
@@ -356,35 +356,35 @@
         "id": "KSSuperResolutionPlan",
         "category": "Porosh/07 Super Resolution/Planning",
         "title": "Super Resolution Plan",
-        "source": "super_resolution.py",
+        "source": "SuperResolution/super_resolution.py",
         "guide": "docs/IMAGE_SUPER_RESOLUTION.md"
       },
       {
         "id": "KSImageSuperResolution",
         "category": "Porosh/07 Super Resolution/Image",
         "title": "Image Super Resolution",
-        "source": "super_resolution.py",
+        "source": "SuperResolution/super_resolution.py",
         "guide": "docs/IMAGE_SUPER_RESOLUTION.md"
       },
       {
         "id": "KSSuperResolutionTiles",
         "category": "Porosh/07 Super Resolution/Experimental",
         "title": "Super Resolution Tiles (Experimental)",
-        "source": "super_resolution_tiles.py",
+        "source": "SuperResolution/super_resolution_tiles.py",
         "guide": "docs/SR_ADVANCED.md"
       },
       {
         "id": "KSMultiRegionSRPlan",
         "category": "Porosh/07 Super Resolution/Experimental",
         "title": "Multi-Region SR Plan",
-        "source": "super_resolution_regions.py",
+        "source": "SuperResolution/super_resolution_regions.py",
         "guide": "docs/SR_ADVANCED.md"
       },
       {
         "id": "KSMultiRegionSRMerge",
         "category": "Porosh/07 Super Resolution/Experimental",
         "title": "Multi-Region SR Merge",
-        "source": "super_resolution_regions.py",
+        "source": "SuperResolution/super_resolution_regions.py",
         "guide": "docs/SR_ADVANCED.md"
       }
     ]
@@ -403,14 +403,14 @@
         "id": "PoroshPhotoSend",
         "category": "Porosh/08 Photo Workspace/Graph transfer",
         "title": "Send to Photo Studio",
-        "source": "photo_transfer.py",
+        "source": "PhotoStudio/photo_transfer.py",
         "guide": "docs/PHOTO_STUDIO.md"
       },
       {
         "id": "PoroshPhotoReceive",
         "category": "Porosh/08 Photo Workspace/Graph transfer",
         "title": "Receive from Photo Studio",
-        "source": "photo_transfer.py",
+        "source": "PhotoStudio/photo_transfer.py",
         "guide": "docs/PHOTO_STUDIO.md"
       }
     ]
@@ -450,7 +450,7 @@
         "id": "PoroshVideoRepairReview",
         "category": "Porosh/09 Review/Video",
         "title": "Video Repair Review",
-        "source": "video_repair_review.py",
+        "source": "VideoFinish/video_repair_review.py",
         "guide": "docs/VIDEO_REPAIR_REVIEW.md"
       }
     ]
@@ -469,14 +469,14 @@
         "id": "KSResolutionPlan",
         "category": "Porosh/10 Resources and Batch/Planning",
         "title": "Resolution & Duration",
-        "source": "preparation.py",
+        "source": "PromptAndDirector/preparation.py",
         "guide": "node_notes/KSResolutionPlan.md"
       },
       {
         "id": "PoroshPhotoBatch",
         "category": "Porosh/10 Resources and Batch/Batch",
         "title": "Photo Batch (CPU)",
-        "source": "photo_batch.py",
+        "source": "PhotoStudio/photo_batch.py",
         "guide": "docs/PHOTO_STUDIO.md"
       }
     ]
@@ -495,7 +495,7 @@
         "id": "PoroshLoadAlignedEncoder",
         "category": "Porosh/11 Encoders/Experimental",
         "title": "Load Aligned Encoder",
-        "source": "encoder_nodes.py",
+        "source": "Encoders/encoder_nodes.py",
         "guide": "docs/ENCODER_ALIGNMENT.md"
       }
     ]
@@ -514,49 +514,49 @@
         "id": "PoroshSceneSplitter",
         "category": "Porosh/12 Video Remix/Inspector",
         "title": "Scene Splitter",
-        "source": "ks_scene_splitter_node.py",
+        "source": "VideoRemix/ks_scene_splitter_node.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshClipSelect",
         "category": "Porosh/12 Video Remix/Inspector",
         "title": "Select Clip",
-        "source": "ks_scene_splitter_node.py",
+        "source": "VideoRemix/ks_scene_splitter_node.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshLoadSelectedClip",
         "category": "Porosh/12 Video Remix/Inspector",
         "title": "Load Selected Clip",
-        "source": "ks_scene_splitter_node.py",
+        "source": "VideoRemix/ks_scene_splitter_node.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshReferenceOptimizer",
         "category": "Porosh/12 Video Remix/Enhancer",
         "title": "Reference Optimizer (Experimental)",
-        "source": "video_remix_acceleration.py",
+        "source": "VideoRemix/video_remix_acceleration.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshLatentEnhance",
         "category": "Porosh/12 Video Remix/Enhancer",
         "title": "Latent Enhance (Experimental)",
-        "source": "video_remix_acceleration.py",
+        "source": "VideoRemix/video_remix_acceleration.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshH3EditMask",
         "category": "Porosh/12 Video Remix/Editor",
         "title": "H3 Edit Mask",
-        "source": "remix_editing.py",
+        "source": "VideoRemix/remix_editing.py",
         "guide": "docs/VIDEO_REMIX.md"
       },
       {
         "id": "PoroshPlanarReplace",
         "category": "Porosh/12 Video Remix/Editor",
         "title": "Exact Planar Replacement",
-        "source": "production_nodes.py",
+        "source": "PromptAndDirector/production_nodes.py",
         "guide": "docs/VIDEO_REMIX.md"
       }
     ]

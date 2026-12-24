@@ -3,7 +3,11 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import torch
-from encoder_identity import _runtime_state
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.Encoders.encoder_identity import _runtime_state
 class StockAdmissionTests(unittest.TestCase):
     def test_stock_cast_patch(self):
         model=SimpleNamespace(patcher=SimpleNamespace(object_patches={"manual_cast_dtype":torch.float32}))

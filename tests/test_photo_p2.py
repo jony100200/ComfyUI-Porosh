@@ -3,11 +3,11 @@ import base64,importlib,io,json,sys,types,unittest,zipfile
 from pathlib import Path
 import numpy as np
 p=types.ModuleType("photo_p2_test");p.__path__=[str(Path(__file__).resolve().parents[1])];sys.modules[p.__name__]=p
-edit=importlib.import_module(p.__name__+".photo_edit")
-lut=importlib.import_module(p.__name__+".photo_lut")
-fx=importlib.import_module(p.__name__+".photo_effects")
-ora=importlib.import_module(p.__name__+".photo_openraster")
-png=importlib.import_module(p.__name__+".photo_io")
+edit=importlib.import_module(p.__name__+".PhotoStudio.photo_edit")
+lut=importlib.import_module(p.__name__+".PhotoStudio.photo_lut")
+fx=importlib.import_module(p.__name__+".PhotoStudio.photo_effects")
+ora=importlib.import_module(p.__name__+".PhotoStudio.photo_openraster")
+png=importlib.import_module(p.__name__+".PhotoStudio.photo_io")
 def cube(transform):
     return "LUT_3D_SIZE 2\n"+"\n".join(" ".join(map(str,transform(r,g,b))) for b in (0,1) for g in (0,1) for r in (0,1))
 class P2Tests(unittest.TestCase):

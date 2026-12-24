@@ -12,7 +12,7 @@ import numpy as np
 pkg=types.ModuleType("porosh_review_test")
 pkg.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[pkg.__name__]=pkg
-review=importlib.import_module(pkg.__name__+".video_repair_review")
+review=importlib.import_module(pkg.__name__+".VideoFinish.video_repair_review")
 
 
 class TestReview(unittest.TestCase):

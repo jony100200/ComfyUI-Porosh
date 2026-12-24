@@ -6,9 +6,9 @@ from PIL import Image
 package=types.ModuleType("portrait_test_pkg")
 package.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[package.__name__]=package
-pc=importlib.import_module(package.__name__+".portrait_core")
-batch=importlib.import_module(package.__name__+".photo_batch")
-edit=importlib.import_module(package.__name__+".photo_edit")
+pc=importlib.import_module(package.__name__+".PortraitFinish.portrait_core")
+batch=importlib.import_module(package.__name__+".PhotoStudio.photo_batch")
+edit=importlib.import_module(package.__name__+".PhotoStudio.photo_edit")
 
 def recipe(*ops):return json.dumps({"version":1,"ops":list(ops)})
 class PortraitTests(unittest.TestCase):

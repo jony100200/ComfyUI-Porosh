@@ -11,7 +11,7 @@ import torch
 pkg=types.ModuleType("porosh_tile_test")
 pkg.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[pkg.__name__]=pkg
-sr=importlib.import_module(pkg.__name__+".super_resolution_tiles")
+sr=importlib.import_module(pkg.__name__+".SuperResolution.super_resolution_tiles")
 
 
 class TestTiles(unittest.TestCase):

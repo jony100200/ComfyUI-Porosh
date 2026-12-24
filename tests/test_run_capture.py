@@ -1,7 +1,7 @@
 import sys,time,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import run_capture as rc
+import core.run_capture as rc
 class RunCaptureTests(unittest.TestCase):
  def setUp(self):
   rc._runs.clear();rc._logs_between=lambda a,b:[]

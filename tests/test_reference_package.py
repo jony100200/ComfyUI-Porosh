@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from reference_package import prepare_package, image_tensor, PoroshReferencePackage, PoroshReferenceImage, PoroshReferenceVoice
+from ReferenceLibrary.reference_package import prepare_package, image_tensor, PoroshReferencePackage, PoroshReferenceImage, PoroshReferenceVoice
 
 class RefPackTests(unittest.TestCase):
     def setUp(self):
@@ -83,7 +83,7 @@ class RefPackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"64 KiB"):
             self.prepare()
     def test_prompt_role_order(self):
-        from reference_package import reference_prompt
+        from ReferenceLibrary.reference_package import reference_prompt
         package=self.prepare()
         for stage,roles in (("storyboard image",["face","body","room"]),("video from storyboard",["storyboard","face","body","room"])):
             prompt,order=reference_prompt(package,stage,"MiniMax H3 / P-H3","Stand by the window.")
@@ -99,11 +99,11 @@ class RefPackTests(unittest.TestCase):
         import importlib, types
         from unittest.mock import patch
         import torch
-        from reference_package import reference_prompt
+        from ReferenceLibrary.reference_package import reference_prompt
         pkg=types.ModuleType("porosh_understanding_test")
         pkg.__path__=[str(Path(__file__).resolve().parents[1])]
         sys.modules[pkg.__name__]=pkg
-        understanding=importlib.import_module(pkg.__name__+".understanding")
+        understanding=importlib.import_module(pkg.__name__+".PromptAndDirector.understanding")
         pack=self.prepare()
         prompt,order=reference_prompt(pack,"video from storyboard","MiniMax H3 / P-H3","Stand by the window.")
         images=torch.cat([image_tensor(pack.get(x["role"]),4096) for x in json.loads(order)])
@@ -131,11 +131,11 @@ class RefPackTests(unittest.TestCase):
         import importlib, types
         from unittest.mock import patch
         from PIL import Image
-        from reference_package import reference_prompt
+        from ReferenceLibrary.reference_package import reference_prompt
         pkg=types.ModuleType("porosh_direct_package_test")
         pkg.__path__=[str(Path(__file__).resolve().parents[1])]
         sys.modules[pkg.__name__]=pkg
-        u=importlib.import_module(pkg.__name__+".understanding")
+        u=importlib.import_module(pkg.__name__+".PromptAndDirector.understanding")
         Image.new("RGB",(32,80),(10,20,30)).save(self.folder/"body_approved.png")
         Image.new("RGB",(96,40),(50,60,70)).save(self.folder/"room.png")
         pack=self.prepare()
@@ -168,7 +168,7 @@ class RefPackTests(unittest.TestCase):
         pkg=types.ModuleType("porosh_dialogue_test")
         pkg.__path__=[str(Path(__file__).resolve().parents[1])]
         sys.modules[pkg.__name__]=pkg
-        u=importlib.import_module(pkg.__name__+".understanding")
+        u=importlib.import_module(pkg.__name__+".PromptAndDirector.understanding")
         original="Two adults talk. <d>There is no secret.</d> <d>ঠিক আছে।</d>"
         valid="integrated_multimodal_description: [Shot 1] "+original+"\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
         variants=((valid,True),
@@ -201,7 +201,7 @@ class RefPackTests(unittest.TestCase):
         import av
         import numpy as np
         import wave
-        from reference_package import load_reference_voice
+        from ReferenceLibrary.reference_package import load_reference_voice
         wav=self.folder/"sample.wav"
         samples=(np.sin(np.arange(8000)*.1)*10000).astype("<i2")
         with wave.open(str(wav),"wb") as w:
@@ -223,7 +223,7 @@ class RefPackTests(unittest.TestCase):
         self.assertGreaterEqual(result["waveform"].shape[-1],8000)
         self.assertGreater(result["waveform"].abs().max().item(),0.1)
     def test_motion_schema(self):
-        from reference_package import PoroshReferenceMotion
+        from ReferenceLibrary.reference_package import PoroshReferenceMotion
         self.assertEqual(PoroshReferenceMotion.RETURN_TYPES,("VIDEO",))
     def test_schema(self):
         self.assertEqual(PoroshReferencePackage.RETURN_TYPES[0],"POROSH_REFPACK")

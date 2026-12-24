@@ -2,7 +2,7 @@ import importlib.util,json,sys,unittest
 from pathlib import Path
 import torch
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location("production_nodes",ROOT/"production_nodes.py")
+spec=importlib.util.spec_from_file_location("production_nodes",ROOT/"PromptAndDirector/production_nodes.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Tests(unittest.TestCase):
     def plan(self):

@@ -7,14 +7,18 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import torch
-from encoder_identity import admit_encoder
-from reference_manifest import EncoderIdentity
-from reference_tensor_cache import TensorCache
-from conditioning_cache import AlignedCLIP, CachedCLIP
-from encoder_nodes import read_route
-from encoder_routes import H3TextAlignedCLIP, Krea2AlignedCLIP
-from encoder_alignment import align_token_states, fit_alignment, fit_alignment_batches, import_alignment_key
-from reference_manifest import file_digest
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.Encoders.encoder_identity import admit_encoder
+from porosh_test_root.ReferenceLibrary.reference_manifest import EncoderIdentity
+from porosh_test_root.ReferenceLibrary.reference_tensor_cache import TensorCache
+from porosh_test_root.Encoders.conditioning_cache import AlignedCLIP, CachedCLIP
+from porosh_test_root.Encoders.encoder_nodes import read_route
+from porosh_test_root.Encoders.encoder_routes import H3TextAlignedCLIP, Krea2AlignedCLIP
+from porosh_test_root.Encoders.encoder_alignment import align_token_states, fit_alignment, fit_alignment_batches, import_alignment_key
+from porosh_test_root.ReferenceLibrary.reference_manifest import file_digest
 
 A, B, C = "a"*64, "b"*64, "c"*64
 

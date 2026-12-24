@@ -6,10 +6,14 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
-from encoder_identity import fingerprint_encoder
-from reference_manifest import EncoderIdentity
-from reference_tensor_cache import TensorCache, CacheUnavailable
-from h3_reference_adapter import CachedH3StillVAE, h3_image_conditioning, h3_video_conditioning, pixel_key
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.Encoders.encoder_identity import fingerprint_encoder
+from porosh_test_root.ReferenceLibrary.reference_manifest import EncoderIdentity
+from porosh_test_root.ReferenceLibrary.reference_tensor_cache import TensorCache, CacheUnavailable
+from porosh_test_root.Encoders.h3_reference_adapter import CachedH3StillVAE, h3_image_conditioning, h3_video_conditioning, pixel_key
 
 A = "a" * 64
 B = "b" * 64

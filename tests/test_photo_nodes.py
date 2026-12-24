@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 import torch
 
-spec = importlib.util.spec_from_file_location("photo_nodes", Path(__file__).resolve().parents[1] / "photo_nodes.py")
+spec = importlib.util.spec_from_file_location("photo_nodes", Path(__file__).resolve().parents[1] / "PhotoStudio/photo_nodes.py")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 

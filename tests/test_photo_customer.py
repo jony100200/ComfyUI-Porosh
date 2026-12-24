@@ -6,10 +6,10 @@ import torch
 package=types.ModuleType("photo_customer_test")
 package.__path__=[str(Path(__file__).resolve().parents[1])]
 sys.modules[package.__name__]=package
-io=importlib.import_module(package.__name__+".photo_io")
-edit=importlib.import_module(package.__name__+".photo_edit")
-transfer=importlib.import_module(package.__name__+".photo_transfer")
-portrait=importlib.import_module(package.__name__+".portrait_core")
+io=importlib.import_module(package.__name__+".PhotoStudio.photo_io")
+edit=importlib.import_module(package.__name__+".PhotoStudio.photo_edit")
+transfer=importlib.import_module(package.__name__+".PhotoStudio.photo_transfer")
+portrait=importlib.import_module(package.__name__+".PortraitFinish.portrait_core")
 
 def recipe(*ops):return json.dumps({"version":1,"ops":list(ops)})
 class CustomerTests(unittest.TestCase):

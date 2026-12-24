@@ -4,7 +4,7 @@ import sys
 import unittest
 import torch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
-from tensor_validation import validate_cpu_values
+from core.tensor_validation import validate_cpu_values
 
 class ValidationTests(unittest.TestCase):
     def test_float_types_and_exact_boundaries(self):

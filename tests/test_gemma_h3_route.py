@@ -3,10 +3,14 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import torch
-from gemma_h3_route import byte_spans,GemmaH3TextCLIP,NATIVE_TAPS,CONTRACT,WIDTH,TARGET_WIDTH,configure_native_taps
-from reference_manifest import EncoderIdentity
-from encoder_alignment import AlignmentMap
-from token_span_plan import compile_span_plan
+import types as _types
+_pkg = _types.ModuleType('porosh_test_root')
+_pkg.__path__ = [str(Path(__file__).resolve().parents[1])]
+sys.modules.setdefault('porosh_test_root', _pkg)
+from porosh_test_root.Encoders.gemma_h3_route import byte_spans,GemmaH3TextCLIP,NATIVE_TAPS,CONTRACT,WIDTH,TARGET_WIDTH,configure_native_taps
+from porosh_test_root.ReferenceLibrary.reference_manifest import EncoderIdentity
+from porosh_test_root.Encoders.encoder_alignment import AlignmentMap
+from porosh_test_root.Encoders.token_span_plan import compile_span_plan
 class GemmaRouteTests(unittest.TestCase):
  def test_utf8_offsets(self):
   self.assertEqual(byte_spans('aé猫',[(0,1),(1,2),(2,3)]),[(0,1),(1,3),(3,6)])
