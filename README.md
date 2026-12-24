@@ -14,7 +14,7 @@ Image & video production tools for ComfyUI, by Kalponic Studio.
 [![MIT](https://img.shields.io/github/license/jony100200/ComfyUI-Porosh?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/jony100200/ComfyUI-Porosh?style=flat-square&logo=github)](https://github.com/jony100200/ComfyUI-Porosh/stargazers)
 
-[**Installation**](#installation) · [**Workflows**](workflows/README.md) · [**Node guide**](node_notes/README.md) · [**Roadmap**](ROADMAP.md) · [**Releases**](https://github.com/jony100200/ComfyUI-Porosh/releases)
+[**Installation**](#installation) · [**Workflows**](workflows/README.md) · [**Node guide**](node_notes/README.md) · [**Roadmap**](ROADMAP.md) · [**Release notes**](RELEASE_NOTES.md) · [**Releases**](https://github.com/jony100200/ComfyUI-Porosh/releases)
 
 </div>
 
