@@ -34,3 +34,16 @@ This model-specific preview uses a TriPRISM-style eight-step production recipe: 
 These workflows are early previews. Use short clips and start in a test installation. The model-independent workflows require no additional generation weights; specialist and H3 workflows depend on your installed models. The H3 example has passed an isolated reference-to-video generation and audio export on an RTX 4060 Ti 16 GB at 448 × 256, 124 frames and eight sampling steps. The default 960 × 544 configuration, Intel execution and full visual/audio quality still require qualification. VideoHelperSuite can re-encode audio when saving; for verified encoded audio stream copying, see [Export Video](../tools/README.md). Keep original source files.
 
 [Node guide](../node_notes/README.md) · [Usage guide](../docs/USAGE.md) · [Roadmap](../ROADMAP.md)
+
+- **12_Write_and_Save_Short_Film.json** — local LLM text-only writer, structured screenplay, saved plan and selected scene prompt. See ../docs/LOCAL_FILM_WRITER.md. Set your endpoint and exact model ID before queueing.
+
+## P0 production workflow candidates
+
+| Workflow | Purpose |
+| --- | --- |
+| [13 — Director shot review](13_Director_Review_Shot_RefPacks.json) | Bind existing character/environment packages and inspect selected shot. |
+| [14 — Exact planar replacement](14_Exact_Video_Text_Logo_Replacement.json) | Insert exact artwork, UI or labels; edit reviewed corner keys. |
+| [15 — Video alpha studio](15_Video_Alpha_Studio_PRX.json) | Local PRX matte and temporal opacity; lossless PNG outputs; model inference pending. |
+| [16 — Director Rupokar shot](16_Director_Rupokar_Single_Shot.json) | Selected shot and approved opening frame to native engine; actual workflow run pending. |
+
+These graphs were contract-audited, not browser/GPU-qualified. Select input files and local model paths. Use 8-frame batches at 1080p; adjust corner keys to actual batch length. For exact audio, remux original packets separately; VHS may re-encode. See docs/PRODUCTION_P0.md.

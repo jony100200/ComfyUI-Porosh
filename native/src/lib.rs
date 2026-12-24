@@ -11,6 +11,9 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use rayon::prelude::*;
+mod refpack;
+mod video_masks;
+mod rupokar_http;
 use std::sync::{Arc, Mutex};
 
 /// The last font used, kept so each sheet does not re-read and re-parse the file.
@@ -136,6 +139,9 @@ fn character_sheet(
 #[pymodule]
 fn porosh_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(character_sheet, m)?)?;
+    m.add_function(wrap_pyfunction!(refpack::reference_digest, m)?)?;
+    m.add_function(wrap_pyfunction!(video_masks::h3_mask_reduce, m)?)?;
+    m.add_function(wrap_pyfunction!(rupokar_http::rupokar_http, m)?)?;
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     Ok(())
 }

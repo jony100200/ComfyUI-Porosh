@@ -69,6 +69,26 @@ const groups = [
       [
         "KSPromptUnderstanding",
         "Prompt & Understanding"
+      ],
+      [
+        "PoroshLocalLLM",
+        "Local LLM Connection"
+      ],
+      [
+        "PoroshWriteText",
+        "Write Text / Short Film"
+      ],
+      [
+        "PoroshScenePrompt",
+        "Scene Prompt"
+      ],
+      [
+        "PoroshSaveText",
+        "Save Text"
+      ],
+      [
+        "PoroshDirectorShot",
+        "Director Shot"
       ]
     ]
   },
@@ -125,6 +145,10 @@ const groups = [
       [
         "PoroshPortraitFinish",
         "Portrait Finish (CPU)"
+      ],
+      [
+        "PoroshCharacterSheet",
+        "Character Sheet (Rust)"
       ]
     ]
   },
@@ -205,6 +229,10 @@ const groups = [
       [
         "PoroshAutoPhotoPlan",
         "Adaptive Photo Plan (CPU)"
+      ],
+      [
+        "PoroshNaturalVideoFinish",
+        "Natural Video Finish (CPU)"
       ]
     ]
   },
@@ -225,6 +253,10 @@ const groups = [
       [
         "PoroshAlphaExtract",
         "Alpha Extract (experimental)"
+      ],
+      [
+        "PoroshVideoMatte",
+        "Video Matte (PRX)"
       ]
     ]
   },
@@ -325,6 +357,42 @@ const groups = [
     ]
   },
   {
+    "family": "remix",
+    "icon": "film",
+    "label": "12 Video Remix",
+    "help": "Select source scenes and optionally accelerate or enhance H3 video.",
+    "nodes": [
+      [
+        "PoroshSceneSplitter",
+        "Scene Splitter"
+      ],
+      [
+        "PoroshClipSelect",
+        "Select Clip"
+      ],
+      [
+        "PoroshLoadSelectedClip",
+        "Load Selected Clip"
+      ],
+      [
+        "PoroshReferenceOptimizer",
+        "Reference Optimizer (Experimental)"
+      ],
+      [
+        "PoroshLatentEnhance",
+        "Latent Enhance (Experimental)"
+      ],
+      [
+        "PoroshH3EditMask",
+        "H3 Edit Mask"
+      ],
+      [
+        "PoroshPlanarReplace",
+        "Exact Planar Replacement"
+      ]
+    ]
+  },
+  {
     "family": "compat",
     "icon": "tools",
     "label": "90 Compatibility",
@@ -333,6 +401,26 @@ const groups = [
       [
         "KSRegionStitch",
         "Region Stitch (CPU)"
+      ]
+    ]
+  },
+  {
+    "family": "rupokar",
+    "icon": "server",
+    "label": "Rupokar",
+    "help": "Generate through the independent local Rupokar engine.",
+    "nodes": [
+      [
+        "PoroshRupokarVideoGenerate",
+        "Rupokar Video + Audio"
+      ],
+      [
+        "PoroshRupokarLastFrame",
+        "Rupokar Last Frame"
+      ],
+      [
+        "PoroshRupokarImageGenerate",
+        "Rupokar Image Generate"
       ]
     ]
   }

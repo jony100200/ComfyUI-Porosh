@@ -1,0 +1,309 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VHS_LoadVideo",
+      "title": "01 | Source 24fps, 8-frame batch",
+      "pos": [
+        20,
+        20
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": {
+        "video": "",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 8,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "None",
+        "videopreview": {
+          "hidden": true,
+          "paused": true,
+          "params": {}
+        }
+      },
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "title": "02 | Exact artwork or screen capture",
+      "pos": [
+        20,
+        410
+      ],
+      "size": [
+        340,
+        320
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 3,
+      "type": "PoroshPlanarReplace",
+      "title": "03 | Replace planar content (edit corner keys)",
+      "pos": [
+        420,
+        80
+      ],
+      "size": [
+        500,
+        330
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "overlay",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "protect",
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "replacement_mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoroshPlanarReplace"
+      },
+      "widgets_values": [
+        "[\n  {\n    \"frame\": 0,\n    \"quad\": [\n      [\n        0.2,\n        0.2\n      ],\n      [\n        0.8,\n        0.2\n      ],\n      [\n        0.8,\n        0.8\n      ],\n      [\n        0.2,\n        0.8\n      ]\n    ]\n  },\n  {\n    \"frame\": 7,\n    \"quad\": [\n      [\n        0.2,\n        0.2\n      ],\n      [\n        0.8,\n        0.2\n      ],\n      [\n        0.8,\n        0.8\n      ],\n      [\n        0.2,\n        0.8\n      ]\n    ]\n  }\n]",
+        1,
+        0.5
+      ],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 4,
+      "type": "VHS_VideoCombine",
+      "title": "04 | Review and export with source audio",
+      "pos": [
+        980,
+        20
+      ],
+      "size": [
+        370,
+        350
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "Porosh/planar_replacement",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "title": "05 | Replacement report",
+      "pos": [
+        980,
+        430
+      ],
+      "size": [
+        370,
+        170
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#30485d",
+      "bgcolor": "#202d39"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      1,
+      2,
+      4,
+      1,
+      "AUDIO"
+    ],
+    [
+      5,
+      3,
+      2,
+      5,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}

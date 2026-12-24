@@ -17,6 +17,7 @@ pyo3 = { version = "0.25", features = ["extension-module", "abi3-py310"] }
 porosh-image = { path = "crates/porosh-image" }
 porosh-text = { path = "crates/porosh-text" }
 rayon = "1"
+sha2 = "0.10"
 
 [profile.release]
 lto = "thin"

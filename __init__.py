@@ -47,6 +47,46 @@ for _key, _cls in native_sheet.NODE_CLASS_MAPPINGS.items():
     NODE_CLASS_MAPPINGS[_key] = _cls
 NODE_DISPLAY_NAME_MAPPINGS.update({k:"Porosh "+v for k,v in native_sheet.NODE_DISPLAY_NAME_MAPPINGS.items()})
 
+# Text-only local LLM writing and explicit text export.
+from . import film_writer
+for _key, _cls in film_writer.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh node registration: "+_key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update({k:"Porosh "+v for k,v in film_writer.NODE_DISPLAY_NAME_MAPPINGS.items()})
+
+# Video Remix: optional backends load only when executed.
+from . import ks_scene_splitter_node, video_remix_acceleration, remix_editing
+for _module in (ks_scene_splitter_node, video_remix_acceleration, remix_editing):
+    for _key, _cls in _module.NODE_CLASS_MAPPINGS.items():
+        if _key in NODE_CLASS_MAPPINGS:
+            raise RuntimeError("Duplicate Porosh node registration: "+_key)
+        NODE_CLASS_MAPPINGS[_key] = _cls
+    NODE_DISPLAY_NAME_MAPPINGS.update(_module.NODE_DISPLAY_NAME_MAPPINGS)
+
+from . import natural_video_finish
+for _key, _cls in natural_video_finish.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh node registration: "+_key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update({k:"Porosh "+v for k,v in natural_video_finish.NODE_DISPLAY_NAME_MAPPINGS.items()})
+
+# Independent native Rupokar service, registered before catalog verification.
+from . import Rupokar as _rupokar
+for _key, _cls in _rupokar.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh Rupokar node " + _key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update(_rupokar.NODE_DISPLAY_NAME_MAPPINGS)
+
+# Production shot orchestration and bounded compositing/matting.
+from . import production_nodes
+for _key, _cls in production_nodes.NODE_CLASS_MAPPINGS.items():
+    if _key in NODE_CLASS_MAPPINGS:
+        raise RuntimeError("Duplicate Porosh production node "+_key)
+    NODE_CLASS_MAPPINGS[_key] = _cls
+NODE_DISPLAY_NAME_MAPPINGS.update(production_nodes.NODE_DISPLAY_NAME_MAPPINGS)
+
 # Apply the same task catalog used by the Porosh tool guide after all registrations.
 import json as _json
 from pathlib import Path as _Path

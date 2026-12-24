@@ -22,6 +22,41 @@
         "title": "Prompt & Understanding",
         "source": "understanding.py",
         "guide": "node_notes/KSPromptUnderstanding.md"
+      },
+      {
+        "id": "PoroshLocalLLM",
+        "category": "Porosh/00 Prepare/Writing",
+        "title": "Local LLM Connection",
+        "source": "film_writer.py",
+        "guide": "docs/LOCAL_FILM_WRITER.md"
+      },
+      {
+        "id": "PoroshWriteText",
+        "category": "Porosh/00 Prepare/Writing",
+        "title": "Write Text / Short Film",
+        "source": "film_writer.py",
+        "guide": "docs/LOCAL_FILM_WRITER.md"
+      },
+      {
+        "id": "PoroshScenePrompt",
+        "category": "Porosh/00 Prepare/Writing",
+        "title": "Scene Prompt",
+        "source": "film_writer.py",
+        "guide": "docs/LOCAL_FILM_WRITER.md"
+      },
+      {
+        "id": "PoroshSaveText",
+        "category": "Porosh/00 Prepare/Writing",
+        "title": "Save Text",
+        "source": "film_writer.py",
+        "guide": "docs/LOCAL_FILM_WRITER.md"
+      },
+      {
+        "id": "PoroshDirectorShot",
+        "category": "Porosh/00 Prepare/Director",
+        "title": "Director Shot",
+        "source": "production_nodes.py",
+        "guide": "docs/PRODUCTION_P0.md"
       }
     ]
   },
@@ -257,6 +292,13 @@
         "title": "Adaptive Photo Plan (CPU)",
         "source": "adaptive_photo.py",
         "guide": "docs/PHOTO_STUDIO.md"
+      },
+      {
+        "id": "PoroshNaturalVideoFinish",
+        "category": "Porosh/05 Colour and Finishing/Video",
+        "title": "Natural Video Finish (CPU)",
+        "source": "natural_video_finish.py",
+        "guide": "docs/NATURAL_VIDEO_FINISH.md"
       }
     ]
   },
@@ -290,6 +332,13 @@
         "title": "Alpha Extract (experimental)",
         "source": "alpha_nodes.py",
         "guide": "docs/ALPHA_STUDIO.md"
+      },
+      {
+        "id": "PoroshVideoMatte",
+        "category": "Porosh/06 Alpha and Matting",
+        "title": "Video Matte (PRX)",
+        "source": "production_nodes.py",
+        "guide": "docs/PRODUCTION_P0.md"
       }
     ]
   },
@@ -452,6 +501,67 @@
     ]
   },
   {
+    "family": "remix",
+    "label": "12 Video Remix",
+    "icon": "film",
+    "colors": [
+      "#4d505e",
+      "#30333d"
+    ],
+    "help": "Select source scenes and optionally accelerate or enhance H3 video.",
+    "nodes": [
+      {
+        "id": "PoroshSceneSplitter",
+        "category": "Porosh/12 Video Remix/Inspector",
+        "title": "Scene Splitter",
+        "source": "ks_scene_splitter_node.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshClipSelect",
+        "category": "Porosh/12 Video Remix/Inspector",
+        "title": "Select Clip",
+        "source": "ks_scene_splitter_node.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshLoadSelectedClip",
+        "category": "Porosh/12 Video Remix/Inspector",
+        "title": "Load Selected Clip",
+        "source": "ks_scene_splitter_node.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshReferenceOptimizer",
+        "category": "Porosh/12 Video Remix/Enhancer",
+        "title": "Reference Optimizer (Experimental)",
+        "source": "video_remix_acceleration.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshLatentEnhance",
+        "category": "Porosh/12 Video Remix/Enhancer",
+        "title": "Latent Enhance (Experimental)",
+        "source": "video_remix_acceleration.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshH3EditMask",
+        "category": "Porosh/12 Video Remix/Editor",
+        "title": "H3 Edit Mask",
+        "source": "remix_editing.py",
+        "guide": "docs/VIDEO_REMIX.md"
+      },
+      {
+        "id": "PoroshPlanarReplace",
+        "category": "Porosh/12 Video Remix/Editor",
+        "title": "Exact Planar Replacement",
+        "source": "production_nodes.py",
+        "guide": "docs/PRODUCTION_P0.md"
+      }
+    ]
+  },
+  {
     "family": "compat",
     "label": "90 Compatibility",
     "icon": "tools",
@@ -467,6 +577,39 @@
         "title": "Region Stitch (CPU)",
         "source": "KSRegionalDetail/image_regions.py",
         "guide": "node_notes/KSRegionStitch.md"
+      }
+    ]
+  },
+  {
+    "family": "rupokar",
+    "label": "Rupokar",
+    "icon": "server",
+    "colors": [
+      "#30485d",
+      "#202d39"
+    ],
+    "help": "Generate through the independent local Rupokar engine.",
+    "nodes": [
+      {
+        "id": "PoroshRupokarVideoGenerate",
+        "category": "Porosh/Rupokar",
+        "title": "Rupokar Video + Audio",
+        "source": "Rupokar/backend.py",
+        "guide": "Rupokar/README.md"
+      },
+      {
+        "id": "PoroshRupokarLastFrame",
+        "category": "Porosh/Rupokar",
+        "title": "Rupokar Last Frame",
+        "source": "Rupokar/backend.py",
+        "guide": "Rupokar/README.md"
+      },
+      {
+        "id": "PoroshRupokarImageGenerate",
+        "category": "Porosh/Rupokar",
+        "title": "Rupokar Image Generate",
+        "source": "Rupokar/image_node.py",
+        "guide": "Rupokar/README.md"
       }
     ]
   }

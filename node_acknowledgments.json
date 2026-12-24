@@ -177,7 +177,7 @@
   {
     "id": "KSPromptUnderstanding",
     "purpose": "Deterministic media evidence, hybrid prompt preparation, or AI endpoint assistance",
-    "acknowledgment": "New lightweight KS implementation informed by KS-RupayanFlow shared endpoint and evidence architecture, ReaVideoBreakdown shot analysis, Pixaroma prompt UX, H3 model prompt conventions, and OpenCV histogram and image operations. No community implementation code copied. Data-oriented bounded sampling inspired by Goose. Extended with OpenCV sparse Lucas-Kanade tracking and robust affine RANSAC; KS shot-aware sampling and named reference labels.",
+    "acknowledgment": "New lightweight KS implementation informed by local studio shared endpoint and evidence architecture, ReaVideoBreakdown shot analysis, Pixaroma prompt UX, H3 model prompt conventions, and OpenCV histogram and image operations. No community implementation code copied. Data-oriented bounded sampling inspired by Goose. Extended with OpenCV sparse Lucas-Kanade tracking and robust affine RANSAC; KS shot-aware sampling and named reference labels.",
     "sources": [
       "https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown",
       "https://gitlab.com/pixaroma/ComfyUI-Pixaroma",

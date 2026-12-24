@@ -63,7 +63,7 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(self.client.cancel(identifier)["status"],"cancelled")
 
     def test_refusals(self):
-        for endpoint in ("http://example.com:1234","http://192.168.0.74:1234","http://127.0.0.1:1234/a","http://user@127.0.0.1:1234"):
+        for endpoint in ("http://example.com:1234","http://192.0.2.10:1234","http://127.0.0.1:1234/a","http://user@127.0.0.1:1234"):
             with self.assertRaises(ValueError):RupokarClient(endpoint)
         for name in ("../x","a/b",""):
             with self.assertRaises(ValueError):job("t2v",name,{})
